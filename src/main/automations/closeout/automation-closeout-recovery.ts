@@ -1,0 +1,80 @@
+import type { RuntimeAutomationCloseout } from './runtime-automation-closeout'
+import { readAutomationCloseoutJournal } from './automation-closeout-journal'
+import { structuredSessionRetirementSettled } from '../../runtime/agent-session/lifecycle/structured-agent-session-close'
+import { structuredSessionTabRetired } from '../../runtime/orchestration/terminal-authority/structured-sessions/structured-worker-custody'
+import { isUnsettledQueuedMessage } from '../../native-chat/agent-session-journal/queued-messages/queued-message-table'
+
+export function recoverAutomationCloseouts(owner: RuntimeAutomationCloseout): void {
+  for (const run of owner.store.listAutomationRuns()) {
+    if (!run.closeout) {
+      continue
+    }
+    if (run.closeout.state !== 'closed') {
+      owner.revoked.add(run.closeout.binding.sessionId)
+    }
+    void owner.service
+      .runInAutomationLane(run.automationId, async () => {
+        await owner.runtime.ensureStructuredAgentSessionHost()
+        if (run.closeout?.state === 'closed') {
+          const binding = run.closeout.binding
+          const record = owner.host().deps.store.requireWritableRecord(binding.sessionId)
+          const queued = await (
+            await owner.host().journalReads(binding.sessionId)
+          ).queue({ kind: 'list', facts: { reopenFloor: null } })
+          if (
+            run.status === 'completed' &&
+            !run.error &&
+            queued.kind === 'list' &&
+            !queued.cards.some(isUnsettledQueuedMessage) &&
+            record.lease.claimStatus === 'released' &&
+            !record.lease.unreconciled &&
+            record.lease.deathEvidence?.ownerFence === binding.runtimeFence &&
+            (record.providerContextBoundary?.afterFence ?? 0) === binding.contextGeneration &&
+            structuredSessionTabRetired(owner.host(), binding.sessionId) &&
+            structuredSessionRetirementSettled(owner.host(), binding.sessionId, owner.runtime)
+          ) {
+            return
+          }
+        }
+        const canonical = (await readAutomationCloseoutJournal(owner.host(), run)) ?? run.closeout!
+        if (canonical.state === 'closed') {
+          owner.revoked.add(canonical.binding.sessionId)
+        }
+        await owner.write(run.id, {
+          ...canonical,
+          state: canonical.close ? 'close-pending' : 'retained',
+          reason: 'input-custody-unavailable',
+          revoked: { reason: 'host-restarted-without-input-lease', at: Date.now() }
+        })
+        if (canonical.close) {
+          await owner.reveal(run)
+        }
+      })
+      .catch((error: unknown) => {
+        owner.revoked.add(run.closeout!.binding.sessionId)
+        console.warn('[automations] recovering closeout retained', error)
+        void owner.service
+          .runInAutomationLane(run.automationId, async () => {
+            const current = owner.read(run.id)
+            if (!current?.closeout) {
+              return
+            }
+            await owner.writer.updateRun({
+              runId: run.id,
+              status: current.status,
+              error: current.error,
+              closeout: {
+                ...current.closeout,
+                state: current.closeout.close ? 'close-pending' : 'retained',
+                reason: 'input-custody-unavailable',
+                holdDetail: 'native-recovery-evidence-unavailable',
+                revoked: { reason: 'recovery-input-unverifiable', at: Date.now() }
+              }
+            })
+          })
+          .catch((failure: unknown) =>
+            console.warn('[automations] recovery projection unavailable', failure)
+          )
+      })
+  }
+}

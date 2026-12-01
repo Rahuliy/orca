@@ -44,6 +44,8 @@ export type AutomationCreator = {
 
 export type Automation = {
   id: string
+  /** Host-minted future-run policy; public configuration accepts only enabled/disabled. */
+  receiptClosePolicy?: { activationId: string; activatedAt: number } | null
   /** Optional client request key used to make cross-authority creates retry-safe. */
   creationKey?: string
   name: string
@@ -164,5 +166,6 @@ export type AutomationUpdateInput = { launchSetupPatch?: AutomationLaunchSetupPa
     | 'enabled'
     | 'missedRunGraceMinutes'
     | 'createdBy'
+    | 'receiptClosePolicy'
   >
 >

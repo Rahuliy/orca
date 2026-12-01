@@ -286,6 +286,7 @@ export function runtimeBotRunsNotLaunched(
 export function runtimeBotRunResults(runtime: OrcaRuntimeService): BotRunResults {
   const chats = runtimeBotChats(runtime)
   return {
+    ownFreshConversation: runtime.automationCloseout?.ownFresh.bind(runtime.automationCloseout),
     watch: async () => watchBotTurnEnds(await requireStructuredHost(runtime)),
     couldNotStart: (bot, automation, notStarted) => {
       alertBotCouldNotStart(runtimeBotOwnerNotice(runtime), bot, automation)

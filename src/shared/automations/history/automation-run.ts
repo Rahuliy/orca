@@ -2,7 +2,10 @@ import type { SetupTrustMismatch } from '../../worktree/create-types'
 import type { TaskSourceContext, WorkspaceRunContext } from '../../work-items/task-source-context'
 import type { AutomationRunEvent } from '../../automation-event-triggers'
 import type { AutomationTriggeredBy } from '../../bots/bot-acts-for'
-import type { AutomationRunCloseout } from './automation-run-closeout'
+import type {
+  AutomationRunCloseout,
+  AutomationReceiptCloseRequest
+} from './automation-run-closeout'
 import { AUTOMATION_RUN_FAILURE_COPY } from './automation-run-failure-copy'
 
 export type AutomationRunStatus =
@@ -120,6 +123,7 @@ export type AutomationRun = {
   automationId: string
   /** Reserved for trusted native launch/receipt writes; no public opt-in exists yet. */
   closeout?: AutomationRunCloseout
+  receiptCloseRequested?: AutomationReceiptCloseRequest
   runContext?: WorkspaceRunContext | null
   sourceContext?: TaskSourceContext | null
   title: string

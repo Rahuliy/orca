@@ -1,6 +1,27 @@
 /** Native-only closeout evidence. No RPC may accept this record from a job. */
+export type AutomationReceiptCloseRequest = {
+  activationId: string
+  activatedAt: number
+  retentionReason?: string
+}
+
+export function captureAutomationReceiptCloseRequest(
+  policy: { activationId: string; activatedAt: number } | null | undefined,
+  now: number
+): { receiptCloseRequested?: AutomationReceiptCloseRequest } {
+  return policy && now >= policy.activatedAt
+    ? {
+        receiptCloseRequested: {
+          ...policy,
+          retentionReason: 'fresh-local-ownership-unconfirmed-or-unsupported'
+        }
+      }
+    : {}
+}
+
 export type AutomationCloseoutBinding = {
   automationId: string
+  botId: string
   runId: string
   workspaceId: string
   sessionId: string
@@ -9,6 +30,7 @@ export type AutomationCloseoutBinding = {
   runtimeFence: number
   contextGeneration: number
   homeSessionId: string
+  homeWorkspaceId: string
 }
 
 export type AutomationCompletionReceipt = {
@@ -36,12 +58,19 @@ export type AutomationCloseoutHold =
   | 'identity-changed'
   | 'policy-disabled'
   | 'input-custody-unavailable'
+  | 'personal-takeover'
+  | 'close-pending'
 
 export type AutomationRunCloseout = {
   schemaVersion: 1
   /** Captured at the trusted fresh launch, never inferred for retained runs. */
   binding: AutomationCloseoutBinding
   policy: { activationId: string; activatedAt: number }
+  inputCensus?: {
+    epoch: number
+    clients: readonly { windowId: number; documentId: string }[]
+    externalEpoch: number
+  }
   receipt?: {
     binding: AutomationCloseoutBinding
     body: AutomationCompletionReceipt
@@ -61,11 +90,27 @@ export type AutomationRunCloseout = {
   }
   /** Storage acceptance, never evidence that Home or a person read the result. */
   returnError?: string
-  state: 'retained'
-  reason: AutomationCloseoutHold
+  revoked?: { reason: string; at: number }
+  close?: {
+    intentId: string
+    phase: 'intent' | 'stopped' | 'retired'
+    surface: {
+      tableId: string | null
+      presentation?: {
+        raw: { worktreeId: string; tabId: string } | null
+        saved: readonly { worktreeId: string; tabId: string }[]
+      }
+    }
+  }
+  state: 'retained' | 'close-pending' | 'closed'
+  reason: AutomationCloseoutHold | 'closed'
+  holdDetail?: string
 }
 
 /** The marker survives policy rollback; legacy cleanup never owns these resources. */
-export function hasAutomationReceiptCloseout(run: { closeout?: unknown }): boolean {
-  return run.closeout !== undefined
+export function hasAutomationReceiptCloseout(run: {
+  closeout?: unknown
+  receiptCloseRequested?: unknown
+}): boolean {
+  return run.closeout !== undefined || run.receiptCloseRequested !== undefined
 }

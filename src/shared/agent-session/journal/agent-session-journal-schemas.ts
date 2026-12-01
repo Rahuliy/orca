@@ -251,6 +251,10 @@ const KnownItemBody = z.discriminatedUnion('kind', [
     threadGoal: AgentJournalThreadGoalStateSchema.optional(),
     failure: AgentSessionFailureFactSchema.optional(),
     orcaStop: z.object({ cause: z.string().min(1) }).optional(),
+    automationCloseout: z.unknown().optional(),
+    automationCloseoutSha256: z.string().optional(),
+    automationReceipt: z.unknown().optional(),
+    automationReceiptSha256: z.string().optional(),
     forkedFrom: z
       .object({
         sessionId: z.string().min(1),

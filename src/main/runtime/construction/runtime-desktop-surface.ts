@@ -10,11 +10,15 @@ export type RendererRequest = {
   timeoutMessage: string
   signal?: AbortSignal
   abortMessage?: string
+  mainFrameOnly?: true
 }
 
 export type RendererReply = { requestId: string }
 
 export type RuntimeDesktopSurface = {
+  /** Native document identities for a per-conversation automation input lease; absent is unknown. */
+  automationInputClients?(): readonly { windowId: number; documentId: string }[] | null
+  automationInputEpoch?(): number
   /** Headless hosts retain the formatter's English defaults. */
   translateNotification?(key: string, fallback: string, values?: Record<string, unknown>): string
   /** This machine's own idle state; undefined is unknown. Absent on hosts with no desktop. */
@@ -54,6 +58,8 @@ export type RuntimeDesktopSurface = {
 }
 
 const inertDesktopSurface: RuntimeDesktopSurface = {
+  automationInputClients: () => [],
+  automationInputEpoch: () => 0,
   showNotification: () => false,
   hasWindow: () => false,
   hasLiveRenderer: () => false,

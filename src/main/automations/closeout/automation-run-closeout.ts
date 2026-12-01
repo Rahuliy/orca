@@ -52,6 +52,7 @@ export function sameAutomationCloseoutBinding(
 ): boolean {
   return (
     left.automationId === right.automationId &&
+    left.botId === right.botId &&
     left.runId === right.runId &&
     left.workspaceId === right.workspaceId &&
     left.sessionId === right.sessionId &&
@@ -59,7 +60,8 @@ export function sameAutomationCloseoutBinding(
     left.promptMessageId === right.promptMessageId &&
     left.runtimeFence === right.runtimeFence &&
     left.contextGeneration === right.contextGeneration &&
-    left.homeSessionId === right.homeSessionId
+    left.homeSessionId === right.homeSessionId &&
+    left.homeWorkspaceId === right.homeWorkspaceId
   )
 }
 
@@ -73,13 +75,16 @@ function runMatchesBinding(run: AutomationRun, binding: AutomationCloseoutBindin
   )
 }
 
-/** All completed gates still retain: the host cannot yet prove client input custody at close. */
+/** Durable prerequisites; the finalizer separately acquires native/client input custody. */
 export function automationCloseoutHold(
   run: AutomationRun,
   policy: AutomationReceiptPolicy,
   current: AutomationCloseoutBinding
 ): AutomationCloseoutHold {
   const closeout = run.closeout
+  if (closeout?.revoked) {
+    return 'personal-takeover'
+  }
   if (
     !closeout ||
     !runMatchesBinding(run, current) ||
@@ -159,7 +164,8 @@ export async function registerAutomationCompletionReceipt(
   await verifyAutomationReceiptArtifacts(body, store.readArtifact)
   return store.inAutomationLane(binding.automationId, async () => {
     const run = store.readRun(binding.automationId, binding.runId)
-    const closeout = run?.closeout
+    const closeout =
+      (await store.readCommittedCloseout(binding.automationId, binding.runId)) ?? run?.closeout
     const current = store.currentBinding()
     if (
       !run ||
@@ -187,7 +193,7 @@ export async function registerAutomationCompletionReceipt(
     await store.writeCloseout(run, {
       ...closeout,
       receipt,
-      state: 'retained',
+      state: closeout.receipt ? closeout.state : 'retained',
       reason: closeout.receipt
         ? closeout.reason
         : body.outcome === 'failed'

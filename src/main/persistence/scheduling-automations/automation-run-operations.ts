@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { captureAutomationReceiptCloseRequest } from '../../../shared/automations/history/automation-run-closeout'
 import { isDeepStrictEqual } from 'node:util'
 import {
   AUTOMATION_RUN_CANCELLED_ERROR,
@@ -143,6 +144,7 @@ export function createAutomationRun(
     startedAt: null,
     dispatchedAt: null,
     createdAt: now,
+    ...captureAutomationReceiptCloseRequest(automation.receiptClosePolicy, now),
     ...(event ? { event } : {}),
     // Every event run names its source, even with no actor: a bot request it sends is marked as started by it.
     ...(event

@@ -1,3 +1,4 @@
+import type { RuntimeAutomationCloseout } from '../../../automations/closeout/runtime-automation-closeout'
 import type { AutomationsChangedPayload } from '../../../../shared/remote-runtime/session-graph/runtime-client-events'
 import type {
   AutomationOwnerPrecondition,
@@ -24,6 +25,20 @@ import type { AutomationBatchUpdateResult } from '../../../persistence/schedulin
 import { OrcaRuntimeWithCrewOperations } from './crew-operations'
 
 export abstract class OrcaRuntimeWithAutomationApiOperations extends OrcaRuntimeWithCrewOperations {
+  automationCloseout: RuntimeAutomationCloseout | null = null
+  configureAutomationReceiptCloseout(
+    id: string,
+    enabled: boolean,
+    expectedOwner?: AutomationOwnerPrecondition
+  ): Promise<Automation> {
+    this.automation.assertOwner(id, expectedOwner, 'mutate')
+    if (!this.automationCloseout) {
+      throw new Error('Automation receipt closure is unavailable.')
+    }
+    return this.automationCloseout.configure(id, enabled, () =>
+      this.automation.assertOwner(id, expectedOwner, 'mutate')
+    )
+  }
   abstract notifyAutomationsChanged(payload?: AutomationsChangedPayload): void
 
   private readAutomationRuns<T>(

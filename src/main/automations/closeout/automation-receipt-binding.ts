@@ -1,0 +1,31 @@
+import { timingSafeEqual } from 'node:crypto'
+import type { RuntimeAutomationCloseout } from './runtime-automation-closeout'
+import type { AutomationCloseoutBinding } from '../../../shared/automations/history/automation-run-closeout'
+
+export function resolveAutomationReceiptBinding(
+  owner: RuntimeAutomationCloseout,
+  runId: string,
+  sessionId: string,
+  spawnToken: string
+): AutomationCloseoutBinding | null {
+  const run = owner.read(runId)
+  const record = owner.host().deps.store.requireWritableRecord(sessionId)
+  const binding = run?.closeout?.binding
+  const nativeToken = record.lease.ownerProcess?.spawnToken
+  const proof = typeof spawnToken === 'string' ? Buffer.from(spawnToken) : null
+  if (
+    !nativeToken ||
+    !proof ||
+    proof.length !== Buffer.byteLength(nativeToken) ||
+    !timingSafeEqual(proof, Buffer.from(nativeToken))
+  ) {
+    return null
+  }
+  return binding &&
+    record.lease.runtimeFence === binding.runtimeFence &&
+    record.location.workspaceId === binding.workspaceId &&
+    (record.providerContextBoundary?.afterFence ?? 0) === binding.contextGeneration &&
+    !record.lease.unreconciled
+    ? binding
+    : null
+}

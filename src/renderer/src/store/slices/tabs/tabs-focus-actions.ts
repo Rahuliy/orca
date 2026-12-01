@@ -5,6 +5,7 @@ import { selectActiveTabForWorktree } from './active-tab-selection'
 import type { Tab } from '../../../../../shared/workspace-layout/tab-groups/tab-types'
 import type { AppState } from '../../types'
 import { ORCA_LAYOUT_OWNER_IS_MAIN } from '../../../../../shared/workspace-layout/layout-owner-switch'
+import { automationDesktopInput } from '../../../components/native-chat/drafts/automation-desktop-input'
 import { withPreviewEnded } from './tab-preview-flag'
 import { endsPreviewHere, promotePreviewTabsThroughLayoutOwner } from './preview-tab-promotion'
 import {
@@ -93,6 +94,14 @@ export function createTabsFocusActions(
       ),
 
     activateTab: (tabId, opts) => {
+      const target = findTabAndWorktree(get().unifiedTabsByWorktree, tabId)?.tab
+      if (
+        target?.contentType === 'agent-session' &&
+        (!target.executionHostId || target.executionHostId === 'local') &&
+        automationDesktopInput.intent(target.entityId, () => get().activateTab(tabId, opts))
+      ) {
+        return
+      }
       const promoted: Tab[] = []
       set((state) => {
         const scopedWorktreeId = opts?.worktreeId

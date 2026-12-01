@@ -68,11 +68,15 @@ export function runtimeNoteToChat(
   runtime: OrcaRuntimeService,
   chats: ReturnType<typeof runtimeBotChats>
 ): BotRunNoteDependencies['noteToChat'] {
-  return async (bot, note) =>
-    writeStructuredAgentSessionOrcaNote(
+  return async (bot, note) => {
+    if (runtime.automationCloseout?.read(note.runId)?.closeout) {
+      return
+    }
+    return writeStructuredAgentSessionOrcaNote(
       await requireStructuredHost(runtime),
       await chats.ensure(bot.id),
       automationResultNoteClientMessageId(note.runId),
       automationResultNoteBody(note)
     )
+  }
 }

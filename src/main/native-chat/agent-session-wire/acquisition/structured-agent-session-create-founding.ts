@@ -203,7 +203,12 @@ export async function foundConversation(
       await params.fork?.revalidate()
       const first = options.firstMessage
       if (first) {
-        await options.beforeFirstMessage?.()
+        await options.beforeFirstMessage?.({
+          fresh: prior === null,
+          record: candidate.record,
+          operationId: params.envelope.clientOperationId,
+          messageId: first.clientMessageId
+        })
         const send = () =>
           performSend(
             {

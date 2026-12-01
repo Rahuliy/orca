@@ -37,6 +37,25 @@ export function registerRuntimeHandlers(runtime: OrcaRuntimeService): void {
   void ensureBundledMobileWebBundleCheckedAsync().catch(() => {})
   const pendingTerminalFitRestores = new Map<string, Promise<boolean>>()
   const desktopSenders = new DesktopRuntimeSenderLifecycle(runtime)
+  ipcMain.removeHandler('automation:inputIntent')
+  ipcMain.handle('automation:inputIntent', (event, args: { sessionId: string; token: string }) => {
+    const window = BrowserWindow.fromWebContents(event.sender)
+    if (
+      !window ||
+      event.senderFrame !== event.sender.mainFrame ||
+      typeof args?.sessionId !== 'string' ||
+      typeof args.token !== 'string'
+    ) {
+      throw new Error('Automation input intent requires the current desktop document.')
+    }
+    const frame = event.senderFrame
+    return runtime.automationCloseout?.cancelInput(
+      args.sessionId,
+      args.token,
+      window.id,
+      `${event.sender.id}:${frame.processId}:${frame.routingId}`
+    )
+  })
   ipcMain.removeHandler('runtime:syncWindowGraph')
   ipcMain.removeHandler('runtime:getStatus')
   ipcMain.removeHandler('runtime:call')
@@ -80,6 +99,10 @@ export function registerRuntimeHandlers(runtime: OrcaRuntimeService): void {
       if (window.isDestroyed() || frame !== event.sender.mainFrame) {
         throw new Error('Runtime graph sender changed during publication')
       }
+      runtime.automationCloseout?.reconcileDesktop(
+        window.id,
+        `${event.sender.id}:${frame.processId}:${frame.routingId}`
+      )
       // Only the authoritative window's accepted graph may publish its project catalog.
       if (
         graph.projectSectionCatalog &&

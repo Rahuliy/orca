@@ -5,6 +5,38 @@ import { ownedRun, runFixture } from './automation-closeout.test-fixture'
 import type { AutomationRun } from '../../../shared/automations/history/automation-run'
 
 describe('receipt closeout retention ownership', () => {
+  it('pins an opted-in unsupported terminal even before fresh conversation ownership exists', async () => {
+    const run: AutomationRun = {
+      ...runFixture(),
+      status: 'completed',
+      sessionKind: 'terminal',
+      terminalPaneKey: 'unsupported-pane',
+      terminalPtyId: 'unsupported-pty',
+      receiptCloseRequested: {
+        activationId: 'activation-1',
+        activatedAt: 100,
+        retentionReason: 'fresh-local-ownership-unconfirmed-or-unsupported'
+      }
+    }
+    const retention = createRunTerminalRetention({
+      listRuns: () => [run],
+      terminalClientUse: () => 'unused',
+      runTerminalAlive: () => false,
+      runPaneKept: () => false,
+      shellAloneAtPrompt: async () => true,
+      closeRunTerminal: async () => {
+        throw new Error('Requested terminal reached legacy close')
+      },
+      runOwnsWorkspace: () => false,
+      sleepRunWorkspace: async () => true,
+      forgetRunTerminal: async () => {
+        throw new Error('Requested terminal reached legacy forget')
+      },
+      inAutomationLane: async (_id, operation) => operation()
+    })
+    expect(await retention.drain()).toBe(0)
+    expect(pruneAutomationRuns([run], 0).map((entry) => entry.id)).toEqual(['run-1'])
+  })
   it('keeps unsupported/no-receipt/failed terminals and history through drain, rollback and restart', async () => {
     const runs: AutomationRun[] = ['completed', 'dispatch_failed'].map((status, index) => ({
       ...ownedRun(),

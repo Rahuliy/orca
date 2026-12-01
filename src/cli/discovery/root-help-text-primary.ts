@@ -92,6 +92,8 @@ export const ROOT_HELP_TEXT_PRIMARY = [
   '  automations run           Run an Orca automation now',
   '  automations runs          List automation run history',
   '  automations cancel-run    Cancel an automation run Orca still shows as running',
+  '  automations close-policy Set future local receipt closure (--enabled/--disabled)',
+  '  automations receipt       Register this native run’s completion receipt (--file)',
   '',
   'Bots:',
   '  bot reply                 Answer, as the bot, where this run was woken',

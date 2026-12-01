@@ -23,6 +23,7 @@ import {
   Destination,
   ExpectedOwner,
   OptionalNullablePlainString,
+  OwnerPreconditionSelector,
   SetupDecision,
   TaskSourceContext,
   TuiAgent,
@@ -30,6 +31,14 @@ import {
 } from './automation-selector-params'
 
 export * from './automation-selector-params'
+
+export const AutomationCloseoutConfigure = lazyZodSchema(() =>
+  z.strictObject({
+    id: requiredString('Missing automation id'),
+    enabled: z.boolean(),
+    expectedOwner: z.strictObject({ selector: OwnerPreconditionSelector })
+  })
+)
 
 // Why strict: null or a non-string must fail rather than fall back to "omitted", which preserves.
 const ExtraAgentArgs = lazyZodSchema(() =>
