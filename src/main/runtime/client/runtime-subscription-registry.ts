@@ -33,6 +33,10 @@ export class RuntimeSubscriptionRegistry {
     return this.registrationVersion
   }
 
+  connectionIds(): readonly string[] {
+    return [...this.subscriptionsByConnection.keys()]
+  }
+
   register(
     subscriptionId: string,
     cleanup: SubscriptionCleanup,

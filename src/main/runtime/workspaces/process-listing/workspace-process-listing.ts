@@ -1,4 +1,6 @@
 import type { StructuredAgentSessionHostRequest } from '../../agent-session/installation/structured-agent-session-runtime'
+import type { OrcaRuntimeService } from '../../orca-runtime'
+import { createAutomationInputJournalObserver } from '../../../automations/closeout/automation-input-journal-observer'
 import { getRepoHostIdentityForParts } from '../../../../shared/repository/repo-host-identity'
 import { createRepoRowExecutionHostLookup } from '../../../../shared/execution-host/worktree-execution-host-resolution'
 import { resolveWorktreeHostRouting } from '../catalog/worktree-launch-host-repo'
@@ -235,6 +237,10 @@ export abstract class OrcaRuntimeWithGetWorktreePs extends RuntimeChatWorkerEven
         structuredAgentCatalogDependencies: () => this.structuredAgentCatalogDependencies(),
         botStructuredSessionHostDeps: (requireStore) =>
           this.botStructuredSessionHostDeps(requireStore),
+        observeCommittedRows: createAutomationInputJournalObserver(
+          // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: this runtime mixin has OrcaRuntimeService as its sole concrete implementation.
+          this as unknown as OrcaRuntimeService
+        ),
         usageLimitAutoContinueHostDeps: () => this.usageLimitAutoContinueHostDeps(),
         resolveStructuredAgentLaunchAccountHome: (record, purpose) =>
           this.resolveStructuredAgentLaunchAccountHome(record, purpose),

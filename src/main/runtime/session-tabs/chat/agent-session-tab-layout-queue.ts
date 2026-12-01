@@ -131,5 +131,5 @@ export function createChatTabLayoutQueue(deps: {
     })
     return queue
   }
-  return Object.assign(enqueue, { pendingOpens: () => [...pending] })
+  return Object.assign(enqueue, { pendingOpens: () => [...pending], settled: () => queue })
 }

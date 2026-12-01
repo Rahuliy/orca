@@ -1,4 +1,5 @@
 import type { SleepingMailUiApi } from './ui-sleeping-mail-api'
+import type { AutomationInputUiApi } from './ui-automation-input-api'
 import type {
   RuntimeEditorTabReveal,
   RuntimeFileOpenPosition
@@ -308,4 +309,5 @@ export type UiCommandEventApi = {
   respondProjectMovePause?: (response: ProjectMovePauseResponse) => void
   onTerminalZoom: (callback: (direction: 'in' | 'out' | 'reset') => void) => () => void
   onSystemResumed: (callback: () => void) => () => void
-} & SleepingMailUiApi
+} & SleepingMailUiApi &
+  AutomationInputUiApi

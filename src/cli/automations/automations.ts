@@ -72,6 +72,7 @@ import {
 import { callerChat } from './automation-caller-chat'
 import { getOnceFlags } from './automation-once-flag'
 import { watchPrCreateFlags } from './automation-watch-pr'
+import { AUTOMATION_CLOSEOUT_HANDLERS } from './automation-closeout-cli'
 
 type AutomationCreateParams = Omit<AutomationCreateInput, 'projectId' | 'timezone'> & {
   destination?: AutomationDestination
@@ -114,6 +115,7 @@ async function resolveAutomationMutationState(
 }
 
 export const AUTOMATION_HANDLERS: Record<string, CommandHandler> = {
+  ...AUTOMATION_CLOSEOUT_HANDLERS,
   ...AUTOMATION_EVENT_TRIGGER_HANDLERS,
   ...AUTOMATION_RUN_CANCEL_HANDLERS,
   'automations list': async ({ client, json }) => {

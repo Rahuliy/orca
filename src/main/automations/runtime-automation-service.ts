@@ -21,6 +21,7 @@ import type { AutomationLaunch, AutomationLauncher } from './launch/automation-l
 import type { launchAutomationChatAgent } from './launch/automation-chat-agent-launch'
 import type { launchAutomationTerminalAgent } from './launch/automation-terminal-launch'
 import type { automationRunSetupSkip } from './launch/automation-run-setup-skip'
+import { RuntimeAutomationCloseout } from './closeout/runtime-automation-closeout'
 
 const MAX_REMEMBERED_LAUNCHES = 256
 
@@ -282,6 +283,7 @@ export function createRuntimeAutomationService(input: {
     },
     isHostQuitting: input.isHostQuitting,
     onAutomationsChanged: (payload) => runtime.notifyAutomationsChanged(payload),
+    onRunSettled: (run) => runtime.automationCloseout?.schedule(run),
     allowRemoteHostScheduling: input.allowRemoteHostScheduling,
     ...botAutomationServiceOptions(runtime),
     chatDispatcher,
@@ -292,8 +294,10 @@ export function createRuntimeAutomationService(input: {
     runTerminalRetention: (owner) => createRuntimeRunTerminalRetention(owner, store, runtime)
   })
   service.wakeGate.settled = () => automationSystemSettled()
+  runtime.automationCloseout = new RuntimeAutomationCloseout(store, runtime, service)
   runtime.setAutomationService(service)
   bindBotAutomations(service, store, runtime)
+  runtime.automationCloseout.recover()
   return service
 }
 
