@@ -154,8 +154,11 @@ For a structured destination its canonical hash and saved item/cursor read back 
 For a terminal-backed destination the existing durable Run mailbox stores a deterministic status
 message ID and full context/hash, read back under the exact coordinator binding. The source run's
 pinned journal then stores the return message/sequence and destination snapshot independently of
-mailbox retention. Closing the source does not close or replace the Home. The existing mailbox
-notification path wakes that Run; storage acceptance is not terminal keystroke or human-read proof.
+mailbox retention. Closing the source does not close or replace the Home. This route guarantees
+durable stored return/readback plus invocation of the existing notification kickoff. Only synchronous
+kickoff exceptions veto return through this call. Downstream void/queued delivery failures or
+deferrals are not acknowledged and do not automatically veto retirement. This is not recipient
+delivery, actual terminal input, Home consumption or human-read evidence.
 A raw terminal-only mailbox is explicitly unsupported because native routing warns its delivery
 is not durable after the terminal closes. Normal retained/failure bot result notes remain available
 regardless of receipt, policy or input admission; receipt enrichment revises their same stable ID.
@@ -192,8 +195,10 @@ acknowledgement. Automation requires native durable hide, exact live/saved tab a
 provider death proof and unchanged Home. It persists separate `intent`, `stopped`, `retired` and
 `closed` evidence. A partial stop/hide stays visibly pending. Restart never blindly repeats Stop:
 unsettled ownership/input is revoked and the tab retained/reopened. Recovery reads canonical journal evidence before trusting a closed profile projection; missing,
-unreadable or newer revocation evidence cannot affirm closure. Consistent acknowledged closed
-records remain retired; transcripts and recovery evidence remain readable/reopenable.
+unreadable or newer revocation evidence cannot affirm closure. A closed canonical journal ahead of
+a pending profile projection is retained and reopened; recovery never clears personal revocation
+to accept closure. Only matching, unrevoked closed journal/profile records with coherent custody
+remain retired; transcripts and recovery evidence remain readable/reopenable.
 
 Marked runs (including opted-in unsupported/no-receipt/failed terminal fallbacks) remain excluded
 from legacy receipt-blind cleanup and history pruning after policy rollback. History is pinned;

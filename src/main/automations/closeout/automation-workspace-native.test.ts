@@ -231,3 +231,29 @@ it('retains protocol-v1 desktop replies even when they echo the correct lease to
   expect(rig.current().closeout?.reason).toBe('input-custody-unavailable')
   expect(rig.stop).toHaveBeenCalledTimes(0)
 })
+
+it('reuses the durable return row after synchronous notification kickoff fails without stopping early', async () => {
+  const rig = await nativeCloseoutFixture(true, 'workspace-mailbox')
+  await rig.receipt()
+  await rig.finish()
+  vi.mocked(rig.runtime.notifyMessageArrived).mockImplementationOnce(() => {
+    throw new Error('notification kickoff failed synchronously')
+  })
+  await rig.finalize()
+  const db = rig.runtime.getOrchestrationDb()
+  const message = db.getMessageById(`automation-result:${rig.runId}`)
+  expect(message?.to_handle).toBe(`run:${rig.homeRun!.id}`)
+  expect(rig.current().closeout?.reason).toBe('return-failed')
+  expect(rig.current().closeout?.homeReturn).toBeUndefined()
+  expect((await readAutomationCloseoutJournal(rig.host, rig.current()))?.returnError).toContain(
+    'notification kickoff failed synchronously'
+  )
+  expect(rig.host.getSessionTabId(C)).not.toBeNull()
+  expect(rig.stop).toHaveBeenCalledTimes(0)
+  await rig.finalize()
+  expect(rig.current().closeout?.state).toBe('closed')
+  expect(rig.current().closeout?.homeReturn?.itemId).toBe(message?.id)
+  expect(db.getMessageById(message!.id)?.sequence).toBe(message?.sequence)
+  expect(rig.host.getSessionTabId(B)).not.toBeNull()
+  expect(rig.stop).toHaveBeenCalledTimes(1)
+})

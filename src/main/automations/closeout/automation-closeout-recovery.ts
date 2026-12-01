@@ -1,3 +1,4 @@
+import { canonicalAgentSessionDigest } from '../../../shared/agent-session/lifecycle/operations/agent-session-mutation-envelope'
 import type { RuntimeAutomationCloseout } from './runtime-automation-closeout'
 import { readAutomationCloseoutJournal } from './automation-closeout-journal'
 import { structuredSessionRetirementSettled } from '../../runtime/agent-session/lifecycle/structured-agent-session-close'
@@ -20,7 +21,14 @@ export function recoverAutomationCloseouts(owner: RuntimeAutomationCloseout): vo
           throw new Error('Canonical closed evidence is unavailable.')
         }
         const canonical = committed ?? run.closeout!
-        if (canonical.state === 'closed' && !canonical.revoked) {
+        if (
+          canonical.state === 'closed' &&
+          !canonical.revoked &&
+          run.closeout?.state === 'closed' &&
+          !run.closeout.revoked &&
+          !owner.revoked.has(canonical.binding.sessionId) &&
+          canonicalAgentSessionDigest(canonical) === canonicalAgentSessionDigest(run.closeout)
+        ) {
           const binding = canonical.binding
           const record = owner.host().deps.store.requireWritableRecord(binding.sessionId)
           const queued = await (
@@ -29,6 +37,7 @@ export function recoverAutomationCloseouts(owner: RuntimeAutomationCloseout): vo
           if (
             run.status === 'completed' &&
             !run.error &&
+            !owner.revoked.has(binding.sessionId) &&
             queued.kind === 'list' &&
             !queued.cards.some(isUnsettledQueuedMessage) &&
             record.lease.claimStatus === 'released' &&
@@ -44,11 +53,16 @@ export function recoverAutomationCloseouts(owner: RuntimeAutomationCloseout): vo
         if (canonical.state === 'closed') {
           owner.revoked.add(canonical.binding.sessionId)
         }
+        const revoked = canonical.revoked ?? run.closeout?.revoked
         await owner.write(run.id, {
           ...canonical,
           state: canonical.close ? 'close-pending' : 'retained',
-          reason: canonical.revoked ? 'personal-takeover' : 'input-custody-unavailable',
-          revoked: canonical.revoked ?? {
+          reason: revoked ? 'personal-takeover' : 'input-custody-unavailable',
+          holdDetail:
+            canonical.state === 'closed' && run.closeout?.state !== 'closed'
+              ? 'canonical-closed-profile-not-closed-after-restart'
+              : canonical.holdDetail,
+          revoked: revoked ?? {
             reason: 'host-restarted-without-input-lease',
             at: Date.now()
           }
