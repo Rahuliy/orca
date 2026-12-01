@@ -158,8 +158,9 @@ mailbox retention. Closing the source does not close or replace the Home. The ex
 notification path wakes that Run; storage acceptance is not terminal keystroke or human-read proof.
 A raw terminal-only mailbox is explicitly unsupported because native routing warns its delivery
 is not durable after the terminal closes. Normal retained/failure bot result notes remain available
-regardless of receipt, policy or input admission; receipt enrichment revises their same stable ID. It does not
-create Home or invoke a model there. A transient Home commit/projection retry reads the same item;
+regardless of receipt, policy or input admission; receipt enrichment revises their same stable ID.
+Structured note storage creates no Home and invokes no model. Run-mailbox notification uses the
+existing Home delivery path and may wake its reader. A transient commit/projection retry reads the same item;
 it does not append duplicate returns. Storage acceptance is not evidence that a person or Home
 agent read it.
 
