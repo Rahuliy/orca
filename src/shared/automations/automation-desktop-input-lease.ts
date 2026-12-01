@@ -66,7 +66,7 @@ export class AutomationDesktopInputLease {
     if (phase === 'reconcile') {
       await this.deps.hydrate()
       return {
-        protocolVersion: 1,
+        protocolVersion: 2,
         requestId: request.requestId,
         token,
         sessionId,
@@ -116,6 +116,6 @@ export class AutomationDesktopInputLease {
         lease.released = true
       }
     }
-    return { protocolVersion: 1, requestId: request.requestId, sessionId, token, frozen }
+    return { protocolVersion: 2, requestId: request.requestId, sessionId, token, frozen }
   }
 }

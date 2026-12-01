@@ -30,7 +30,7 @@ export async function readAutomationCloseoutJournal(
     typeof raw !== 'object' ||
     !('binding' in raw) ||
     !('schemaVersion' in raw) ||
-    raw.schemaVersion !== 1
+    raw.schemaVersion !== 2
   ) {
     throw new Error('Automation closeout journal evidence is unreadable.')
   }

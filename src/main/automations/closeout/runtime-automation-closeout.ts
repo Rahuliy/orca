@@ -1,3 +1,4 @@
+import type { AutomationReturnSelection } from '../../../shared/automations/automation-return-target'
 import { configureAutomationCloseoutPolicy } from './automation-closeout-policy'
 import { resolveAutomationReceiptBinding } from './automation-receipt-binding'
 import { recoverAutomationCloseouts } from './automation-closeout-recovery'
@@ -28,6 +29,7 @@ export class RuntimeAutomationCloseout {
   private readonly pending = new Set<string>()
   private readonly dirty = new Set<string>()
   readonly disabling = new Set<string>()
+  private readonly reconcilingDocuments = new Set<string>()
   private readonly reconciledDocuments = new Set<string>()
   readonly leases = new Map<string, AutomationInputLease>()
   readonly revoked = new Set<string>()
@@ -44,8 +46,13 @@ export class RuntimeAutomationCloseout {
     )
   }
 
-  async configure(id: string, enabled: boolean, beforeWrite: () => void): Promise<Automation> {
-    return configureAutomationCloseoutPolicy(this, id, enabled, beforeWrite)
+  async configure(
+    id: string,
+    enabled: boolean,
+    beforeWrite: () => void,
+    returnTo?: AutomationReturnSelection
+  ): Promise<Automation> {
+    return configureAutomationCloseoutPolicy(this, id, enabled, beforeWrite, returnTo)
   }
 
   async ownFresh(
@@ -272,12 +279,19 @@ export class RuntimeAutomationCloseout {
 
   reconcileDesktop(windowId: number, documentId: string): void {
     const key = `${windowId}:${documentId}`
-    if (this.reconciledDocuments.has(key)) {
+    if (this.reconciledDocuments.has(key) || this.reconcilingDocuments.has(key)) {
       return
     }
-    this.reconciledDocuments.add(key)
-    void reconcileAutomationDesktopInput(this, windowId, documentId).catch((error: unknown) =>
-      console.warn('[automations] desktop input reconciliation retained', error)
-    )
+    this.reconcilingDocuments.add(key)
+    void reconcileAutomationDesktopInput(this, windowId, documentId)
+      .then((success) => {
+        if (success) {
+          this.reconciledDocuments.add(key)
+        }
+      })
+      .catch((error: unknown) =>
+        console.warn('[automations] desktop input reconciliation retained', error)
+      )
+      .finally(() => this.reconcilingDocuments.delete(key))
   }
 }

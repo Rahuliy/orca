@@ -105,7 +105,7 @@ export class AutomationInputLease {
           }
         )
         return (
-          reply.protocolVersion === 1 &&
+          reply.protocolVersion === 2 &&
           reply.token === this.token &&
           reply.sessionId === this.sessionId &&
           reply.frozen === true

@@ -1,3 +1,4 @@
+import { registerAutomationInputHandler } from './automation-input'
 import type { RendererStatusPublication } from '../../shared/agent-status/renderer-status-publication'
 import { BrowserWindow, ipcMain } from 'electron'
 import type { OrcaRuntimeService } from '../runtime/orca-runtime'
@@ -37,25 +38,7 @@ export function registerRuntimeHandlers(runtime: OrcaRuntimeService): void {
   void ensureBundledMobileWebBundleCheckedAsync().catch(() => {})
   const pendingTerminalFitRestores = new Map<string, Promise<boolean>>()
   const desktopSenders = new DesktopRuntimeSenderLifecycle(runtime)
-  ipcMain.removeHandler('automation:inputIntent')
-  ipcMain.handle('automation:inputIntent', (event, args: { sessionId: string; token: string }) => {
-    const window = BrowserWindow.fromWebContents(event.sender)
-    if (
-      !window ||
-      event.senderFrame !== event.sender.mainFrame ||
-      typeof args?.sessionId !== 'string' ||
-      typeof args.token !== 'string'
-    ) {
-      throw new Error('Automation input intent requires the current desktop document.')
-    }
-    const frame = event.senderFrame
-    return runtime.automationCloseout?.cancelInput(
-      args.sessionId,
-      args.token,
-      window.id,
-      `${event.sender.id}:${frame.processId}:${frame.routingId}`
-    )
-  })
+  registerAutomationInputHandler(runtime)
   ipcMain.removeHandler('runtime:syncWindowGraph')
   ipcMain.removeHandler('runtime:getStatus')
   ipcMain.removeHandler('runtime:call')

@@ -1,3 +1,7 @@
+import {
+  automationReturnTargetCurrent,
+  resolveAutomationReturnTarget
+} from './automation-return-target'
 import type { RuntimeAutomationCloseout } from './runtime-automation-closeout'
 import type { Automation } from '../../../shared/automations/automation-definition'
 import type { AutomationRun } from '../../../shared/automations/history/automation-run'
@@ -20,23 +24,31 @@ export function captureFreshAutomationCloseout(
     !opening.fresh ||
     !automationSupportsReceiptClosure(automation) ||
     !requested.receiptCloseRequested ||
-    !automation.receiptClosePolicy ||
-    !automation.bot
+    !automation.receiptClosePolicy
   ) {
     return
   }
   const run = owner.read(requested.id)
-  const host = owner.host()
-  const home = owner.store.getBots().find((bot) => bot.id === automation.bot!.botId)?.chatSessionId
-  const homeRecord = home ? host.deps.store.getConversation(home) : null
+  const home = automation.bot
+    ? owner.store.getBots().find((bot) => bot.id === automation.bot!.botId)?.chatSessionId
+    : undefined
+  let destination = requested.receiptCloseRequested.returnTarget
+  if (automation.bot && home) {
+    try {
+      destination = resolveAutomationReturnTarget(owner, { kind: 'structured', sessionId: home })
+    } catch {
+      return
+    }
+  }
   const desktop = getRuntimeDesktopSurface()
   const clients = desktop.automationInputClients?.()
   const epoch = desktop.automationInputEpoch?.()
   if (
     !run ||
-    !home ||
-    home === opening.record.sessionId ||
-    !homeRecord ||
+    (!automation.bot && opening.record.location.workspaceId !== automation.workspaceId) ||
+    !destination ||
+    !automationReturnTargetCurrent(owner, destination) ||
+    (destination.kind === 'structured' && destination.sessionId === opening.record.sessionId) ||
     opening.record.location.executionHostId !== 'local' ||
     opening.record.location.wslDistro ||
     opening.record.providerHandleChain.length ||
@@ -53,12 +65,13 @@ export function captureFreshAutomationCloseout(
       protectedSession: false,
       binding: {
         automationId: automation.id,
-        botId: automation.bot.botId,
+        origin: automation.bot
+          ? { kind: 'bot', botId: automation.bot.botId }
+          : { kind: 'workspace' },
+        destination,
         runId: run.id,
         workspaceId: opening.record.location.workspaceId,
         sessionId: opening.record.sessionId,
-        homeSessionId: home,
-        homeWorkspaceId: homeRecord.location.workspaceId,
         launchOperationId: opening.operationId,
         promptMessageId: opening.messageId,
         runtimeFence: nextAgentSessionFence(opening.record.lease),

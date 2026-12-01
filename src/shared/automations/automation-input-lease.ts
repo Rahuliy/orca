@@ -10,7 +10,7 @@ export type AutomationInputLeaseRequest = {
 }
 
 export type AutomationInputLeaseReply = {
-  protocolVersion: 1
+  protocolVersion: 2
   requestId: string
   token: string
   sessionId: string

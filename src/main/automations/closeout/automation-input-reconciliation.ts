@@ -8,7 +8,7 @@ export async function reconcileAutomationDesktopInput(
   owner: RuntimeAutomationCloseout,
   windowId: number,
   documentId: string
-): Promise<void> {
+): Promise<boolean> {
   const desktop = getRuntimeDesktopSurface()
   const current = () =>
     desktop
@@ -36,11 +36,31 @@ export async function reconcileAutomationDesktopInput(
       })
       .catch(() => null)
     if (!reply) {
-      return
+      owner.noteSessionInput(
+        closeout.binding.sessionId,
+        undefined,
+        'private-draft-reconciliation-unavailable'
+      )
+      return false
+    }
+    if (
+      !current() ||
+      reply.protocolVersion !== 2 ||
+      reply.token !== token ||
+      reply.sessionId !== closeout.binding.sessionId ||
+      typeof reply.dirty !== 'boolean' ||
+      reply.frozen !== false
+    ) {
+      owner.noteSessionInput(
+        closeout.binding.sessionId,
+        undefined,
+        'private-draft-reconciliation-unavailable'
+      )
+      return false
     }
     if (
       current() &&
-      reply?.protocolVersion === 1 &&
+      reply?.protocolVersion === 2 &&
       reply.token === token &&
       reply.sessionId === closeout.binding.sessionId &&
       reply.dirty === true
@@ -52,4 +72,5 @@ export async function reconcileAutomationDesktopInput(
       )
     }
   }
+  return current() === true
 }

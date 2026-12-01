@@ -20,7 +20,7 @@ export const AUTOMATION_SURFACE_RUNTIME_CAPABILITY = 'automations.surface.v1' as
 
 export const AUTOMATION_LAUNCH_SETUP_RUNTIME_CAPABILITY = 'automations.launch-setup.v1' as const
 export const AUTOMATION_RECEIPT_CLOSE_RUNTIME_CAPABILITY =
-  'automations.receipt-close.local-structured.v1' as const
+  'automations.receipt-close.local-structured.v2' as const
 
 export const AUTOMATION_RUNTIME_CAPABILITIES = [
   AUTOMATION_RECEIPT_CLOSE_RUNTIME_CAPABILITY,

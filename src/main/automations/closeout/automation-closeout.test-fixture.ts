@@ -8,12 +8,17 @@ import { captureAutomationRunCloseout } from './automation-run-closeout'
 export const policy = { enabled: true, activationId: 'activation-1', activatedAt: 100 } as const
 export const binding: AutomationCloseoutBinding = {
   automationId: 'automation-1',
-  botId: 'fixture-bot',
+  origin: { kind: 'bot', botId: 'fixture-bot' },
+  destination: {
+    schemaVersion: 1,
+    kind: 'structured',
+    sessionId: 'existing-home',
+    workspaceId: 'folder:fixture',
+    contextGeneration: 0
+  },
   runId: 'run-1',
   workspaceId: 'folder:fixture',
   sessionId: 'fresh-run-session',
-  homeSessionId: 'existing-home',
-  homeWorkspaceId: 'folder:fixture',
   launchOperationId: 'native-launch-1',
   promptMessageId: 'native-prompt-1',
   runtimeFence: 3,

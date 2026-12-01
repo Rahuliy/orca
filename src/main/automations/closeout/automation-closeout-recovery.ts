@@ -15,8 +15,13 @@ export function recoverAutomationCloseouts(owner: RuntimeAutomationCloseout): vo
     void owner.service
       .runInAutomationLane(run.automationId, async () => {
         await owner.runtime.ensureStructuredAgentSessionHost()
-        if (run.closeout?.state === 'closed') {
-          const binding = run.closeout.binding
+        const committed = await readAutomationCloseoutJournal(owner.host(), run)
+        if (!committed && run.closeout?.state === 'closed') {
+          throw new Error('Canonical closed evidence is unavailable.')
+        }
+        const canonical = committed ?? run.closeout!
+        if (canonical.state === 'closed' && !canonical.revoked) {
+          const binding = canonical.binding
           const record = owner.host().deps.store.requireWritableRecord(binding.sessionId)
           const queued = await (
             await owner.host().journalReads(binding.sessionId)
@@ -36,15 +41,17 @@ export function recoverAutomationCloseouts(owner: RuntimeAutomationCloseout): vo
             return
           }
         }
-        const canonical = (await readAutomationCloseoutJournal(owner.host(), run)) ?? run.closeout!
         if (canonical.state === 'closed') {
           owner.revoked.add(canonical.binding.sessionId)
         }
         await owner.write(run.id, {
           ...canonical,
           state: canonical.close ? 'close-pending' : 'retained',
-          reason: 'input-custody-unavailable',
-          revoked: { reason: 'host-restarted-without-input-lease', at: Date.now() }
+          reason: canonical.revoked ? 'personal-takeover' : 'input-custody-unavailable',
+          revoked: canonical.revoked ?? {
+            reason: 'host-restarted-without-input-lease',
+            at: Date.now()
+          }
         })
         if (canonical.close) {
           await owner.reveal(run)
@@ -71,6 +78,7 @@ export function recoverAutomationCloseouts(owner: RuntimeAutomationCloseout): vo
                 revoked: { reason: 'recovery-input-unverifiable', at: Date.now() }
               }
             })
+            await owner.reveal(current)
           })
           .catch((failure: unknown) =>
             console.warn('[automations] recovery projection unavailable', failure)

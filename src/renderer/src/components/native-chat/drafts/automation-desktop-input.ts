@@ -1,10 +1,13 @@
 import { AutomationDesktopInputLease } from '../../../../../shared/automations/automation-desktop-input-lease'
 import { structuredAgentSessionDraftScopeKey } from './native-chat-draft-scope'
 import { records, scopeListeners } from './native-chat-composer-draft-memory'
-import { hydrateNativeChatComposerDrafts } from './native-chat-composer-draft-load'
+import {
+  hydrateNativeChatComposerDraftCustody,
+  onNativeChatComposerDraftCustodyReady
+} from './native-chat-composer-draft-load'
 
 export const automationDesktopInput = new AutomationDesktopInputLease({
-  hydrate: () => hydrateNativeChatComposerDrafts(),
+  hydrate: () => hydrateNativeChatComposerDraftCustody(),
   hasPrivateInput: (sessionId) => {
     const scope = structuredAgentSessionDraftScopeKey(sessionId)
     const draft = records.get(scope)
@@ -23,12 +26,15 @@ export function installAutomationDesktopInput(): () => void {
   ) {
     return () => {}
   }
-  return window.api.ui.onAutomationInputLease((request) => {
+  const ready = onNativeChatComposerDraftCustodyReady(() => {
+    void window.api.ui.reconcileAutomationInput?.().catch(() => {})
+  })
+  const unsubscribe = window.api.ui.onAutomationInputLease((request) => {
     void automationDesktopInput.request(request).then(
       (reply) => window.api.ui.replyAutomationInputLease(reply),
       () =>
         window.api.ui.replyAutomationInputLease({
-          protocolVersion: 1,
+          protocolVersion: 2,
           requestId: request.requestId,
           token: request.token,
           sessionId: request.sessionId,
@@ -36,4 +42,8 @@ export function installAutomationDesktopInput(): () => void {
         })
     )
   })
+  return () => {
+    ready()
+    unsubscribe()
+  }
 }

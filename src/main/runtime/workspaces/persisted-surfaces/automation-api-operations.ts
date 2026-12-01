@@ -1,3 +1,4 @@
+import type { AutomationReturnSelection } from '../../../../shared/automations/automation-return-target'
 import type { RuntimeAutomationCloseout } from '../../../automations/closeout/runtime-automation-closeout'
 import type { AutomationsChangedPayload } from '../../../../shared/remote-runtime/session-graph/runtime-client-events'
 import type {
@@ -29,14 +30,18 @@ export abstract class OrcaRuntimeWithAutomationApiOperations extends OrcaRuntime
   configureAutomationReceiptCloseout(
     id: string,
     enabled: boolean,
-    expectedOwner?: AutomationOwnerPrecondition
+    expectedOwner?: AutomationOwnerPrecondition,
+    returnTo?: AutomationReturnSelection
   ): Promise<Automation> {
     this.automation.assertOwner(id, expectedOwner, 'mutate')
     if (!this.automationCloseout) {
       throw new Error('Automation receipt closure is unavailable.')
     }
-    return this.automationCloseout.configure(id, enabled, () =>
-      this.automation.assertOwner(id, expectedOwner, 'mutate')
+    return this.automationCloseout.configure(
+      id,
+      enabled,
+      () => this.automation.assertOwner(id, expectedOwner, 'mutate'),
+      returnTo
     )
   }
   abstract notifyAutomationsChanged(payload?: AutomationsChangedPayload): void

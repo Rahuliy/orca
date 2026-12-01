@@ -31,14 +31,15 @@ export function captureAutomationRunCloseout(
     run.closeout !== undefined ||
     launch.origin !== 'fresh-local-chat' ||
     launch.protectedSession ||
-    launch.binding.sessionId === launch.binding.homeSessionId ||
+    (launch.binding.destination.kind === 'structured' &&
+      launch.binding.sessionId === launch.binding.destination.sessionId) ||
     launch.binding.runId !== run.id ||
     launch.binding.automationId !== run.automationId
   ) {
     return null
   }
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     policy: { activationId: policy.activationId, activatedAt: policy.activatedAt },
     binding: structuredClone(launch.binding),
     state: 'retained',
@@ -52,7 +53,7 @@ export function sameAutomationCloseoutBinding(
 ): boolean {
   return (
     left.automationId === right.automationId &&
-    left.botId === right.botId &&
+    JSON.stringify(left.origin) === JSON.stringify(right.origin) &&
     left.runId === right.runId &&
     left.workspaceId === right.workspaceId &&
     left.sessionId === right.sessionId &&
@@ -60,8 +61,7 @@ export function sameAutomationCloseoutBinding(
     left.promptMessageId === right.promptMessageId &&
     left.runtimeFence === right.runtimeFence &&
     left.contextGeneration === right.contextGeneration &&
-    left.homeSessionId === right.homeSessionId &&
-    left.homeWorkspaceId === right.homeWorkspaceId
+    JSON.stringify(left.destination) === JSON.stringify(right.destination)
   )
 }
 
@@ -131,7 +131,7 @@ export function automationCloseoutHold(
   }
   if (
     !closeout.homeReturn ||
-    closeout.homeReturn.homeSessionId !== current.homeSessionId ||
+    JSON.stringify(closeout.homeReturn.destination) !== JSON.stringify(current.destination) ||
     closeout.homeReturn.receiptSha256 !== receipt.sha256
   ) {
     return 'awaiting-home-return'

@@ -20,7 +20,8 @@ export const AUTOMATION_CLOSEOUT_METHODS = [
         automation: await context.runtime.configureAutomationReceiptCloseout(
           params.id,
           params.enabled,
-          params.expectedOwner
+          params.expectedOwner,
+          params.returnTo
         )
       }
     }

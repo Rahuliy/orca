@@ -24,11 +24,23 @@ export const AUTOMATION_CLOSEOUT_HANDLERS: Record<string, CommandHandler> = {
     if (enabled === undefined) {
       throw new Error('Choose --enabled or --disabled explicitly.')
     }
+    const returnSession =
+      typeof flags['return-session'] === 'string' ? flags['return-session'] : undefined
+    const returnRun = typeof flags['return-run'] === 'string' ? flags['return-run'] : undefined
+    if (returnSession && returnRun) {
+      throw new Error('Choose one existing return session or Run mailbox.')
+    }
+    const returnTo = returnSession
+      ? { kind: 'structured', sessionId: returnSession }
+      : returnRun
+        ? { kind: 'run-mailbox', runId: returnRun }
+        : undefined
     const shown = await client.call<AutomationShowPayload>('automation.show', { id })
     const result = await client.call('automation.closeout.configure', {
       id,
       enabled,
-      expectedOwner: shown.result.owner
+      expectedOwner: shown.result.owner,
+      ...(returnTo ? { returnTo } : {})
     })
     printResult(result, json, (value) => JSON.stringify(value))
   },

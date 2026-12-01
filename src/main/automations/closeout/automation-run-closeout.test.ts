@@ -140,7 +140,7 @@ describe('native automation receipt custody', () => {
         closeout: {
           ...r.state.automationRuns[0].closeout!,
           homeReturn: {
-            homeSessionId: 'existing-home',
+            destination: binding.destination,
             itemId: 'home-note-1',
             journalCursor: 'home-cursor-1',
             receiptSha256: receipt.sha256

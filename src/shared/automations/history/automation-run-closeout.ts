@@ -1,12 +1,15 @@
+import type {
+  AutomationReceiptClosePolicy,
+  AutomationReturnTarget
+} from '../automation-return-target'
+
 /** Native-only closeout evidence. No RPC may accept this record from a job. */
-export type AutomationReceiptCloseRequest = {
-  activationId: string
-  activatedAt: number
+export type AutomationReceiptCloseRequest = AutomationReceiptClosePolicy & {
   retentionReason?: string
 }
 
 export function captureAutomationReceiptCloseRequest(
-  policy: { activationId: string; activatedAt: number } | null | undefined,
+  policy: AutomationReceiptClosePolicy | null | undefined,
   now: number
 ): { receiptCloseRequested?: AutomationReceiptCloseRequest } {
   return policy && now >= policy.activatedAt
@@ -21,7 +24,8 @@ export function captureAutomationReceiptCloseRequest(
 
 export type AutomationCloseoutBinding = {
   automationId: string
-  botId: string
+  origin: { kind: 'bot'; botId: string } | { kind: 'workspace' }
+  destination: AutomationReturnTarget
   runId: string
   workspaceId: string
   sessionId: string
@@ -29,8 +33,6 @@ export type AutomationCloseoutBinding = {
   promptMessageId: string
   runtimeFence: number
   contextGeneration: number
-  homeSessionId: string
-  homeWorkspaceId: string
 }
 
 export type AutomationCompletionReceipt = {
@@ -62,7 +64,7 @@ export type AutomationCloseoutHold =
   | 'close-pending'
 
 export type AutomationRunCloseout = {
-  schemaVersion: 1
+  schemaVersion: 2
   /** Captured at the trusted fresh launch, never inferred for retained runs. */
   binding: AutomationCloseoutBinding
   policy: { activationId: string; activatedAt: number }
@@ -83,7 +85,7 @@ export type AutomationRunCloseout = {
     outcome: 'success' | 'failed' | 'interrupted'
   }
   homeReturn?: {
-    homeSessionId: string
+    destination: AutomationReturnTarget
     itemId: string
     journalCursor: string
     receiptSha256: string

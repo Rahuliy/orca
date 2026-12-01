@@ -1,3 +1,4 @@
+import { automationReturnTargetCurrent } from './automation-return-target'
 import type { RuntimeAutomationCloseout } from './runtime-automation-closeout'
 import { finalizeAutomationRun } from './automation-run-finalizer'
 import { automationFinalTurn, readAutomationCloseoutJournal } from './automation-closeout-journal'
@@ -36,12 +37,15 @@ export async function finalizeRuntimeAutomationCloseout(
     store.listAutomations().find((entry) => entry.id === binding.automationId)
   const bot = () => store.getBots().find((entry) => entry.id === definition()?.bot?.botId)
   const homeCurrent = () =>
-    bot()?.chatSessionId === binding.homeSessionId &&
-    definition()?.bot?.botId === binding.botId &&
-    binding.homeSessionId !== binding.sessionId &&
-    host.deps.store.getConversation(binding.homeSessionId)?.location.workspaceId ===
-      binding.homeWorkspaceId &&
-    host.getSessionTabId(binding.homeSessionId) !== null
+    automationReturnTargetCurrent(owner, binding.destination) &&
+    (binding.origin.kind === 'bot'
+      ? definition()?.bot?.botId === binding.origin.botId &&
+        binding.destination.kind === 'structured' &&
+        bot()?.chatSessionId === binding.destination.sessionId
+      : !definition()?.bot &&
+        definition()?.workspaceId === binding.workspaceId &&
+        JSON.stringify(definition()?.receiptClosePolicy?.returnTarget) ===
+          JSON.stringify(binding.destination))
   const stopped = () => {
     const record = host.deps.store.requireWritableRecord(binding.sessionId)
     return (
@@ -110,10 +114,10 @@ export async function finalizeRuntimeAutomationCloseout(
       homeReturn: (closeout) => {
         const automation = definition(),
           existingBot = bot()
-        if (!automation || !existingBot || !homeCurrent()) {
+        if (!automation || !homeCurrent()) {
           throw new Error('The original Home is unavailable.')
         }
-        return commitAutomationHomeReturn(host, automation, existingBot, closeout)
+        return commitAutomationHomeReturn(owner, automation, existingBot, closeout)
       },
       captureSurface: () => captureStructuredSessionSurface(host, binding.sessionId, runtime),
       close: (surface, admitClose, admitRetirement) =>

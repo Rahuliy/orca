@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { vi, afterEach } from 'vitest'
 import {
   B,
+  AuthorityRuntime,
   root,
   authorityProfile,
   openAuthorityRuntime
@@ -21,24 +22,25 @@ import { AUTOMATION_CLOSEOUT_METHODS } from '../../runtime/rpc/methods/automatio
 import { ORCHESTRATION_CONTRACT_VERSION } from '../../../shared/orchestration/orchestration-runtime-capabilities'
 import { finalizeRuntimeAutomationCloseout } from './runtime-automation-finalizer'
 import { receiptFixture } from './automation-closeout.test-fixture'
-import {
-  setRuntimeDesktopSurface,
-  getRuntimeDesktopSurface
-} from '../../runtime/construction/runtime-desktop-surface'
-import { AutomationDesktopInputLease } from '../../../shared/automations/automation-desktop-input-lease'
-import type { AutomationInputLeaseRequest } from '../../../shared/automations/automation-input-lease'
-import type {
-  RendererReply,
-  RendererRequest
-} from '../../runtime/construction/runtime-desktop-surface'
-import { withChatTabChanges } from '../../runtime/session-tabs/chat/agent-session-tab-layout'
-import type { RuntimeMobileSessionTabsSnapshot } from '../../../shared/remote-runtime/session-graph/runtime-session-contracts'
+import { setRuntimeDesktopSurface } from '../../runtime/construction/runtime-desktop-surface'
+import { installAutomationTestDesktop } from './automation-desktop-input.test-fixture'
+import type { StructuredSessionOpening } from '../../native-chat/agent-session-wire/acquisition/structured-agent-session-create-options'
 
 export const C = '971d035d-18db-45ce-aa17-a2607d35a7b7'
 afterEach(() => setRuntimeDesktopSurface(null))
 
-export async function nativeCloseoutFixture(desktop = true) {
-  const rig = await openAuthorityRuntime(await authorityProfile([B]), undefined, false, true)
+export async function nativeCloseoutFixture(
+  desktop = true,
+  mode: 'bot' | 'workspace-session' | 'workspace-mailbox' = 'bot',
+  reuseSession = false
+) {
+  const profile = await authorityProfile([B])
+  profile.profile.updateSettings({ agentWorkspaceTrustEnabled: false })
+  const runtime = new AuthorityRuntime(profile.profile, undefined, {
+    prepareCodexStructuredLaunch: async () => `${root}/fake-codex`,
+    resolveCodexStructuredLaunchHome: async () => `${root}/fake-codex`
+  })
+  const rig = await openAuthorityRuntime(profile, runtime, false, true)
   await rig.runtime.restoreStructuredAgentSessionTabs()
   const bot = makeTestBot({ folderWorkspaceId: rig.folderId, chatSessionId: B })
   vi.spyOn(rig.profile, 'getBots').mockReturnValue([bot])
@@ -75,83 +77,66 @@ export async function nativeCloseoutFixture(desktop = true) {
   rig.runtime.automationCloseout = owner
   // The fixture advances completion explicitly, outside any provider tool call.
   vi.spyOn(owner, 'schedule').mockImplementation(() => {})
+  if (mode !== 'bot') {
+    rig.profile.addRepo({
+      id: 'fixture-repo',
+      path: root,
+      displayName: 'Fixture',
+      badgeColor: '#fff',
+      addedAt: 1
+    })
+  }
   const automation = rig.profile.createAutomation({
     name: 'Local receipt fixture',
     prompt: 'No output',
     agentId: 'codex',
-    projectId: '',
+    projectId: mode === 'bot' ? '' : 'fixture-repo',
     workspaceMode: 'existing',
     workspaceId: rig.workspace,
+    reuseSession,
     timezone: 'UTC',
     rrule: '0 * * * *',
     dtstart: Date.now(),
-    bot: { botId: bot.id, runsIn: 'new', resultsTo: 'chat' }
+    ...(mode === 'bot'
+      ? { bot: { botId: bot.id, runsIn: 'new' as const, resultsTo: 'chat' as const } }
+      : {})
   })
-  let epoch = 1
-  let clients = desktop ? [{ windowId: 1, documentId: 'document-1' }] : []
-  const drafts = new Map<string, string>()
-  let desktopSnapshot: RuntimeMobileSessionTabsSnapshot | undefined
-  let afterRequest:
-    | ((phase: AutomationInputLeaseRequest['phase']) => void | Promise<void>)
-    | undefined
-  const client = new AutomationDesktopInputLease({
-    hydrate: async () => {},
-    hasPrivateInput: (id) => !!drafts.get(id),
-    cancel: (sessionId, token) => owner.cancelInput(sessionId, token, 1, 'document-1'),
-    retire: async (sessionId, targets) => {
-      for (const target of targets) {
-        const next = withChatTabChanges(
-          'local',
-          rig.profile.getWorkspaceSession('local'),
-          target.worktreeId,
-          [{ close: sessionId, tabId: target.tabId }]
-        )
-        if (next) {
-          rig.profile.setWorkspaceSession(next)
-        }
-      }
-      await rig.profile.flushPendingOrThrowAsync()
-      if (!desktopSnapshot) {
-        return false
-      }
-      desktopSnapshot = {
-        ...desktopSnapshot,
-        snapshotVersion: desktopSnapshot.snapshotVersion + 1,
-        tabs: desktopSnapshot.tabs.filter(
-          (tab) => tab.type !== 'agent-session' || tab.sessionId !== sessionId
-        )
-      }
-      await rig.runtime.syncWindowGraph(1, {
-        tabs: [],
-        leaves: [],
-        rendererGeneration: 'document-1',
-        mobileSessionTabs: [desktopSnapshot]
-      })
-      return true
-    }
-  })
-  const surface = getRuntimeDesktopSurface()
-  const requestRenderer = async <T extends RendererReply>(
-    _window: number,
-    request: RendererRequest
-  ): Promise<T> => {
-    const parsed = { ...request.payload, requestId: 'fixture-request' }
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the production lease is the only requester in this isolated fixture.
-    const input = parsed as AutomationInputLeaseRequest
-    const answer = await client.request(input)
-    await afterRequest?.(input.phase)
-    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the generic desktop transport returns the matching automation reply.
-    return answer as unknown as T
+  const desktopFixture = installAutomationTestDesktop(rig, owner, desktop)
+  const homeRun =
+    mode === 'workspace-mailbox'
+      ? rig.runtime.getOrchestrationDb().createRun({
+          objective: 'Existing function Home',
+          coordinatorHandle: 'fixture-home-terminal',
+          coordinatorPaneKey: 'home-tab:home-leaf',
+          coordinatorOrcaSessionId: null
+        })
+      : undefined
+  if (homeRun) {
+    vi.spyOn(rig.runtime, 'getLiveTerminalPaneKey').mockReturnValue('home-tab:home-leaf')
+    vi.spyOn(rig.runtime, 'getTerminalProcessIncarnation').mockReturnValue('home-process-1')
+    vi.spyOn(rig.runtime, 'getTerminalWorktreeIdForHandle').mockReturnValue(rig.workspace)
+    vi.spyOn(rig.runtime, 'getOrchestrationDispatchAuthority').mockImplementation(() => ({
+      runtimeId: 'fixture-runtime',
+      terminalHandle: 'fixture-home-terminal',
+      ptyId: 'home-pty',
+      worktreeId: rig.workspace,
+      processIncarnation: rig.runtime.getTerminalProcessIncarnation('fixture-home-terminal'),
+      paneKey: 'home-tab:home-leaf',
+      launchTokenHash: null,
+      hostScope: { kind: 'local', hostId: 'local' }
+    }))
+    vi.spyOn(rig.runtime, 'notifyMessageArrived').mockImplementation(() => {})
   }
-  setRuntimeDesktopSurface({
-    ...surface,
-    hasWindow: () => desktop,
-    hasLiveRenderer: () => desktop,
-    automationInputClients: () => clients,
-    automationInputEpoch: () => epoch,
-    requestRenderer
-  })
-  await owner.configure(automation.id, true, () => {})
+  await owner.configure(
+    automation.id,
+    true,
+    () => {},
+    mode === 'workspace-session'
+      ? { kind: 'structured', sessionId: B }
+      : homeRun
+        ? { kind: 'run-mailbox', runId: homeRun.id }
+        : undefined
+  )
   const configured = rig.profile.listAutomations().find((entry) => entry.id === automation.id)!
   const pending = rig.profile.createAutomationRun(configured, Date.now(), 'manual')
   const run = rig.profile.updateAutomationRun({ runId: pending.id, status: 'dispatching' })
@@ -177,19 +162,42 @@ export async function nativeCloseoutFixture(desktop = true) {
     C
   )
   params.envelope.clientOperationId = `${Date.now()}-${randomUUID().replaceAll('-', '')}`
-  const created = await rig.host.create(CREATE_TEST_CALLER, params, {
-    firstMessage: first,
-    beforeFirstMessage: (opening) => owner.ownFresh(configured, run, opening),
-    publishTab: () =>
-      rig.runtime.publishStructuredAgentSessionTab({
-        workspaceId: rig.workspace,
-        sessionId: C,
-        agent: 'codex',
-        activate: false
-      })
-  })
-  if (!created.ok) {
-    throw new Error(`Fresh launch refused: ${JSON.stringify(created.refusal)}`)
+  const beforeFirstMessage = (opening: StructuredSessionOpening) =>
+    owner.ownFresh(configured, run, opening)
+  const publishTab = () =>
+    rig.runtime.publishStructuredAgentSessionTab({
+      workspaceId: rig.workspace,
+      sessionId: C,
+      agent: 'codex',
+      activate: false
+    })
+  if (mode === 'bot') {
+    const created = await rig.host.create(CREATE_TEST_CALLER, params, {
+      firstMessage: first,
+      beforeFirstMessage,
+      publishTab
+    })
+    if (!created.ok) {
+      throw new Error(`Fresh launch refused: ${JSON.stringify(created.refusal)}`)
+    }
+  } else {
+    const { agentLaunchSurfaceFactory } =
+      await import('../../runtime/rpc/methods/agent-launch/agent-launch-surfaces')
+    await agentLaunchSurfaceFactory(
+      { runtime: rig.runtime, caller: { kind: 'local-cli' } },
+      params.envelope.clientOperationId,
+      'native-automation-launch',
+      false,
+      undefined,
+      { early: null, presentation: 'background' },
+      beforeFirstMessage
+    ).createStructuredSession({
+      worktreeId: rig.workspace,
+      agent: 'codex',
+      options: {},
+      sessionId: C,
+      firstMessage: first
+    })
   }
   await vi.waitFor(() => {
     if (!rig.host.deps.store.getConversation(C)?.ownerObservation.claimStatus.includes('live')) {
@@ -203,23 +211,7 @@ export async function nativeCloseoutFixture(desktop = true) {
     sessionKind: 'chat',
     chatSessionId: C
   })
-  if (desktop) {
-    desktopSnapshot = rig.runtime.desktopSnapshot(rig.workspace)
-    if (!desktopSnapshot) {
-      throw new Error('The native target presentation is absent.')
-    }
-    desktopSnapshot = {
-      ...desktopSnapshot,
-      publicationEpoch: 'renderer:document-1',
-      snapshotVersion: 1
-    }
-    await rig.runtime.syncWindowGraph(1, {
-      tabs: [],
-      leaves: [],
-      rendererGeneration: 'document-1',
-      mobileSessionTabs: [desktopSnapshot]
-    })
-  }
+  await desktopFixture.publish()
   const current = () => owner.read(run.id)!
   const dispatcher = new RpcDispatcher({
     runtime: rig.runtime,
@@ -280,25 +272,17 @@ export async function nativeCloseoutFixture(desktop = true) {
     service,
     bot,
     runId: run.id,
+    homeRun,
     current,
     finish,
     stop,
-    client,
-    drafts,
+    ...desktopFixture,
     finalize: () =>
       service.runInAutomationLane(current().automationId, () =>
         finalizeRuntimeAutomationCloseout(owner, run.id)
       ),
     proof: () => rig.host.deps.store.requireWritableRecord(C).lease.ownerProcess!.spawnToken,
     register,
-    receipt: () => register(receiptFixture()),
-    afterRequest: (callback: typeof afterRequest) => {
-      afterRequest = callback
-    },
-    disconnect: () => {
-      clients = []
-      epoch++
-    },
-    resetDesktop: () => setRuntimeDesktopSurface(surface)
+    receipt: () => register(receiptFixture())
   }
 }
