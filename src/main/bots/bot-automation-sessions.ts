@@ -16,6 +16,7 @@ import { botChatGone } from '../runtime/integrations/automations/runtime-automat
 import { isBotGroupMemberSession } from '../../shared/bots/bot-group'
 import { sendBotGroupAutomationRun } from './bot-group-automation-run'
 import { runtimeBotGroups } from './bot-group-runtime'
+import type { StructuredAgentSessionCreateOptions } from '../native-chat/agent-session-wire/acquisition/structured-agent-session-create-options'
 
 export type BotAutomationSessionDependencies = {
   chats: Pick<ReturnType<typeof botChatSessions>, 'sendToChat' | 'sendToSession'>
@@ -28,7 +29,7 @@ export type BotAutomationSessionDependencies = {
     actsFor: BotConversationActsFor,
     sessionId?: string,
     gates?: {
-      beforeFirstMessage?: () => void | Promise<void>
+      beforeFirstMessage?: StructuredAgentSessionCreateOptions['beforeFirstMessage']
       beforeDelivery?: () => boolean
     }
   ) => Promise<string>
@@ -148,6 +149,11 @@ export function runtimeBotAutomationSessions(
   return {
     ...sessions,
     release: async (sessionId) => {
+      if (
+        runtime.listAutomationRuns().some((run) => run.closeout?.binding.sessionId === sessionId)
+      ) {
+        return
+      }
       await getStructuredAgentSessionHost()
         ?.releaseIdleSession(sessionId)
         .catch((error: unknown) => console.warn('[bots] could not release a finished run', error))

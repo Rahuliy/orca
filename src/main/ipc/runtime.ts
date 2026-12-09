@@ -1,3 +1,4 @@
+import { registerAutomationInputHandler } from './automation-input'
 import type { RendererStatusPublication } from '../../shared/agent-status/renderer-status-publication'
 import { BrowserWindow, ipcMain } from 'electron'
 import type { OrcaRuntimeService } from '../runtime/orca-runtime'
@@ -37,6 +38,7 @@ export function registerRuntimeHandlers(runtime: OrcaRuntimeService): void {
   void ensureBundledMobileWebBundleCheckedAsync().catch(() => {})
   const pendingTerminalFitRestores = new Map<string, Promise<boolean>>()
   const desktopSenders = new DesktopRuntimeSenderLifecycle(runtime)
+  registerAutomationInputHandler(runtime)
   ipcMain.removeHandler('runtime:syncWindowGraph')
   ipcMain.removeHandler('runtime:getStatus')
   ipcMain.removeHandler('runtime:call')
@@ -80,6 +82,10 @@ export function registerRuntimeHandlers(runtime: OrcaRuntimeService): void {
       if (window.isDestroyed() || frame !== event.sender.mainFrame) {
         throw new Error('Runtime graph sender changed during publication')
       }
+      runtime.automationCloseout?.reconcileDesktop(
+        window.id,
+        `${event.sender.id}:${frame.processId}:${frame.routingId}`
+      )
       // Only the authoritative window's accepted graph may publish its project catalog.
       if (
         graph.projectSectionCatalog &&

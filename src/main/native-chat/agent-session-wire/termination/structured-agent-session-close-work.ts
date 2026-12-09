@@ -4,6 +4,7 @@ import { journalSqlWorkAnswerIsCurrent } from '../../agent-session-journal/journ
 import { captureHostStructuredAgentSessionWork } from '../observations/structured-agent-session-read-work'
 import { structuredAgentSessionOwnerUnverifiable } from '../observations/structured-agent-session-work-policy'
 import { sameProviderChild } from '../host/structured-agent-session-provider-child'
+import { isUnsettledQueuedMessage } from '../../agent-session-journal/queued-messages/queued-message-table'
 import {
   cutClosingStructuredAgentSession,
   type StructuredAgentSessionConversationLifetimeHost
@@ -13,6 +14,7 @@ export type StructuredAgentSessionCloseWork = {
   /** A replaced source grants no subject, even to an explicit release that joined the read. */
   sessionId: string | null
   state: 'idle' | 'busy' | 'unknown'
+  inputState?: 'empty' | 'pending' | 'unknown'
 }
 
 /** Caller holds host serialization; the resource decision and cut finish before the journal lane releases. */
@@ -30,11 +32,12 @@ export async function admitClosingStructuredAgentSession(
     runtimeState.acquireAborts.has(sessionId) ||
     host.childWorkOpen(sessionId) ||
     (!!child && (child.phase === 'starting' || !!child.close))
+  let inputState: NonNullable<StructuredAgentSessionCloseWork['inputState']> = 'unknown'
   const finish = (state: StructuredAgentSessionCloseWork['state']) =>
     cutClosingStructuredAgentSession(
       host,
       sessionId,
-      () => admit({ sessionId: current() ? sessionId : null, state }) && current()
+      () => admit({ sessionId: current() ? sessionId : null, state, inputState }) && current()
     )
   if (!session) {
     const record = deps.store.getConversation(sessionId)
@@ -61,6 +64,17 @@ export async function admitClosingStructuredAgentSession(
     try {
       const authority = copyJournalCurrentWorkAuthority(capture())
       const answer = await reads.work({ authority, operation: { kind: 'child-work' } })
+      try {
+        const queued = await reads.queue({ kind: 'list', facts: { reopenFloor: null } })
+        inputState =
+          queued.kind === 'list'
+            ? queued.cards.some(isUnsettledQueuedMessage)
+              ? 'pending'
+              : 'empty'
+            : 'unknown'
+      } catch {
+        inputState = 'unknown'
+      }
       if (
         current() &&
         answer.result.kind === 'child-work' &&

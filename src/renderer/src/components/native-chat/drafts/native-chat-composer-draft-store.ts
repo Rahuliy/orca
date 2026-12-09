@@ -52,6 +52,8 @@ import {
   withNativeChatComposerDraftAddition
 } from './native-chat-composer-draft-addition'
 import { journalNativeChatComposerDraftAddition } from './native-chat-composer-draft-journal'
+import { automationDesktopInput } from './automation-desktop-input'
+import { structuredAgentSessionIdOfDraftScope } from './native-chat-draft-scope'
 
 /** Edit scopes share input machinery but never enter draft persistence. */
 export function openNativeChatEditDraft(scopeKey: string, draft: NativeChatComposerDraft): void {
@@ -67,6 +69,10 @@ export function subscribeToNativeChatComposerDraft(
 ): () => void {
   const destination = captureLaunchDraftDestination(scopeKey)
   scopeKey = currentDraftScope(scopeKey)
+  const sessionId = structuredAgentSessionIdOfDraftScope(scopeKey)
+  if (sessionId) {
+    automationDesktopInput.intent(sessionId)
+  }
   const member = () => listener()
   const listeners = scopeListeners.get(scopeKey) ?? new Set()
   scopeListeners.set(scopeKey, listeners)
@@ -119,6 +125,10 @@ export function updateNativeChatComposerDraft(
   position?: NativeChatDraftPosition
 ): void {
   const scopeKey = currentDraftScope(reference)
+  const sessionId = structuredAgentSessionIdOfDraftScope(scopeKey)
+  if (sessionId) {
+    automationDesktopInput.intent(sessionId)
+  }
   if (isNativeChatEditDraft(scopeKey) && !ephemeralDrafts.has(scopeKey)) {
     return
   }

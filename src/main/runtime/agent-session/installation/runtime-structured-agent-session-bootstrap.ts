@@ -32,6 +32,7 @@ import { workerDockFailureSink } from '../../orchestration/dock/worker-dock-prov
 import { workerDockSourceOfSession } from '../../orchestration/dock/worker-dock-source'
 import type { OrchestrationDb } from '../../orchestration/db/orchestration-db'
 import type { OrcaRuntimeService } from '../../orca-runtime'
+import type { AutomationInputJournalObserver } from '../../../automations/closeout/automation-input-journal-observer'
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
 import { hostAntigravityChatCanSwitchAccount } from '../../../antigravity/antigravity-chat-can-switch-account'
 import type { StructuredAgentSessionStatusSink } from '../../../native-chat/agent-session-wire/observations/structured-agent-session-status-ownership'
@@ -90,6 +91,7 @@ export type RuntimeStructuredAgentSessionHostBootstrapContext = {
   botStructuredSessionHostDeps: (
     requireStore: () => RuntimeStore
   ) => ReturnType<OrcaRuntimeService['botStructuredSessionHostDeps']>
+  observeCommittedRows?: AutomationInputJournalObserver
   usageLimitAutoContinueHostDeps: () => StructuredHostDeps['usageLimitAutoContinue']
   resolveStructuredAgentLaunchAccountHome: NonNullable<StructuredHostDeps['launchAccountHome']>
   prepareStructuredAgentLaunchAccountHome: NonNullable<
@@ -158,6 +160,7 @@ export async function ensureRuntimeStructuredAgentSessionHost(
       logger,
       ...context.structuredAgentCatalogDependencies(),
       ...context.botStructuredSessionHostDeps(() => context.requireStore()),
+      observeCommittedRows: context.observeCommittedRows,
       claudeCliFlags: claudeCliFlagSupport,
       usageLimitAutoContinue: context.usageLimitAutoContinueHostDeps(),
       idleSweep: { idleMs: () => nativeChatIdleStopMs(context.requireStore().getSettings()) },

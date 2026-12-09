@@ -25,6 +25,30 @@ const AUTOMATION_STATE_FLAGS = [
 
 export const AUTOMATION_COMMAND_SPECS: CommandSpec[] = [
   {
+    path: ['automations', 'receipt'],
+    summary: 'Read native run context or register its original result receipt',
+    usage: 'orca automations receipt (--context | --file <path>) [--json]',
+    allowedFlags: [...GLOBAL_FLAGS, 'context', 'file']
+  },
+  {
+    path: ['automations', 'close-policy'],
+    summary: 'Configure receipt closure for future local structured run chats',
+    usage:
+      'orca automations close-policy --id <id> (--enabled [--result-file-only | --return-session <id> | --return-run <id>] | --disabled) [--json]',
+    allowedFlags: [
+      ...GLOBAL_FLAGS,
+      'id',
+      'enabled',
+      'disabled',
+      'result-file-only',
+      'return-session',
+      'return-run'
+    ],
+    notes: [
+      'Default off. Result-file-only requires native readback of the original receipt under the launch root. Existing chats never acquire ownership.'
+    ]
+  },
+  {
     path: ['automations', 'list'],
     summary: 'List scheduled Orca automations',
     usage: 'orca automations list [--json]',
