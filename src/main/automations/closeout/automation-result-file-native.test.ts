@@ -12,6 +12,41 @@ import { readAutomationCloseoutJournal } from './automation-closeout-journal'
 import { AutomationService } from '../automation-service'
 import { RuntimeAutomationCloseout } from './runtime-automation-closeout'
 
+it.each(['bot', 'workspace-session', 'workspace-mailbox'] as const)(
+  'verifies a bound original result for a fresh %s run and commits its existing Home return',
+  async (mode) => {
+    const rig = await resultFileFixture(mode)
+    await rig.receipt()
+    await rig.finish()
+    await rig.finalize()
+    expect(rig.current().closeout?.state).toBe('closed')
+    expect(rig.current().closeout?.receipt?.resultFile?.uri).toBe(rig.uri)
+    expect(rig.current().closeout?.homeReturn?.receiptSha256).toBe(
+      rig.current().closeout?.receipt?.sha256
+    )
+    expect(rig.host.getSessionTabId(C)).toBeNull()
+    expect(rig.host.getSessionTabId(B)).not.toBeNull()
+    expect(rig.stop).toHaveBeenCalledTimes(1)
+  }
+)
+
+it('retains a fresh bot when its verified original changes after the existing Home accepts it', async () => {
+  const rig = await resultFileFixture('bot')
+  await rig.receipt()
+  await rig.finish()
+  rig.afterRequest(async (phase) => {
+    if (phase === 'prepare') {
+      await writeFile(rig.path, `${rig.bytes} `)
+    }
+  })
+  await rig.finalize()
+  expect(rig.current().closeout?.homeReturn).toBeDefined()
+  expect(rig.current().closeout?.reason).toBe('result-unavailable')
+  expect(rig.host.getSessionTabId(C)).not.toBeNull()
+  expect(rig.host.getSessionTabId(B)).not.toBeNull()
+  expect(rig.stop).toHaveBeenCalledTimes(0)
+})
+
 it.each(['receipt-first', 'turn-first'] as const)(
   'retires only the fresh run after real original result readback and successful turn: %s',
   async (order) => {
@@ -120,7 +155,7 @@ it('keeps unrelated automations unmarked and rechecks the selected policy off sw
   const { receiptClosePolicy, ...unselected } = selected
   expect(receiptClosePolicy?.returnTarget?.kind).toBe('receipt-file')
   const other = rig.profile.createAutomation({ ...unselected, name: 'Unselected automation' })
-  const historical = rig.profile.createAutomationRun(other, Date.now(), 'manual')
+  const historical = rig.profile.createAutomationRun(other, rig.current().createdAt, 'manual')
   expect(historical.receiptCloseRequested).toBeUndefined()
   expect(historical.closeout).toBeUndefined()
   await rig.receipt()

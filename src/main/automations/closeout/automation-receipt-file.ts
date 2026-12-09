@@ -25,7 +25,8 @@ export async function readAutomationResultFile(
   }
   const value: unknown = JSON.parse(new TextDecoder().decode(bytes))
   let stored: AutomationCompletionReceipt
-  if (binding.destination.kind === 'receipt-file') {
+  const envelope = AutomationStoredResultParam.safeParse(value)
+  if (binding.destination.kind === 'receipt-file' || envelope.success) {
     const original = AutomationStoredResultParam.parse(value)
     if (canonicalAgentSessionDigest(original.binding) !== canonicalAgentSessionDigest(binding)) {
       throw new Error('The original result file belongs to a different native run or turn.')
@@ -44,7 +45,7 @@ export async function automationResultFileCurrent(
   closeout: AutomationRunCloseout,
   read: (uri: string) => Promise<Uint8Array>
 ): Promise<boolean> {
-  if (closeout.binding.destination.kind !== 'receipt-file') {
+  if (closeout.binding.destination.kind !== 'receipt-file' && !closeout.receipt?.resultFile) {
     return true
   }
   const receipt = closeout.receipt

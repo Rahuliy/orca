@@ -62,6 +62,12 @@ numbers alone are insufficient. Enable only the selected automation with
 same command and `--disabled`. No other automation or historical chat is opted in. Bot Home modes
 keep their existing behavior; the new mode is for fresh non-bot workspace children.
 
+Fresh bot and workspace Home-return modes may also register this bound original-file envelope
+using the file capability. Bots enable their normal close policy without a return override; their
+unchanged existing Home must still accept the durable result. The original file is reverified at
+retirement and its proof is included in the Home context. No bot conversion or duplicate Home is
+needed. Legacy raw Home receipts remain supported; `--result-file-only` remains workspace-only.
+
 The host pins the actual workspace directory in the native first-message founding transaction,
 before provider delivery. Receipt reads and the provider then use that same directory. No existing
 record is granted ownership or moved. An unavailable directory or older founding seam cannot grant

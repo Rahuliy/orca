@@ -188,7 +188,7 @@ export async function registerAutomationCompletionReceipt(
     ) {
       throw new Error('Automation receipt no longer belongs to this native run.')
     }
-    if (binding.destination.kind === 'receipt-file' && body.completedAt < run.createdAt) {
+    if (resultFile && body.completedAt < run.createdAt) {
       throw new Error('The original result predates this native run.')
     }
     const receipt = {

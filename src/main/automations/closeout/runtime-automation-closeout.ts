@@ -71,14 +71,13 @@ export class RuntimeAutomationCloseout {
       this.externalEpoch
     )
     if (closeout) {
-      if (closeout.binding.destination.kind === 'receipt-file') {
-        const directory =
-          opening.record.launchDirectory ??
-          (await this.host().deps.resolveWorkspacePath?.(opening.record.location.workspaceId))
-        if (!directory || !opening.pinLaunchDirectory) {
-          throw new Error('The fresh automation launch directory is unavailable.')
-        }
+      const directory =
+        opening.record.launchDirectory ??
+        (await this.host().deps.resolveWorkspacePath?.(opening.record.location.workspaceId))
+      if (directory && opening.pinLaunchDirectory) {
         opening.pinLaunchDirectory(directory)
+      } else if (closeout.binding.destination.kind === 'receipt-file') {
+        throw new Error('The fresh automation launch directory is unavailable.')
       }
       this.hasOwnedRuns = true
       await this.writer.updateRun({

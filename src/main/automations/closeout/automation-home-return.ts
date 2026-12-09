@@ -31,6 +31,7 @@ export async function commitAutomationHomeReturn(
     binding: closeout.binding,
     receipt: receipt.body,
     receiptSha256: receipt.sha256,
+    ...(receipt.resultFile ? { resultFile: receipt.resultFile } : {}),
     finalTurn: closeout.finalTurn
   }
   const sha256 = canonicalAgentSessionDigest(context)

@@ -4,6 +4,7 @@ import { B } from '../../runtime/agent-session/lifecycle/structured-agent-sessio
 import { runtimeBotRunResults } from '../../bots/bot-run-results'
 import { agentJournalItemKey } from '../../../shared/agent-session/journal/agent-session-journal-item-key'
 import { receiptFixture } from './automation-closeout.test-fixture'
+import { resultFileFixture } from './automation-result-file.test-fixture'
 
 it.each([
   'provider-failure',
@@ -63,31 +64,41 @@ it.each([
   }
 )
 
-it('enriches the stable ordinary Home note and preserves receipt detail if delivery is retried', async () => {
-  const rig = await nativeCloseoutFixture()
-  const automation = rig.profile
-    .listAutomations()
-    .find((entry) => entry.id === rig.current().automationId)!
-  const result = {
-    automation,
-    bot: rig.bot,
-    run: rig.current(),
-    target: { runsIn: 'new' as const, resultsTo: 'chat' as const },
-    sessionId: C,
-    ended: { outcome: 'success' as const, message: 'Completed work' }
+it.each(['legacy', 'original-file'] as const)(
+  'enriches the stable ordinary Home note for %s and preserves receipt detail on delivery retry',
+  async (mode) => {
+    const rig =
+      mode === 'original-file' ? await resultFileFixture('bot') : await nativeCloseoutFixture()
+    const automation = rig.profile
+      .listAutomations()
+      .find((entry) => entry.id === rig.current().automationId)!
+    const result = {
+      automation,
+      bot: rig.bot,
+      run: rig.current(),
+      target: { runsIn: 'new' as const, resultsTo: 'chat' as const },
+      sessionId: C,
+      ended: { outcome: 'success' as const, message: 'Completed work' }
+    }
+    const deliver = runtimeBotRunResults(rig.runtime).deliver
+    await deliver(result)
+    await rig.receipt()
+    await rig.finish()
+    await rig.finalize()
+    await deliver(result)
+    const saved = await (
+      await rig.host.conversation(B)
+    ).journal.reads.item(
+      agentJournalItemKey({ provider: 'orca', clientMessageId: `automation-result:${rig.runId}` })
+    )
+    expect(saved?.body).toHaveProperty('automationReceiptSha256')
+    expect(saved?.body).toHaveProperty('automationResult.result', 'Completed work')
+    if (mode === 'original-file') {
+      expect(saved?.body).toHaveProperty(
+        'automationReceipt.resultFile',
+        rig.current().closeout?.receipt?.resultFile
+      )
+    }
+    expect(rig.stop).toHaveBeenCalledTimes(1)
   }
-  const deliver = runtimeBotRunResults(rig.runtime).deliver
-  await deliver(result)
-  await rig.receipt()
-  await rig.finish()
-  await rig.finalize()
-  await deliver(result)
-  const saved = await (
-    await rig.host.conversation(B)
-  ).journal.reads.item(
-    agentJournalItemKey({ provider: 'orca', clientMessageId: `automation-result:${rig.runId}` })
-  )
-  expect(saved?.body).toHaveProperty('automationReceiptSha256')
-  expect(saved?.body).toHaveProperty('automationResult.result', 'Completed work')
-  expect(rig.stop).toHaveBeenCalledTimes(1)
-})
+)

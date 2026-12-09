@@ -4,8 +4,10 @@ import { pathToFileURL } from 'node:url'
 import { C, nativeCloseoutFixture } from './automation-native-closeout.test-fixture'
 import { receiptFixture } from './automation-closeout.test-fixture'
 
-export async function resultFileFixture() {
-  const rig = await nativeCloseoutFixture(true, 'workspace-file')
+export async function resultFileFixture(
+  mode: 'workspace-file' | 'bot' | 'workspace-session' | 'workspace-mailbox' = 'workspace-file'
+) {
+  const rig = await nativeCloseoutFixture(true, mode)
   const launch = rig.host.deps.store.requireWritableRecord(C).launchDirectory
   if (!launch) {
     throw new Error('The actual native launch root is unavailable.')

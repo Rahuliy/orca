@@ -117,7 +117,7 @@ export async function finalizeRuntimeAutomationCloseout(
           })
           .some((dispatch) => dispatch.status === 'pending' || dispatch.status === 'dispatched'),
       resultCurrent: async (closeout) => {
-        if (binding.destination.kind === 'receipt-file') {
+        if (binding.destination.kind === 'receipt-file' || closeout.receipt?.resultFile) {
           try {
             if ((await automationFinalTurn(host, closeout))?.outcome !== 'success') {
               return false
