@@ -45,7 +45,7 @@ export async function configureAutomationCloseoutPolicy(
       enabled && returnTo ? resolveAutomationReturnTarget(owner, returnTo) : undefined
     if (enabled && !automation.bot && !returnTarget) {
       throw new Error(
-        'Workspace receipt closure requires an explicit verified existing return target.'
+        'Workspace receipt closure requires an explicit verified return target or receipt-file mode.'
       )
     }
     if (enabled && automation.bot && returnTo) {

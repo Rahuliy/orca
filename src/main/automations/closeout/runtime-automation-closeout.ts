@@ -1,6 +1,9 @@
 import type { AutomationReturnSelection } from '../../../shared/automations/automation-return-target'
 import { configureAutomationCloseoutPolicy } from './automation-closeout-policy'
-import { resolveAutomationReceiptBinding } from './automation-receipt-binding'
+import {
+  resolveAutomationReceiptBinding,
+  resolveAutomationReceiptCaller
+} from './automation-receipt-binding'
 import { recoverAutomationCloseouts } from './automation-closeout-recovery'
 import { reconcileAutomationDesktopInput } from './automation-input-reconciliation'
 import { captureFreshAutomationCloseout } from './automation-closeout-launch'
@@ -68,6 +71,15 @@ export class RuntimeAutomationCloseout {
       this.externalEpoch
     )
     if (closeout) {
+      if (closeout.binding.destination.kind === 'receipt-file') {
+        const directory =
+          opening.record.launchDirectory ??
+          (await this.host().deps.resolveWorkspacePath?.(opening.record.location.workspaceId))
+        if (!directory || !opening.pinLaunchDirectory) {
+          throw new Error('The fresh automation launch directory is unavailable.')
+        }
+        opening.pinLaunchDirectory(directory)
+      }
       this.hasOwnedRuns = true
       await this.writer.updateRun({
         runId: requested.id,
@@ -106,14 +118,12 @@ export class RuntimeAutomationCloseout {
     await this.writer.updateRun({ runId, status: latest.status, error: latest.error, closeout })
   }
 
-  async register(sessionId: string, payload: unknown, spawnToken: string) {
-    const candidates = this.store
-      .listAutomationRuns()
-      .filter((run) => run.closeout?.binding.sessionId === sessionId)
-    if (candidates.length !== 1) {
-      throw new Error('The calling session has no exclusive native automation run.')
-    }
-    const runId = candidates[0].id
+  receiptContext(sessionId: string, spawnToken: string) {
+    return { binding: resolveAutomationReceiptCaller(this, sessionId, spawnToken) }
+  }
+
+  async register(sessionId: string, payload: unknown, spawnToken: string, resultFileUri?: string) {
+    const { runId } = resolveAutomationReceiptCaller(this, sessionId, spawnToken)
     const currentBinding = () => resolveAutomationReceiptBinding(this, runId, sessionId, spawnToken)
     const receipt = await registerAutomationCompletionReceipt(
       {
@@ -129,13 +139,15 @@ export class RuntimeAutomationCloseout {
             this.host().deps.store.requireWritableRecord(sessionId).launchDirectory ?? ''
           )
       },
-      payload
+      payload,
+      resultFileUri
     )
     const run = this.read(runId)
     if (run) {
       this.schedule(run)
     }
-    return { receiptId: receipt.body.receiptId, sha256: receipt.sha256, binding: receipt.binding }
+    const { body, sha256, binding, resultFile } = receipt
+    return { receiptId: body.receiptId, sha256, binding, ...(resultFile ? { resultFile } : {}) }
   }
 
   schedule(run: AutomationRun): void {
@@ -227,7 +239,8 @@ export class RuntimeAutomationCloseout {
   noteSessionInput(
     sessionId: string,
     messageId?: string,
-    reason = 'personal-or-foreign-input'
+    reason = 'personal-or-foreign-input',
+    afterFinalTurn = false
   ): void {
     if (!this.hasOwnedRuns || this.revoked.has(sessionId)) {
       return
@@ -235,7 +248,11 @@ export class RuntimeAutomationCloseout {
     const run = this.store
       .listAutomationRuns()
       .find((entry) => entry.closeout?.binding.sessionId === sessionId)
-    if (!run?.closeout || messageId === run.closeout.binding.promptMessageId) {
+    if (
+      !run?.closeout ||
+      (afterFinalTurn && !run.closeout.finalTurn) ||
+      messageId === run.closeout.binding.promptMessageId
+    ) {
       return
     }
     this.revoked.add(sessionId)

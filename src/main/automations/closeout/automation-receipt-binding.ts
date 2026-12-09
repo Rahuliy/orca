@@ -29,3 +29,21 @@ export function resolveAutomationReceiptBinding(
     ? binding
     : null
 }
+
+export function resolveAutomationReceiptCaller(
+  owner: RuntimeAutomationCloseout,
+  sessionId: string,
+  spawnToken: string
+): AutomationCloseoutBinding {
+  const candidates = owner.store
+    .listAutomationRuns()
+    .filter((run) => run.closeout?.binding.sessionId === sessionId)
+  if (candidates.length !== 1) {
+    throw new Error('The calling session has no exclusive native automation run.')
+  }
+  const binding = resolveAutomationReceiptBinding(owner, candidates[0].id, sessionId, spawnToken)
+  if (!binding) {
+    throw new Error('Automation receipt caller has no native run binding.')
+  }
+  return binding
+}

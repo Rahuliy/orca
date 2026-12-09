@@ -1,3 +1,5 @@
+import { automationResultFileCurrent } from './automation-receipt-file'
+import { readAutomationReceiptArtifact } from './automation-receipt-artifacts'
 import { automationReturnTargetCurrent } from './automation-return-target'
 import type { RuntimeAutomationCloseout } from './runtime-automation-closeout'
 import { finalizeAutomationRun } from './automation-run-finalizer'
@@ -106,6 +108,31 @@ export async function finalizeRuntimeAutomationCloseout(
       },
       identityCurrent,
       homeCurrent,
+      workCurrent: () =>
+        !runtime
+          .getOrchestrationDb()
+          .listDispatchLinksCreatedByAny({
+            orcaSessionIds: [binding.sessionId],
+            paneKeys: []
+          })
+          .some((dispatch) => dispatch.status === 'pending' || dispatch.status === 'dispatched'),
+      resultCurrent: async (closeout) => {
+        if (binding.destination.kind === 'receipt-file') {
+          try {
+            if ((await automationFinalTurn(host, closeout))?.outcome !== 'success') {
+              return false
+            }
+          } catch {
+            return false
+          }
+        }
+        return automationResultFileCurrent(closeout, (uri) =>
+          readAutomationReceiptArtifact(
+            uri,
+            host.deps.store.requireWritableRecord(binding.sessionId).launchDirectory ?? ''
+          )
+        )
+      },
       stopped,
       retired,
       inputCurrent: () => owner.inputCurrent(run().closeout!),

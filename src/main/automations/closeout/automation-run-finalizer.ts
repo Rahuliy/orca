@@ -16,6 +16,8 @@ export type AutomationFinalizerPorts = {
   policy(): AutomationReceiptPolicy
   identityCurrent(allowStopped: boolean): boolean
   homeCurrent(): boolean
+  workCurrent(): boolean
+  resultCurrent(closeout: AutomationRunCloseout): Promise<boolean>
   inputCurrent(): boolean
   lease(): AutomationInputLease
   finalTurn(): Promise<AutomationRunCloseout['finalTurn'] | null>
@@ -62,6 +64,10 @@ export async function finalizeAutomationRun(ports: AutomationFinalizerPorts): Pr
     save({ state: closeout!.close ? 'close-pending' : 'retained', reason, holdDetail })
   if (closeout.revoked) {
     await retain('personal-takeover')
+    return
+  }
+  if (!ports.workCurrent()) {
+    await retain('active-work', 'native-child-dispatch-pending-or-active')
     return
   }
   if (!ports.inputCurrent()) {
@@ -117,7 +123,10 @@ export async function finalizeAutomationRun(ports: AutomationFinalizerPorts): Pr
       await retain(hold)
       return
     }
-    if (!closeout.homeReturn || closeout.returnError) {
+    if (
+      closeout.binding.destination.kind !== 'receipt-file' &&
+      (!closeout.homeReturn || closeout.returnError)
+    ) {
       try {
         await save({ homeReturn: await ports.homeReturn(closeout), returnError: undefined })
       } catch (error) {
@@ -125,6 +134,19 @@ export async function finalizeAutomationRun(ports: AutomationFinalizerPorts): Pr
         return
       }
     }
+  }
+  const resultCurrent = async () => {
+    if (await ports.resultCurrent(closeout!)) {
+      return true
+    }
+    if (closeout!.close) {
+      await ports.reveal()
+    }
+    await retain('result-unavailable', 'original-result-or-final-turn-evidence-unavailable')
+    return false
+  }
+  if (!(await resultCurrent())) {
+    return
   }
   const lease = ports.lease()
   let released = false
@@ -137,6 +159,9 @@ export async function finalizeAutomationRun(ports: AutomationFinalizerPorts): Pr
       now.activatedAt !== closeout!.policy.activatedAt
     ) {
       return 'policy-disabled'
+    }
+    if (!ports.workCurrent()) {
+      return 'active-work'
     }
     if (current.error) {
       return 'return-failed'
@@ -157,6 +182,7 @@ export async function finalizeAutomationRun(ports: AutomationFinalizerPorts): Pr
       !current.error &&
       !closeout!.revoked &&
       ports.inputCurrent() &&
+      ports.workCurrent() &&
       ports.identityCurrent(ports.stopped()) &&
       ports.homeCurrent() &&
       now.enabled &&
@@ -172,6 +198,16 @@ export async function finalizeAutomationRun(ports: AutomationFinalizerPorts): Pr
     }
     if (!(await lease.confirm()) || !admitted()) {
       await retain(boundaryHold(), lease.failureReason ?? 'admission-veto')
+      return
+    }
+    if (!(await resultCurrent())) {
+      return
+    }
+    if (!admitted()) {
+      if (closeout.close) {
+        await ports.reveal()
+      }
+      await retain(boundaryHold(), 'admission-changed-during-result-readback')
       return
     }
     if (!closeout.close) {
@@ -218,6 +254,16 @@ export async function finalizeAutomationRun(ports: AutomationFinalizerPorts): Pr
     if (!(await lease.confirm()) || !admitted()) {
       await ports.reveal()
       await retain(boundaryHold(), lease.failureReason ?? 'admission-veto')
+      return
+    }
+    if (!(await resultCurrent())) {
+      return
+    }
+    if (!admitted()) {
+      if (closeout.close) {
+        await ports.reveal()
+      }
+      await retain(boundaryHold(), 'admission-changed-during-result-readback')
       return
     }
     if (!ports.retired() && !(await ports.retire(closeout.close!.surface, admitted))) {

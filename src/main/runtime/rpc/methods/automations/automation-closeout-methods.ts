@@ -41,10 +41,17 @@ export const AUTOMATION_CLOSEOUT_METHODS = [
       ) {
         throw new Error('A receipt requires the actual local automation session caller.')
       }
+      if ('context' in params) {
+        return context.runtime.automationCloseout.receiptContext(
+          caller.sessionId,
+          params.spawnToken
+        )
+      }
       return context.runtime.automationCloseout.register(
         caller.sessionId,
         params.receipt,
-        params.spawnToken
+        params.spawnToken,
+        params.resultFile
       )
     }
   })

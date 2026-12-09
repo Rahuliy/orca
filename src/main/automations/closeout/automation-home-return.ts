@@ -20,6 +20,9 @@ export async function commitAutomationHomeReturn(
 ): Promise<NonNullable<AutomationRunCloseout['homeReturn']>> {
   const receipt = closeout.receipt
   const { destination, sessionId, runId, automationId } = closeout.binding
+  if (destination.kind === 'receipt-file') {
+    throw new Error('A result-file policy does not return to Home.')
+  }
   if (!receipt || !automationReturnTargetCurrent(owner, destination)) {
     throw new Error('The selected existing return target changed.')
   }

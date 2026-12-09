@@ -1,3 +1,4 @@
+import { readAutomationResultFile } from './automation-receipt-file'
 import type { AutomationRun } from '../../../shared/automations/history/automation-run'
 import type {
   AutomationCloseoutBinding,
@@ -129,6 +130,9 @@ export function automationCloseoutHold(
   if (run.error || closeout.returnError) {
     return 'return-failed'
   }
+  if (current.destination.kind === 'receipt-file') {
+    return receipt.resultFile ? 'input-custody-unavailable' : 'result-unavailable'
+  }
   if (
     !closeout.homeReturn ||
     JSON.stringify(closeout.homeReturn.destination) !== JSON.stringify(current.destination) ||
@@ -154,13 +158,20 @@ export type AutomationReceiptStore = {
 /** Internal ingress only. A public adapter route must supply a verified calling session. */
 export async function registerAutomationCompletionReceipt(
   store: AutomationReceiptStore,
-  value: unknown
+  value: unknown,
+  resultFileUri?: string
 ): Promise<NonNullable<AutomationRunCloseout['receipt']>> {
   const body = parseAutomationCompletionReceipt(value)
   const binding = store.currentBinding()
   if (!binding) {
     throw new Error('Automation receipt caller has no native run binding.')
   }
+  if (binding.destination.kind === 'receipt-file' && !resultFileUri) {
+    throw new Error('Result-file closure requires the original durable receipt file.')
+  }
+  const resultFile = resultFileUri
+    ? await readAutomationResultFile(store.readArtifact, resultFileUri, body, binding)
+    : undefined
   await verifyAutomationReceiptArtifacts(body, store.readArtifact)
   return store.inAutomationLane(binding.automationId, async () => {
     const run = store.readRun(binding.automationId, binding.runId)
@@ -177,15 +188,20 @@ export async function registerAutomationCompletionReceipt(
     ) {
       throw new Error('Automation receipt no longer belongs to this native run.')
     }
+    if (binding.destination.kind === 'receipt-file' && body.completedAt < run.createdAt) {
+      throw new Error('The original result predates this native run.')
+    }
     const receipt = {
       binding: structuredClone(binding),
       body,
+      ...(resultFile ? { resultFile } : {}),
       sha256: automationCompletionReceiptHash(body)
     }
     if (
       closeout.receipt &&
       (!sameAutomationCloseoutBinding(closeout.receipt.binding, binding) ||
-        closeout.receipt.sha256 !== receipt.sha256)
+        closeout.receipt.sha256 !== receipt.sha256 ||
+        JSON.stringify(closeout.receipt.resultFile) !== JSON.stringify(receipt.resultFile))
     ) {
       throw new Error('Automation run already has a different receipt.')
     }
@@ -206,6 +222,7 @@ export async function registerAutomationCompletionReceipt(
       !sameAutomationCloseoutBinding(saved.binding, binding) ||
       !sameAutomationCloseoutBinding(saved.receipt.binding, binding) ||
       saved.receipt.sha256 !== receipt.sha256 ||
+      JSON.stringify(saved.receipt.resultFile) !== JSON.stringify(receipt.resultFile) ||
       automationCompletionReceiptHash(saved.receipt.body) !== receipt.sha256
     ) {
       throw new Error('Automation receipt storage acknowledgement did not match.')

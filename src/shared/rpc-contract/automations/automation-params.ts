@@ -39,6 +39,7 @@ export const AutomationCloseoutConfigure = lazyZodSchema(() =>
     expectedOwner: z.strictObject({ selector: OwnerPreconditionSelector }),
     returnTo: z
       .discriminatedUnion('kind', [
+        z.strictObject({ kind: z.literal('receipt-file') }),
         z.strictObject({ kind: z.literal('structured'), sessionId: z.string().uuid() }),
         z.strictObject({ kind: z.literal('run-mailbox'), runId: z.string().min(1) })
       ])

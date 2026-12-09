@@ -31,7 +31,7 @@ afterEach(() => setRuntimeDesktopSurface(null))
 
 export async function nativeCloseoutFixture(
   desktop = true,
-  mode: 'bot' | 'workspace-session' | 'workspace-mailbox' = 'bot',
+  mode: 'bot' | 'workspace-session' | 'workspace-mailbox' | 'workspace-file' = 'bot',
   reuseSession = false
 ) {
   const profile = await authorityProfile([B])
@@ -131,11 +131,13 @@ export async function nativeCloseoutFixture(
     automation.id,
     true,
     () => {},
-    mode === 'workspace-session'
-      ? { kind: 'structured', sessionId: B }
-      : homeRun
-        ? { kind: 'run-mailbox', runId: homeRun.id }
-        : undefined
+    mode === 'workspace-file'
+      ? { kind: 'receipt-file' }
+      : mode === 'workspace-session'
+        ? { kind: 'structured', sessionId: B }
+        : homeRun
+          ? { kind: 'run-mailbox', runId: homeRun.id }
+          : undefined
   )
   const configured = rig.profile.listAutomations().find((entry) => entry.id === automation.id)!
   const pending = rig.profile.createAutomationRun(configured, Date.now(), 'manual')
@@ -217,16 +219,13 @@ export async function nativeCloseoutFixture(
     runtime: rig.runtime,
     methods: AUTOMATION_CLOSEOUT_METHODS
   })
-  const register = async (
-    receipt: unknown,
-    spawnToken = rig.host.deps.store.requireWritableRecord(C).lease.ownerProcess!.spawnToken
-  ) => {
+  const callReceipt = async (params: unknown) => {
     const response = await dispatcher.dispatch(
       {
         id: 'receipt',
         authToken: 'isolated-fixture',
         method: 'automation.closeout.receipt',
-        params: { receipt, spawnToken },
+        params,
         orchestrationContractVersion: ORCHESTRATION_CONTRACT_VERSION,
         orchestrationCompatibilityEvidence: { agentSessionId: C }
       },
@@ -237,6 +236,11 @@ export async function nativeCloseoutFixture(
     }
     return response.result
   }
+  const register = (
+    receipt: unknown,
+    spawnToken = rig.host.deps.store.requireWritableRecord(C).lease.ownerProcess!.spawnToken,
+    resultFile?: string
+  ) => callReceipt({ receipt, spawnToken, ...(resultFile ? { resultFile } : {}) })
   const finish = async (
     options: { outcome?: 'success' | 'failure' | 'cancellation'; error?: string } = {}
   ) => {
@@ -283,6 +287,12 @@ export async function nativeCloseoutFixture(
       ),
     proof: () => rig.host.deps.store.requireWritableRecord(C).lease.ownerProcess!.spawnToken,
     register,
+    callReceipt,
+    receiptContext: () =>
+      callReceipt({
+        context: true,
+        spawnToken: rig.host.deps.store.requireWritableRecord(C).lease.ownerProcess!.spawnToken
+      }),
     receipt: () => register(receiptFixture())
   }
 }

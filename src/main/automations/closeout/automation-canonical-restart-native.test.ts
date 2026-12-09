@@ -78,7 +78,13 @@ it('reopens coherent retained custody when final closed journal commit precedes 
     }
     return update(input)
   })
-  await expect(rig.finalize()).rejects.toThrow('crash after final closed journal commit')
+  const failure = await rig.finalize().then(
+    () => null,
+    (error: unknown) => error
+  )
+  expect(failure, JSON.stringify(rig.current().closeout)).toMatchObject({
+    message: 'crash after final closed journal commit'
+  })
   projection.mockRestore()
   expect(rig.current().closeout?.state).toBe('close-pending')
   expect(rig.current().closeout?.close?.phase).toBe('retired')

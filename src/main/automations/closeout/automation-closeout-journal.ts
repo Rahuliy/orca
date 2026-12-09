@@ -94,6 +94,13 @@ export async function automationFinalTurn(
   if (placed.turn.state === 'running') {
     return null
   }
+  if (
+    observed.journal.items.some(
+      (item) => item.body.kind === 'tool-call' && item.body.state === 'running'
+    )
+  ) {
+    throw new Error('Automation has running or unknown native tool work.')
+  }
   const outcome = readAgentJournalTurnOutcome(placed.turn)
   return {
     promptMessageId: send.clientMessageId,

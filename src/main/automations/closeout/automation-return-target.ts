@@ -9,6 +9,9 @@ export function resolveAutomationReturnTarget(
   owner: RuntimeAutomationCloseout,
   selection: AutomationReturnSelection
 ): AutomationReturnTarget {
+  if (selection.kind === 'receipt-file') {
+    return { schemaVersion: 1, kind: 'receipt-file' }
+  }
   const { runtime } = owner
   if (selection.kind === 'structured') {
     const record = owner.host().deps.store.getConversation(selection.sessionId)
@@ -76,6 +79,9 @@ export function automationReturnTargetCurrent(
   owner: RuntimeAutomationCloseout,
   target: AutomationReturnTarget
 ): boolean {
+  if (target.kind === 'receipt-file') {
+    return target.schemaVersion === 1
+  }
   try {
     const selection =
       target.kind === 'structured'

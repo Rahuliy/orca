@@ -50,7 +50,11 @@ export type AutomationCompletionReceipt = {
   recovery: string
 }
 
+export type AutomationReceiptFile = { uri: string; sha256: string; size: number }
+
 export type AutomationCloseoutHold =
+  | 'active-work'
+  | 'result-unavailable'
   | 'awaiting-receipt'
   | 'failed-receipt'
   | 'failed-run'
@@ -76,6 +80,7 @@ export type AutomationRunCloseout = {
   receipt?: {
     binding: AutomationCloseoutBinding
     body: AutomationCompletionReceipt
+    resultFile?: AutomationReceiptFile
     sha256: string
   }
   finalTurn?: {

@@ -1,8 +1,10 @@
 export type AutomationReturnSelection =
+  | { kind: 'receipt-file' }
   | { kind: 'structured'; sessionId: string }
   | { kind: 'run-mailbox'; runId: string }
 
 export type AutomationReturnTarget = { schemaVersion: 1 } & (
+  | { kind: 'receipt-file' }
   | { kind: 'structured'; sessionId: string; workspaceId: string; contextGeneration: number }
   | {
       kind: 'run-mailbox'

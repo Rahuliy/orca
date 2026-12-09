@@ -10,6 +10,18 @@ export function createAutomationInputJournalObserver(
 ): AutomationInputJournalObserver {
   return (sessionId, _journal, commit) => {
     if (
+      commit?.publication?.items.some(
+        ({ body }) => body.kind === 'tool-call' && body.state === 'running'
+      )
+    ) {
+      runtime.automationCloseout?.noteSessionInput(
+        sessionId,
+        undefined,
+        'native-tool-work-after-final-turn',
+        true
+      )
+    }
+    if (
       (commit?.queueWaitingCount ?? 0) > 0 &&
       commit?.inputChanged &&
       commit.publication?.cards.length

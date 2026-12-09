@@ -1,4 +1,4 @@
-# Receipt-gated automation closure — native contract v2
+# Receipt-gated automation closure — native contract v2 and result-file v1
 
 Implemented on `Rahuliy/orca`, branch `Rahuliy/automation-receipt-close`. This is review code,
 not an installed or activated feature. The downstream business adapter is not included.
@@ -8,7 +8,7 @@ not an installed or activated feature. The downstream business adapter is not in
 Policy defaults off. Only future **actually founded local structured conversations** acquire
 ownership. Supported origins are bot runs in a new conversation returning to their existing bot
 Home, and non-bot automations in an existing workspace with an explicitly selected existing return
-target. `runsIn: new` or `reuseSession: false` alone grants nothing: the host's unreplayed founding
+target, or explicit result-file-only mode. `runsIn: new` or `reuseSession: false` alone grants nothing: the host's unreplayed founding
 branch proves no prior conversation existed. Workspace reuse preference may stay enabled; an
 actual reused conversation never gets ownership, while a genuinely fresh fallback may qualify.
 Home/caller/chosen-chat/thread-owner/reused/worker/personal histories remain protected. A continuing
@@ -16,15 +16,16 @@ Task Management conversation is protected just like any other existing conversat
 Terminal/SSH/WSL/paired/mobile/unknown or older input clients retain. Missing workspaces are an
 existing launch-availability failure; this policy neither repairs nor re-enables them.
 
-| Native origin                                                          | Existing return target                                                      | Closure support                              |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------- |
-| Fresh local structured bot conversation                                | Its unchanged existing structured bot Home                                  | Supported                                    |
-| Fresh local structured existing-workspace automation child             | Explicit local structured session                                           | Supported                                    |
-| Same workspace child                                                   | Explicit durable local `run:<id>` mailbox with current terminal coordinator | Supported                                    |
-| Actual reused session, bot `runsIn: chat`, existing Home/worker/person | Any                                                                         | Protected; never acquire ownership           |
-| Terminal fallback, missing workspace, remote/WSL/mobile/unknown client | Any                                                                         | Retain with marker/reason; no closure parity |
+| Native origin                                                          | Existing return target                                                      | Closure support                                          |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Fresh local structured bot conversation                                | Its unchanged existing structured bot Home                                  | Supported                                                |
+| Fresh local structured existing-workspace automation child             | Explicit local structured session                                           | Supported                                                |
+| Same workspace child                                                   | Explicit durable local `run:<id>` mailbox with current terminal coordinator | Supported                                                |
+| Fresh local structured existing-workspace automation child             | Original run-bound result receipt file under its pinned launch root         | Supported with result-file v1 capability; no Home return |
+| Actual reused session, bot `runsIn: chat`, existing Home/worker/person | Any                                                                         | Protected; never acquire ownership                       |
+| Terminal fallback, missing workspace, remote/WSL/mobile/unknown client | Any                                                                         | Retain with marker/reason; no closure parity             |
 
-The execution host must advertise `automations.receipt-close.local-structured.v2` in `status.get`.
+Home modes require the execution host to advertise `automations.receipt-close.local-structured.v2` in `status.get`.
 Do not infer support from a package version. The updated CLI checks this capability before either
 new command; absent support is an error, never a fallback to user-close or raw storage edits.
 
@@ -37,8 +38,8 @@ orca automations close-policy --id AUTOMATION_ID --disabled
 These are explicit configuration writes, not commands to run during adapter installation. The API
 is `automation.closeout.configure` with strict params
 `{id: string, enabled: boolean, expectedOwner: {selector: <automation.show owner selector>},
-returnTo?: {kind: "structured", sessionId: UUID} | {kind: "run-mailbox", runId: string}}`.
-Workspace origins require an explicit target on enable; bot origins use only their existing bot
+returnTo?: {kind: "receipt-file"} | {kind: "structured", sessionId: UUID} | {kind: "run-mailbox", runId: string}}`.
+Workspace origins require an explicit target or `{kind: "receipt-file"}` on enable; bot origins use only their existing bot
 Home and refuse an override. The host persists a versioned target snapshot (`schemaVersion: 1`),
 validating it at configuration, native birth, return readback and close boundaries. A structured
 target binds session/workspace/context generation. A Run-mailbox target binds orchestration run ID, consumer generation,
@@ -52,6 +53,72 @@ wall-clock floor; jobs cannot supply either. Disabled policy is latched immediat
 again at Stop/hide/commit boundaries; pending leases release. Receipts, Home notes and history remain.
 A binary downgrade is not the supported off switch.
 
+## Original result-file mode
+
+This additional capability is `automations.receipt-close.result-file.v1`. It is source-only until an
+updated execution host **and** every participating local desktop implement the protocols. Version
+numbers alone are insufficient. Enable only the selected automation with
+`orca automations close-policy --id AUTOMATION_ID --enabled --result-file-only`; disable with the
+same command and `--disabled`. No other automation or historical chat is opted in. Bot Home modes
+keep their existing behavior; the new mode is for fresh non-bot workspace children.
+
+The host pins the actual workspace directory in the native first-message founding transaction,
+before provider delivery. Receipt reads and the provider then use that same directory. No existing
+record is granted ownership or moved. An unavailable directory or older founding seam cannot grant
+this mode.
+
+From the fresh run's own native credential environment, read its host-generated binding first:
+
+```sh
+orca automations receipt --context --json
+```
+
+This calls the existing `automation.closeout.receipt` route with strict params
+`{context: true, spawnToken: string}`. Native caller authentication and the current provider spawn
+credential are mandatory, just as for registration. It returns `{binding}` and neither writes a
+result nor claims completion. The binding includes automation/run/session, native launch operation,
+opening prompt, runtime fence, context generation, workspace, origin and destination. Caller IDs
+are never accepted as routing authority.
+
+The CLI's normal JSON envelope is `{ok: true, result: {binding}, _meta: {...}}`; use
+`result.binding` when creating the original file. This wrapper is separate from the raw API result.
+
+Save the **original result receipt** atomically under the pinned launch directory, flush its bytes,
+then register that same path. The stored file is this strict envelope:
+
+```json
+{
+  "schemaVersion": 1,
+  "binding": "<the entire native binding object returned above>",
+  "receipt": "<the business receipt object documented below>"
+}
+```
+
+The two quoted placeholders represent JSON objects, not strings in an actual file. `completedAt`
+must be at or after native run creation. The host independently reopens the bounded regular file,
+parses it, compares its complete binding to the authenticated native run and its body to the supplied
+receipt, and calculates the actual original byte count/SHA-256. A prior run's file, a bare pointer,
+caller-provided hash/verified flag or inferred `NO_REPLY` does not qualify. Identical retries use the
+same original path/bytes; changed bytes or another original conflict, even if the business receipt
+parses identically. The original envelope is limited to 2 MiB; existing artifact limits still apply.
+
+The canonical source journal durably stores/readbacks that file proof, full receipt and native
+binding; the actual exclusive successful final turn adds its item ID and journal cursor. Before
+provider admission and before hide, the finalizer rereads the original bytes and final-turn/tool
+state. Missing, changed, unreadable, failed or pending evidence retains/reopens visibly. Active child
+dispatches and native tool work also hold; tool work arriving after the final-turn join revokes the
+candidate through the existing commit observer. All desktop freeze, queue, question, approval,
+ownership, exact-retirement and restart guards below remain mandatory. No Home note, mail return,
+notification-consumer ACK or recipient delivery is required by this explicit mode. The original file,
+canonical receipt, transcript and recovery remain; there is no file/history deletion.
+
+First release supports **only this bounded local file readback** for storage-only completion. It
+cannot verify a remote item comment or a log/receipt outside the launch root. Such URIs can be honest
+source pointers, but cannot authorize this mode by themselves. Do not copy an external result into a
+manifest and call the external original native-verified, broaden the root to home, infer success from
+a message marker, or rewrite business delivery as local completion. An existing workflow whose only
+original is outside this boundary needs a separately reviewed storage integration before adoption.
+
 ## Receipt ingress for an adapter
 
 Run the updated CLI **inside the native run's own provider/tool environment**, before its successful
@@ -61,7 +128,7 @@ final turn ends:
 orca automations receipt --file /absolute/path/completion-receipt.json --json
 ```
 
-The business file contains only this strict schema (all fields required):
+The business receipt object uses this strict schema (all fields required). Legacy Home modes may use this object directly as their file; result-file mode requires the envelope above:
 
 ```json
 {
@@ -105,7 +172,7 @@ are bounded to 8,000 characters and collections to 100 entries. Keep private dra
 out of business receipts and artifacts.
 
 The typed API is `automation.closeout.receipt`, strict params
-`{receipt: <business schema above>, spawnToken: string}`. **Do not put the credential in the business
+`{receipt: <business schema above>, spawnToken: string, resultFile?: string}`. The updated CLI supplies the original `file:` URI; result-file mode requires it. **Do not put the credential in the business
 file or logs.** The CLI reads the host-injected `ORCA_AGENT_SESSION_SPAWN_TOKEN`; its ordinary native
 caller envelope carries `ORCA_AGENT_SESSION_ID`. The host verifies the local acting session, its
 current native provider spawn credential, fence, context and unique run. A bare session ID or
@@ -114,22 +181,25 @@ Missing credentials, shared tool environments that do not preserve this native c
 SSH/WSL/paired callers, stale owners and unknown peers fail closed. Never copy another session's
 environment or synthesize IDs to make a receipt pass.
 
-Success returns `{receiptId, sha256, binding}` **after** native journal commit and matching readback.
+Registration success returns `{receiptId, sha256, binding, resultFile?}` **after** native journal commit and matching readback.
+`sha256` hashes the canonical business receipt; a present `resultFile` is the host-computed
+`{uri, size, sha256}` of the original envelope bytes. Neither field claims that an out-of-root
+business artifact, recipient delivery or human reading was verified. The CLI wraps this in `result`.
 An identical retry is idempotent; a changed receipt conflicts, including after a crash between
 journal commit and profile projection. Registration schedules reconciliation outside the tool call;
 it never terminates the provider from inside its last tool invocation.
 
 The returned binding is host-generated:
 
-| Fields                                 | Native authority                                                                        |
-| -------------------------------------- | --------------------------------------------------------------------------------------- |
-| `automationId`, `runId`                | Automation service's claimed native automation run                                      |
-| `origin`                               | `{kind: "bot", botId}` or `{kind: "workspace"}`, captured from the native launch        |
-| `destination`                          | Host-validated versioned existing structured target or durable Run-mailbox target above |
-| `workspaceId`, `sessionId`             | Actual fresh founding record                                                            |
-| `launchOperationId`, `promptMessageId` | Native create operation and admitted opening message                                    |
-| `runtimeFence`                         | Native reservation's first execution fence, checked against the submission              |
-| `contextGeneration`                    | Provider-context clear boundary (`afterFence`, zero before clear)                       |
+| Fields                                 | Native authority                                                                                          |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `automationId`, `runId`                | Automation service's claimed native automation run                                                        |
+| `origin`                               | `{kind: "bot", botId}` or `{kind: "workspace"}`, captured from the native launch                          |
+| `destination`                          | Host-validated structured target, durable Run-mailbox target, or `{schemaVersion:1, kind:"receipt-file"}` |
+| `workspaceId`, `sessionId`             | Actual fresh founding record                                                                              |
+| `launchOperationId`, `promptMessageId` | Native create operation and admitted opening message                                                      |
+| `runtimeFence`                         | Native reservation's first execution fence, checked against the submission                                |
+| `contextGeneration`                    | Provider-context clear boundary (`afterFence`, zero before clear)                                         |
 
 Native closeout journal schema is v2. The previous unshipped bot-only v1 binding is not accepted as
 v2 closure evidence. Desktop custody replies require protocol v2 (strict successful private-store
@@ -192,7 +262,7 @@ runs; only metadata crosses IPC and a dirty result reopens the preserved convers
 
 The native close helper keeps `stopped` as provider settlement and adds a distinct `retired`
 acknowledgement. Automation requires native durable hide, exact live/saved tab absence, matching
-provider death proof and unchanged Home. It persists separate `intent`, `stopped`, `retired` and
+provider death proof and unchanged selected destination (including Home identity in Home modes). It persists separate `intent`, `stopped`, `retired` and
 `closed` evidence. A partial stop/hide stays visibly pending. Restart never blindly repeats Stop:
 unsettled ownership/input is revoked and the tab retained/reopened. Recovery reads canonical journal evidence before trusting a closed profile projection; missing,
 unreadable or newer revocation evidence cannot affirm closure. A closed canonical journal ahead of

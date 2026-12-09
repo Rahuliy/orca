@@ -4,6 +4,8 @@ import type { AgentSessionRecord } from '../../../../shared/agent-session/lifecy
 
 export type StructuredSessionOpening = {
   fresh: boolean
+  /** Native callers may pin the selected folder in the opening transaction, before delivery. */
+  pinLaunchDirectory?: (directory: string) => void
   record: AgentSessionRecord
   operationId: string
   messageId: string

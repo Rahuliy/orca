@@ -36,9 +36,22 @@ export const AutomationCompletionReceiptParam = lazyZodSchema(() => {
     )
 })
 
-export const AutomationReceiptRegistrationParam = lazyZodSchema(() =>
+export const AutomationStoredResultParam = lazyZodSchema(() =>
   z.strictObject({
-    receipt: AutomationCompletionReceiptParam,
-    spawnToken: z.string().min(1).max(512)
+    schemaVersion: z.literal(1),
+    binding: z.record(z.string(), z.unknown()),
+    receipt: AutomationCompletionReceiptParam
   })
 )
+
+export const AutomationReceiptRegistrationParam = lazyZodSchema(() => {
+  const spawnToken = z.string().min(1).max(512)
+  return z.union([
+    z.strictObject({ context: z.literal(true), spawnToken }),
+    z.strictObject({
+      receipt: AutomationCompletionReceiptParam,
+      resultFile: z.string().min(1).max(8_000).optional(),
+      spawnToken
+    })
+  ])
+})
