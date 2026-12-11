@@ -193,11 +193,12 @@ export const AUTOMATION_COMMAND_SPECS: CommandSpec[] = [
   {
     path: ['automations', 'run'],
     summary: 'Run an Orca automation now',
-    usage: 'orca automations run <id> [--json]',
-    allowedFlags: [...GLOBAL_FLAGS, 'id'],
+    usage: 'orca automations run <id> [--effects read-only] [--json]',
+    allowedFlags: [...GLOBAL_FLAGS, 'id', 'effects', 'provider-executable'],
     positionalArgs: ['id'],
     notes: [
       'Use the full automation UUID from orca automations list; shortened prefixes are not accepted.',
+      '--provider-executable selects an invocation-only absolute executable verified against the supported release digest. --effects read-only requests invocation-scoped native Notion reads and refuses providers without an enforceable tool boundary before inference. It creates no automation claim, changes no schedule, and delivers no result externally.',
       'Like Run now in Orca, this manually starts a run without executing the precheck; prechecks gate scheduled runs only.',
       'A queued or dispatching run has been accepted but may not have a workspace or terminal yet. Use orca automations runs --id <automation-id> to follow its progress.'
     ],

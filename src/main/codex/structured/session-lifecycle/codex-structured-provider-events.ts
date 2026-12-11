@@ -71,7 +71,7 @@ export function deliverCodexServerRequest(
     session.prompts,
     session.connection,
     request,
-    session.readOnly ?? null
+    session.manualBoundary ? 'reply-only' : (session.readOnly ?? null)
   )
   const threadId = readCodexThreadId(request.params) ?? session.threadId
   if (disposition.kind === 'responded') {

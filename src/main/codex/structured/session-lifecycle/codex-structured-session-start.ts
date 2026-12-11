@@ -1,3 +1,4 @@
+import { openCodexThreadWithManualBoundary } from './codex-manual-run-boundary'
 import { DEFAULT_CODEX_REQUEST_TIMEOUT_MS } from '../../app-server/codex-app-server-connection'
 import { restateKeptCodexBackgroundWork } from '../threads/codex-kept-turn-ordinals'
 import type { KeptCodexSnapshot } from '../threads/codex-kept-snapshot'
@@ -113,16 +114,19 @@ export async function openCodexStructuredSession(
     ...launch.commandEnv,
     ...(launch.visuals ? { [NATIVE_CHAT_SCRATCH_DIR_ENV]: launch.visuals.folder } : {})
   }
-  const opened = await waitForPromiseWithSignal(
-    codexBotTools.openCodexThreadFitted(
-      connection,
-      { ...threadLaunch, commandEnv },
-      { timeoutMs: deps.requestTimeoutMs ?? null, signal: openInput.signal },
-      log
-    ),
-    openInput.signal
+  const opened = await openCodexThreadWithManualBoundary(
+    connection,
+    { ...threadLaunch, commandEnv },
+    openInput.signal,
+    current,
+    (admitted) =>
+      codexBotTools.openCodexThreadFitted(
+        connection,
+        admitted,
+        { timeoutMs: deps.requestTimeoutMs ?? null, signal: openInput.signal },
+        log
+      )
   )
-  current()
   start.setPrimaryThreadId(opened.threadId)
   attempt.window.appliedSettings.observe(opened)
   const returnedTurns = Array.isArray(opened.thread?.turns) ? opened.thread.turns : []
@@ -212,6 +216,7 @@ export async function openCodexStructuredSession(
   current()
   const catalogAccess = codexAcquireCatalogAccess(deps, launch, sessionId)
   const session: CodexSession = {
+    ...(launch.manualBoundary ? { manualBoundary: opened.manualBoundary } : {}),
     ...(launch.readOnly ? { readOnly: launch.readOnly } : {}),
     ...(opened.ephemeral ? { ephemeral: true as const } : {}),
     events: input.events,

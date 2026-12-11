@@ -1,16 +1,15 @@
+import { runAutomation, resolveAutomationMutationState } from './automation-run'
 import type {
   Automation,
   AutomationCreateInput,
   AutomationUpdateInput
 } from '../../shared/automations/automation-definition'
-import type { AutomationRun } from '../../shared/automations/history/automation-run'
 import type { WorkspaceRunContext } from '../../shared/work-items/task-source-context'
 import type { AutomationDestination } from '../../shared/automations/ownership/automation-owner-precondition'
 import type { CommandHandler } from '../dispatch/dispatch'
 import {
   formatAutomationList,
   formatAutomationRemoved,
-  formatAutomationRun,
   formatAutomationRuns,
   formatAutomationRunsPage,
   formatAutomationShow,
@@ -107,13 +106,6 @@ async function resolveDefaultTarget(
 }
 
 // Read the authoritative owner for fencing; older hosts omit it and impose no precondition.
-async function resolveAutomationMutationState(
-  client: Parameters<CommandHandler>[0]['client'],
-  id: string
-): Promise<AutomationShowPayload> {
-  const result = await client.call<AutomationShowPayload>('automation.show', { id })
-  return result.result
-}
 
 export const AUTOMATION_HANDLERS: Record<string, CommandHandler> = {
   ...AUTOMATION_EVENT_TRIGGER_HANDLERS,
@@ -271,23 +263,7 @@ export const AUTOMATION_HANDLERS: Record<string, CommandHandler> = {
     })
     printResult(result, json, formatAutomationRemoved)
   },
-  'automations run': async ({ flags, client, json }) => {
-    const id = getRequiredStringFlag(flags, 'id')
-    const { owner: expectedOwner } = await resolveAutomationMutationState(client, id)
-    const result = await client.call<{ run: AutomationRun }>('automation.runNow', {
-      id,
-      ...(expectedOwner ? { expectedOwner } : {})
-    })
-    const environment = getOptionalStringFlag(flags, 'environment') ?? process.env.ORCA_ENVIRONMENT
-    const preserveConnectionSettings = Boolean(
-      (client.isRemote && !environment) || process.env.ORCA_USER_DATA_PATH
-    )
-    printResult(
-      { ...result, result: { ...result.result, runId: result.result.run.id } },
-      json,
-      (value) => formatAutomationRun(value, { environment, preserveConnectionSettings })
-    )
-  },
+  'automations run': runAutomation,
   'automations runs': async ({ flags, client, json }) => {
     const automationId = getPresentStringFlag(flags, 'id')
     const limit = getOptionalPositiveIntegerValueFlag(flags, 'limit')

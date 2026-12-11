@@ -18,6 +18,8 @@ import {
 import type { BotWorkspacePlace } from '../../shared/bots/bot-spawned-agent-mute'
 import { listeningClients } from './orchestration/federation/client-asks/client-ask-listeners'
 import { OrcaRuntimeWithBots } from './orca-runtime-bots'
+import { manualReadOnlyScope } from '../../shared/automations/manual-run-effects'
+import type { AgentSessionRecord } from '../../shared/agent-session/lifecycle/agent-session-record'
 
 /** The bot side of the structured chat host and phone attention, layered on the bots it reads. */
 export abstract class OrcaRuntimeWithBotSessionHost extends OrcaRuntimeWithBots {
@@ -49,6 +51,15 @@ export abstract class OrcaRuntimeWithBotSessionHost extends OrcaRuntimeWithBots 
   /** The structured host's bot side: their sessions' tools and memory, Look around, and the queued-message gate. */
   protected botStructuredSessionHostDeps(store: () => RuntimeStore) {
     return {
+      manualReadOnlySource: (record: AgentSessionRecord) => {
+        const identity = manualReadOnlyScope(record.sessionId)
+        if (!identity) {
+          return null
+        }
+        // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: this base is instantiated only as OrcaRuntimeService.
+        const runtime = this as unknown as OrcaRuntimeService
+        return runtime.manualReadOnlySource(record.sessionId)
+      },
       owedItemAttachmentUploads: (stateDirectory: string, root: string) =>
         this.botItems.owedCommentAttachmentUploads(stateDirectory, root),
       ...botStructuredSessionWiring({

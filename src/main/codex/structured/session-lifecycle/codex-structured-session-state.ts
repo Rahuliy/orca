@@ -1,4 +1,5 @@
 import type { CodexProviderInvocationDeps } from './codex-provider-session-rename'
+import type { CodexManualBoundary } from './codex-manual-run-boundary'
 import type { CodexAppliedSettings } from '../catalog/codex-structured-applied-settings'
 import type { StructuredAgentSessionChildWorkProducer } from '../../../native-chat/agent-session-wire/observations/structured-agent-session-subagent-rows'
 import type { StructuredAgentSessionLogger } from '../../../native-chat/agent-session-wire/host/structured-agent-session-logger'
@@ -34,6 +35,7 @@ import type { CodexSandboxPolicy } from '../launch/codex-structured-sandbox-poli
 import type { StructuredAgentSessionEventSink } from '../../../native-chat/agent-session-wire/journal-ingress/structured-agent-session-event-sink'
 
 export type CodexStructuredLaunch = CodexBotLaunchOptions & {
+  manualBoundary?: CodexManualBoundary
   prefixArgs?: readonly string[]
   command: string
   args: string[]
@@ -147,6 +149,7 @@ export type CodexStructuredSessionAdapterDeps = {
 }
 
 export type CodexSession = Pick<CodexBotLaunchOptions, 'readOnly' | 'ephemeral'> & {
+  manualBoundary?: CodexManualBoundary
   events?: StructuredAgentSessionEventSink
   account?: AgentSessionAccountKind
   /** CODEX_HOME this app-server launched under. */

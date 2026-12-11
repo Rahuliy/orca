@@ -1,3 +1,4 @@
+import { manualCreationContext } from '../../../../shared/automations/manual-run-effects'
 import { AGENT_CHAT_PERMISSION_MODE_OPTION_ID } from '../../../../shared/agent-launch/permissions/agent-chat-permission-mode'
 import { resolveStructuredAgentSessionForkIntent } from '../../../native-chat/agent-session-wire/acquisition/structured-agent-session-fork-intent'
 import {
@@ -92,6 +93,7 @@ export abstract class OrcaRuntimeWithGetStructuredAgentSessionCreateSupport exte
   async resolveStructuredAgentSessionCreateIntent(
     input: StructuredAgentSessionCreateIntentInput
   ): Promise<AgentSessionAttachParams & { hostLaunchDirectory?: string }> {
+    const { purpose, manual } = manualCreationContext(input, (id) => this.manualReadOnlySource(id))
     if (input.resumeFrom) {
       const { providerSessionId } = input.resumeFrom
       try {
@@ -121,11 +123,13 @@ export abstract class OrcaRuntimeWithGetStructuredAgentSessionCreateSupport exte
       ? lookupFolderWorkspace(this.requireStore(), botFolderId)
       : undefined
     const botHomeFolder = botFolder && !botFolder.connectionId ? botFolder.folderPath : undefined
-    const hostLaunchDirectory = isFloatingWorkspaceSelector(input.worktree)
-      ? (await this.resolveRuntimeFileTarget(input.worktree)).worktree.path
-      : isLocalBotHomeDirectory(botHomeFolder)
-        ? botHomeFolder
-        : undefined
+    const hostLaunchDirectory =
+      manual?.outputDirectory ??
+      (isFloatingWorkspaceSelector(input.worktree)
+        ? (await this.resolveRuntimeFileTarget(input.worktree)).worktree.path
+        : isLocalBotHomeDirectory(botHomeFolder)
+          ? botHomeFolder
+          : undefined)
     // A fork runs where its source runs, and an adopted conversation where it was saved.
     const resolved = input.forkFrom
       ? await resolveStructuredAgentSessionForkIntent({
@@ -139,7 +143,7 @@ export abstract class OrcaRuntimeWithGetStructuredAgentSessionCreateSupport exte
           this.structuredAgentAccountHomeResolver(
             input.agent,
             input.worktree,
-            'launch',
+            purpose,
             hostLaunchDirectory
           )
         )
@@ -154,12 +158,7 @@ export abstract class OrcaRuntimeWithGetStructuredAgentSessionCreateSupport exte
       | ((
           context: {
             launchEnv: NodeJS.ProcessEnv
-            location: {
-              executionHostId: string
-              wslDistro: string | null
-              workspaceId: string
-              workspaceKind: 'folder' | 'git-worktree'
-            }
+            location: AgentSessionAttachParams['location']
           },
           permissionMode?: string
         ) => AgentSessionAccountHome | Promise<AgentSessionAccountHome>)
@@ -175,7 +174,8 @@ export abstract class OrcaRuntimeWithGetStructuredAgentSessionCreateSupport exte
         ...(support.installation ? { agentInstallation: support.installation } : {})
       })
     }
-    await this.accounts.prepareHostAgentLaunch(input.agent)
+    const { purpose } = manualCreationContext(input, (id) => this.manualReadOnlySource(id))
+    await this.accounts.prepareHostAgentLaunch(purpose === 'read' ? null : input.agent)
     const settings = this.requireStore().getSettings()
     const launchEnv = this.structuredAgentLaunchEnv(input.agent, settings)
     const options = structuredLaunchSeedOptions(

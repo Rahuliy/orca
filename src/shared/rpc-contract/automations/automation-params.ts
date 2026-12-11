@@ -31,6 +31,15 @@ import {
 
 export * from './automation-selector-params'
 
+export const AutomationReadOnlyRun = lazyZodSchema(() =>
+  z.strictObject({
+    id: requiredString('Missing automation id'),
+    expectedOwner: ExpectedOwner,
+    effects: z.literal('read-only'),
+    providerExecutable: z.string().min(1).optional()
+  })
+)
+
 // Why strict: null or a non-string must fail rather than fall back to "omitted", which preserves.
 const ExtraAgentArgs = lazyZodSchema(() =>
   z.string({ message: 'Extra agent arguments must be text.' }).optional()

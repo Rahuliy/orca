@@ -1,3 +1,4 @@
+import type { ManualReadOnlyScope } from '../../../../shared/automations/manual-run-effects'
 import type { TeammateHomeBots } from '../records/agent-session-record-home-names'
 import type { ReadOnlySessionMode } from '../../../bots/bot-look-around-policy'
 import type { SessionMcpTools } from '../../../mcp-servers/session-mcp-tools'
@@ -22,6 +23,7 @@ import type { LinkedSkills } from '../../../native-chat/native-chat-skill-roots'
 import type { ClaudeStructuredSessionAdapterDeps } from '../../../claude/structured/claude-structured-session-state'
 
 export type StructuredAgentSessionRuntimeDeps = StructuredAgentSessionTransportOverrides & {
+  manualReadOnlySource?: (record: AgentSessionRecord) => ManualReadOnlyScope | null
   /** Host state root. The record store and the journal database both hang off it. */
   stateDirectory: string
   owedItemAttachmentUploads?: (
