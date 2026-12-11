@@ -1,4 +1,4 @@
-import { BrowserWindow } from 'electron'
+import { app, BrowserWindow } from 'electron'
 import { requestRendererReply } from '../window/renderer-relays/renderer-reply-request'
 import type {
   RendererReply,
@@ -6,6 +6,35 @@ import type {
   RuntimeDesktopSurface
 } from '../runtime/construction/runtime-desktop-surface'
 import { rendererPublicationThrottle } from '../window/visibility/renderer-publication-throttle'
+
+let inputEpoch = 0
+let watchingInputWindows = false
+const watchedInputWindows = new WeakSet<BrowserWindow>()
+function watchInputWindow(window: BrowserWindow): void {
+  if (watchedInputWindows.has(window)) {
+    return
+  }
+  watchedInputWindows.add(window)
+  inputEpoch++
+  window.webContents.on('did-start-navigation', (_event, _url, isInPlace, isMainFrame) => {
+    if (isMainFrame !== false && !isInPlace) {
+      inputEpoch++
+    }
+  })
+  window.webContents.on('render-process-gone', () => {
+    inputEpoch++
+  })
+  window.once('closed', () => {
+    inputEpoch++
+  })
+}
+function watchInputWindows(): void {
+  if (!watchingInputWindows) {
+    watchingInputWindows = true
+    app.on('browser-window-created', (_event, window) => watchInputWindow(window))
+  }
+  BrowserWindow.getAllWindows().forEach(watchInputWindow)
+}
 
 function liveRenderer(windowId: number): Electron.WebContents | null {
   const window = BrowserWindow.fromId(windowId)
@@ -27,7 +56,8 @@ const requestRenderer = <T extends RendererReply>(
         timeoutMs: request.timeoutMs,
         timeoutError: request.timeoutMessage,
         signal: request.signal,
-        abortError: request.abortMessage
+        abortError: request.abortMessage,
+        mainFrameOnly: request.mainFrameOnly
       })
     : Promise.reject(new Error('renderer_unavailable'))
 }
@@ -41,7 +71,24 @@ export const electronRendererWindows: Pick<
   | 'requestRenderer'
   | 'holdRendererPublication'
   | 'rendererIdOfWindow'
+  | 'automationInputClients'
+  | 'automationInputEpoch'
 > = {
+  automationInputEpoch: () => {
+    watchInputWindows()
+    return inputEpoch
+  },
+  automationInputClients: () =>
+    BrowserWindow.getAllWindows()
+      .map((window) => {
+        const contents = liveRenderer(window.id)
+        const frame = contents?.mainFrame
+        return {
+          windowId: window.id,
+          documentId: frame ? `${contents.id}:${frame.processId}:${frame.routingId}` : 'unavailable'
+        }
+      })
+      .sort((left, right) => left.windowId - right.windowId),
   hasWindow: (windowId) => {
     const window = BrowserWindow.fromId(windowId)
     return !!window && !window.isDestroyed()

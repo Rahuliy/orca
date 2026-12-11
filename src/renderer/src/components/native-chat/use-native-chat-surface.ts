@@ -6,6 +6,7 @@ import {
   type RefObject
 } from 'react'
 import { useAppStore } from '@/store'
+import { automationDesktopInput } from './drafts/automation-desktop-input'
 import type { NativeChatSessionHistoryScope } from './native-chat-session-history-scope'
 import { formatShortcutLabel } from '@/lib/keyboard/useShortcutLabel'
 import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
@@ -139,6 +140,11 @@ export function useNativeChatSurface({
     [keybindings, onSplit]
   )
   const rootProps = {
+    onFocusCapture: () => {
+      if (sessionId) {
+        automationDesktopInput.intent(sessionId)
+      }
+    },
     onPointerDownCapture: (event: ReactPointerEvent<HTMLDivElement>) => {
       contextMenu.onPointerDownCapture(event)
       screenPointerDownCapture?.(event)

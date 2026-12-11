@@ -85,7 +85,11 @@ export function createTabsCloseActions(
           worktreeId,
           (other) => other.executionHostId === tab.executionHostId
         )
-      if (tab.contentType === 'agent-session' && !retainedChatView) {
+      if (
+        tab.contentType === 'agent-session' &&
+        !retainedChatView &&
+        !opts?.agentSessionRetirementHandled
+      ) {
         const provisional =
           shouldRetainStructuredAgentSessionLaunchTab(worktreeId, tab.entityId) ||
           hasStructuredAgentSessionLaunchCancellationTombstone(worktreeId, tab.entityId)
@@ -232,6 +236,7 @@ export function createTabsCloseActions(
       // Switch point: main closes an editor, browser, chat or simulator tab first; its frame drops it.
       if (
         ORCA_LAYOUT_OWNER_IS_MAIN &&
+        !opts?.agentSessionRetirementHandled &&
         closeContentTabThroughLayoutOwner(get, tab, {
           nextActiveTabId,
           ...(isEditorTabContentType(tab.contentType)

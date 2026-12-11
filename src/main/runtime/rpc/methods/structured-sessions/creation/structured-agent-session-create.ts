@@ -74,7 +74,7 @@ export async function prepareStructuredAgentSessionCreateForWorktree(args: {
   firstMessage?: StructuredAgentSessionFirstMessage
   atRest?: boolean
   userConversationName?: string
-  beforeFirstMessage?: () => void | Promise<void>
+  beforeFirstMessage?: StructuredAgentSessionCreateOptions['beforeFirstMessage']
   beforeDelivery?: () => boolean
 }): Promise<PreparedStructuredAgentSessionCreate> {
   const fork = args.forkFrom
@@ -301,7 +301,7 @@ export async function createStructuredAgentSessionForWorktree(args: {
   firstMessage?: StructuredAgentSessionFirstMessage
   signal?: AbortSignal
   userConversationName?: string
-  beforeFirstMessage?: () => void | Promise<void>
+  beforeFirstMessage?: StructuredAgentSessionCreateOptions['beforeFirstMessage']
   beforeDelivery?: () => boolean
 }): Promise<AgentSessionMutationResult<AgentSessionAttachResult>> {
   // An at-rest create's ledger row is keyed by its intent, as a client's create is.

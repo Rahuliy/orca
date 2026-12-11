@@ -159,6 +159,7 @@ export abstract class OrcaRuntimeWithAgentTransitions extends OrcaRuntimeWithTer
   }
 
   onChatMessageAdmitted(message: AdmittedMessage): void {
+    this.automationCloseout?.noteSessionInput(message.sessionId, message.clientMessageId)
     this.externalConversations.current()?.messageAdmitted(message)
     this.externalConversations.slackMirror()?.admitted(message)
   }

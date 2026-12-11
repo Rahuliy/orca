@@ -58,6 +58,9 @@ export type LoadBookkeeping = {
 const RETRY_DELAYS_MS = [1_000, 5_000, 30_000]
 
 let hydration: Promise<void> | null = null
+let loading = false
+let custodyHydrated = false
+const custodyListeners = new Set<() => void>()
 let failedLoads = 0
 let retryTimer: ReturnType<typeof setTimeout> | null = null
 
@@ -129,6 +132,17 @@ function applyLoaded(
     }
     notifyScope(scopeKey)
   }
+  custodyHydrated = [...loaded].every(
+    ([scope, value]) =>
+      isNativeChatSetupDraft(scope) ||
+      value == null ||
+      parseStoredNativeChatComposerDraft(value) !== null
+  )
+  if (custodyHydrated) {
+    for (const listener of custodyListeners) {
+      listener()
+    }
+  }
   load.hydrated = true
   load.editedBeforeLoad.clear()
   load.appendsBeforeLoad.clear()
@@ -161,6 +175,7 @@ function retryLater(error: unknown): void {
 /** Loads every saved draft into memory, once; a failed load is retried a few times, then left. */
 export function hydrateNativeChatComposerDrafts(): Promise<void> {
   hydration ??= (async () => {
+    loading = true
     removeLegacyLocalStorageNativeChatComposerDrafts()
     installNativeChatComposerDraftBroadcast()
     // Why read here: storage applies changes in order, so this load reads every append made so far.
@@ -169,8 +184,37 @@ export function hydrateNativeChatComposerDrafts(): Promise<void> {
       (entry) => !isNativeChatSetupDraft(entry.scopeKey)
     )
     applyLoaded(await nativeChatComposerDraftStorage().loadAll(), readAtSequence, journal)
-  })().catch(retryLater)
+  })()
+    .catch(retryLater)
+    .finally(() => {
+      loading = false
+    })
   return hydration
+}
+
+/** Closure custody needs a successful read, never the UI loader's best-effort fallback. */
+export async function hydrateNativeChatComposerDraftCustody(): Promise<void> {
+  if (!custodyHydrated && failedLoads > 0 && !loading) {
+    if (retryTimer !== null) {
+      clearTimeout(retryTimer)
+      retryTimer = null
+    }
+    hydration = null
+    if (load.hydrated) {
+      for (const key of records.keys()) {
+        load.editedBeforeLoad.add(key)
+      }
+    }
+  }
+  await hydrateNativeChatComposerDrafts()
+  if (!custodyHydrated) {
+    throw new Error('Private draft storage has not been read successfully.')
+  }
+}
+
+export function onNativeChatComposerDraftCustodyReady(listener: () => void): () => void {
+  custodyListeners.add(listener)
+  return () => custodyListeners.delete(listener)
 }
 
 /** Startup waits this long at most; a load still running fills its drafts in when it lands. */
@@ -191,5 +235,8 @@ export function resetNativeChatComposerDraftLoadForTests(): void {
     retryTimer = null
   }
   hydration = null
+  loading = false
+  custodyHydrated = false
+  custodyListeners.clear()
   failedLoads = 0
 }

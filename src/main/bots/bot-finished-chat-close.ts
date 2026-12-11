@@ -1,3 +1,4 @@
+import { automationOwnsRetainedSession } from '../automations/closeout/automation-legacy-retention'
 // Automatically closes a finished bot side chat when it is idle, off-screen, and owes nothing.
 import type { AgentSessionRecord } from '../../shared/agent-session/lifecycle/agent-session-record'
 import {
@@ -117,6 +118,7 @@ export function closeableBotChat(
   const chatIds = [...matchIds]
   const backgroundRun = isBotBackgroundRun(runtime.lookAround, record)
   if (
+    automationOwnsRetainedSession(runtime, chatIds) ||
     botHomeOfSession(bot, rootId, createChatOrcaSessionIdResolver(store)) !== null ||
     isBotGroupMemberSession(sessionId) ||
     isBotGroupMemberSession(rootId) ||
@@ -206,6 +208,7 @@ export async function closeIdleFinishedChat(
   const recheck = (): boolean => {
     const live = resolveLineageRunningSession(store, sessionId)
     return (
+      !automationOwnsRetainedSession(runtime, chatIds) &&
       live.kind === 'here' &&
       live.sessionId === sessionId &&
       closeablePlace(sessionTabPlaceCheck(store)(sessionId), why) &&

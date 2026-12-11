@@ -15,7 +15,7 @@ export function subscribeWorkspaceSessionHostWrites({
 }: Pick<SessionWriteSubscriberDeps, 'store' | 'onPersistError' | 'debounceMs'> & {
   api: SessionApi
   acknowledged: AcknowledgedWorkspaceSessionEntries
-}): () => void {
+}): ReturnType<typeof createSessionWriteSubscriber> {
   return createSessionWriteSubscriber({
     store,
     onPersistError,

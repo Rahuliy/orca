@@ -2,10 +2,10 @@ import type { StructuredAgentSessionHostRequest } from '../../agent-session/inst
 import { backfillInstalledBotBackgroundChats } from '../../../bots/bot-background-chat-backfill'
 import {
   closeFinishedBotChatsOnStart,
-  createDailyQuietBotChatSweep,
-  QUIET_BOT_CHAT_SWEEP_INTERVAL_MS
+  createRuntimeQuietBotChatSweep
 } from '../../../bots/bot-finished-chat-sweeps'
 import type { OrcaRuntimeService } from '../../orca-runtime'
+import { createAutomationInputJournalObserver } from '../../../automations/closeout/automation-input-journal-observer'
 import { getRepoHostIdentityForParts } from '../../../../shared/repository/repo-host-identity'
 import { createRepoRowExecutionHostLookup } from '../../../../shared/execution-host/worktree-execution-host-resolution'
 import { resolveWorktreeHostRouting } from '../catalog/worktree-launch-host-repo'
@@ -259,6 +259,10 @@ export abstract class OrcaRuntimeWithGetWorktreePs extends RuntimeChatWorkerEven
         structuredAgentCatalogDependencies: () => this.structuredAgentCatalogDependencies(),
         botStructuredSessionHostDeps: (requireStore) =>
           this.botStructuredSessionHostDeps(requireStore),
+        observeCommittedRows: createAutomationInputJournalObserver(
+          // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: this runtime mixin has OrcaRuntimeService as its sole concrete implementation.
+          this as unknown as OrcaRuntimeService
+        ),
         usageLimitAutoContinueHostDeps: () => this.usageLimitAutoContinueHostDeps(),
         resolveStructuredAgentLaunchAccountHome: (record, purpose) =>
           this.resolveStructuredAgentLaunchAccountHome(record, purpose),
@@ -307,17 +311,8 @@ export abstract class OrcaRuntimeWithGetWorktreePs extends RuntimeChatWorkerEven
               console.warn('[bots] could not close finished task chats at host start', error)
           )
         },
-        onIdleSweepTick: (() => {
-          // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: OrcaRuntimeService is the concrete subclass of OrcaRuntimeWithGetWorktreePs.
-          const sweep = createDailyQuietBotChatSweep(
-            this as unknown as OrcaRuntimeService,
-            QUIET_BOT_CHAT_SWEEP_INTERVAL_MS,
-            Date.now()
-          )
-          return async (now: number) => {
-            await sweep(now)
-          }
-        })(),
+        // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: OrcaRuntimeService is the concrete subclass of OrcaRuntimeWithGetWorktreePs.
+        onIdleSweepTick: createRuntimeQuietBotChatSweep(this as unknown as OrcaRuntimeService),
         redriveRestoredStructuredMail: () => this.redriveRestoredStructuredMail()
       },
       request

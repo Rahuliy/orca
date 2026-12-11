@@ -43,7 +43,7 @@ export const B = 'chat-b-0002',
 export let root: string
 // A restore's launch continuation runs on its own and reads the recovery capsule under a lock file in `root`.
 const launchContinuations = new Set<Promise<unknown>>()
-async function launchContinuationsSettled(): Promise<void> {
+export async function launchContinuationsSettled(): Promise<void> {
   const pending = [...launchContinuations]
   launchContinuations.clear()
   await Promise.all(pending)
@@ -115,6 +115,9 @@ export class AuthorityRuntime extends OrcaRuntimeService {
   }
   live(id: string) {
     return this.hasCurrentLocalStructuredSessionTab(id)
+  }
+  desktopSnapshot(workspaceId: string) {
+    return structuredClone(this.mobileSessionTabsByWorktree.get(workspaceId))
   }
 }
 
@@ -199,7 +202,8 @@ export type AuthorityRig = AuthorityProfile & {
 export async function openAuthorityRuntime(
   rig: AuthorityProfile,
   runtime = new AuthorityRuntime(rig.profile),
-  installFirst = false
+  installFirst = false,
+  keepDelivery = false
 ): Promise<AuthorityRig> {
   await openTestAgentSessionRecordStoreSlot({
     stateDirectory: root,
@@ -218,7 +222,9 @@ export async function openAuthorityRuntime(
   if (!host) {
     throw new Error('the production host must be installed')
   }
-  host.stopDelivery()
+  if (!keepDelivery) {
+    host.stopDelivery()
+  }
   host.deps.onSessionStatusChanged = undefined
   host.deps.conversationNaming = undefined
   host.deps.statusSink = { publish: vi.fn(), forget: vi.fn() }
@@ -305,18 +311,4 @@ export async function createC(
   })
 }
 /** `restore: false` leaves the restore to the first call that needs it, as a host's cold start does. */
-export async function physicalReload(rig: AuthorityRig, options: { restore?: false } = {}) {
-  await chatTabCommandsSettled()
-  await launchContinuationsSettled()
-  await stopStructuredAgentSessionRuntime()
-  rig.profile.flushOrThrow()
-  await closeTestStores()
-  await closeTestJournalHostDatabases()
-  const profile = createStore()
-  const fresh = await openAuthorityRuntime({ ...rig, profile }, new AuthorityRuntime(profile))
-  if (options.restore !== false) {
-    await fresh.runtime.restoreStructuredAgentSessionTabs()
-  }
-  await chatTabCommandsSettled()
-  return fresh
-}
+export { physicalReload } from './structured-agent-session-tab-authority-reload.test-fixture'

@@ -73,6 +73,12 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
     load: async () => (await import('../automations/automations.js')).AUTOMATION_HANDLERS
   },
   {
+    name: 'automation-closeout',
+    keys: ['automations close-policy', 'automations receipt'],
+    load: async () =>
+      (await import('../automations/automation-closeout-cli.js')).AUTOMATION_CLOSEOUT_HANDLERS
+  },
+  {
     name: 'project',
     keys: [
       'project list',

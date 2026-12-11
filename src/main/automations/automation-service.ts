@@ -46,12 +46,11 @@ import {
   type EventRunOptions
 } from './automation-trigger-runs'
 import { runDueAutomations } from './automation-due-runs'
-import type { AutomationServiceOptions } from './automation-service-options'
+import type { AutomationServiceOptions as Options } from './automation-service-options'
 
 const DEFAULT_TICK_MS = 60 * 1000
 
 export class AutomationService {
-  private readonly store: Store
   private readonly tickMs: number
   private timer: ReturnType<typeof setInterval> | null = null
   private readonly duePasses = createCoalescingKeyedRunner<void>()
@@ -81,8 +80,10 @@ export class AutomationService {
   externalProbePriority: (<T>(run: () => T) => T) | null = null
   readonly wakeGate = new AutomationWakeGate()
 
-  constructor(store: Store, opts: AutomationServiceOptions = {}) {
-    this.store = store
+  constructor(
+    private readonly store: Store,
+    private readonly opts: Options = {}
+  ) {
     this.tickMs = opts.tickMs ?? DEFAULT_TICK_MS
     this.claudeUsage = opts.claudeUsage ?? null
     this.codexUsage = opts.codexUsage ?? null
@@ -212,6 +213,7 @@ export class AutomationService {
     if (!committed) {
       return run
     }
+    this.opts.onRunCommitted?.(run)
     clearAutomationDispatchTokens(run.automationId, run.id)
     if (!isFinalAutomationRunStatus(run.status)) {
       if (run.status === 'dispatched') {
@@ -220,6 +222,7 @@ export class AutomationService {
       return run
     }
     this.completionWatcher?.forget(run.id)
+    this.opts.onRunSettled?.(run)
     // Duplicate completion effects must not recalculate usage with a later attribution window.
     if (run.usage) {
       return run

@@ -31,6 +31,15 @@ import { createDeletedBotOrphanSweeper } from './bot-finished-chat-eligibility'
 
 export const QUIET_BOT_CHAT_SWEEP_INTERVAL_MS = 24 * 60 * 60 * 1000
 
+export function createRuntimeQuietBotChatSweep(
+  runtime: OrcaRuntimeService
+): (now: number) => Promise<void> {
+  const sweep = createDailyQuietBotChatSweep(runtime, QUIET_BOT_CHAT_SWEEP_INTERVAL_MS, Date.now())
+  return async (now) => {
+    await sweep(now)
+  }
+}
+
 const START_PASS_LIMIT = 200
 const START_PASS_YIELD_EVERY = 250
 

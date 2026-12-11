@@ -1,4 +1,5 @@
 import { isFinalAutomationRunStatus, type AutomationRun } from './automation-run'
+import { hasAutomationReceiptCloseout } from './automation-run-closeout'
 
 export const MAX_AUTOMATION_RUNS_PER_AUTOMATION = 100
 
@@ -27,7 +28,7 @@ export function pruneAutomationRuns(
     }
     const protectedIds = new Set<string>()
     for (const run of automationRuns) {
-      if (!isFinalAutomationRunStatus(run.status)) {
+      if (!isFinalAutomationRunStatus(run.status) || hasAutomationReceiptCloseout(run)) {
         protectedIds.add(run.id)
       }
     }
