@@ -7,6 +7,7 @@ import type {
   RpcStreamingMethod
 } from '../core'
 import { reportAgentShareFailure } from '../../../telemetry/agent-share-failure'
+import { observeAutomationInputRequest } from '../../../automations/closeout/automation-input-request'
 import { errorResponse } from '../responses/rpc-response'
 import type { OrcaRuntimeService } from '../../orca-runtime'
 import { orchestrationMigrationFence } from '../orchestration/compatibility/orchestration-contract-fence'
@@ -91,6 +92,8 @@ export function admitRpcRequest<M extends RpcMethod | RpcStreamingMethod>(
   if (migrationFence) {
     return reject(migrationFence)
   }
+
+  observeAutomationInputRequest(runtime, rawRequest, options)
 
   let peer: ReturnType<typeof admitOrchestrationPeerCall>
   try {

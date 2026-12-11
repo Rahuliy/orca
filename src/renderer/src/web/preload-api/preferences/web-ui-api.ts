@@ -91,6 +91,12 @@ export function createWebUiApi(): WebUiApi {
     return next
   }
   return {
+    onAutomationInputLease: () => noopUnsubscribe,
+    replyAutomationInputLease: () => {},
+    reconcileAutomationInput: async () => {},
+    cancelAutomationInputLease: async () => {
+      throw new Error('Automation input custody requires a local desktop.')
+    },
     ...createWebJiraFilterStateApi(),
     /** Hydrates from the active host after replaying pending roots, falling back to local state on failure or host changes. */
     get: async () => {

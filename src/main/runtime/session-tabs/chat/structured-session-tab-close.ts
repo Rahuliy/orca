@@ -286,6 +286,8 @@ export abstract class OrcaRuntimeWithCloseStructuredAgentSessionTab extends Orca
     }
   }
 
+  whenStructuredAgentSessionTabChangesSettled = () => this.queueChatTabChanges.settled()
+
   // A window saves its own layout whole, chat tabs included; only a host with none saves them here.
   protected changeWindowlessChatTabs(
     worktreeId: string,
@@ -324,6 +326,7 @@ export abstract class OrcaRuntimeWithCloseStructuredAgentSessionTab extends Orca
     sessionOf: (worktreeId) => this.getWorkspaceSessionForWorktree(worktreeId),
     hostIdOf: (worktreeId) => this.getWorkspaceSessionHostIdForWorktree(worktreeId),
     cacheOwner: () => this.store,
+    flush: () => this.store?.flushPendingOrThrowAsync?.(),
     apply: (command, run) => this.applyLayoutCommand(command, run)
   })
 }

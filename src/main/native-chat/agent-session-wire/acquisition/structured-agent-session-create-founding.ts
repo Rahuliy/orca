@@ -1,3 +1,4 @@
+import { foundingLaunchDirectoryAuthority } from './structured-agent-session-opening-directory'
 import type { StructuredAgentSessionCreateOptions } from './structured-agent-session-create-options'
 import { settleOpeningThenRegister } from './structured-agent-session-opening-withdrawal'
 import {
@@ -204,7 +205,12 @@ export async function foundConversation(
       await params.fork?.revalidate()
       const first = options.firstMessage
       if (first) {
-        await options.beforeFirstMessage?.()
+        await options.beforeFirstMessage?.({
+          ...foundingLaunchDirectoryAuthority(request, prior === null),
+          record: candidate.record,
+          operationId: params.envelope.clientOperationId,
+          messageId: first.clientMessageId
+        })
         const send = () =>
           performSend(
             {

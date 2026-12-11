@@ -10,6 +10,10 @@ import type {
 
 export type AgentJournalStatusItemFields = {
   kind: 'status'
+  automationCloseout?: unknown
+  automationCloseoutSha256?: string
+  automationReceipt?: unknown
+  automationReceiptSha256?: string
   /** Optional display hints; unknown values retain the ordinary text fallback. */
   presentation?: string
   contextClear?: AgentSessionProviderContextBoundary

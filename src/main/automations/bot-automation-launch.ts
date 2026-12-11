@@ -25,6 +25,7 @@ import type { BotRunFields } from '../bots/bot-run-message-body'
 import type { AgentJournalAutomationRunNotStartedItem } from '../../shared/agent-journal-orca-card-items'
 import { BotSessionRefusedError } from '../bots/bot-session-refused-error'
 import { AutomationLaunchWithdrawnError } from './launch/automation-launch-gate'
+import type { StructuredAgentSessionCreateOptions } from '../native-chat/agent-session-wire/acquisition/structured-agent-session-create-options'
 
 /** Where a bot run's prompt goes; each resolves to the structured session and message that took it. */
 export type BotAutomationSessions = {
@@ -37,7 +38,7 @@ export type BotAutomationSessions = {
       sessionId?: string
       run?: BotRunFields
       /** Admission after session preparation, right before its opening message; throws to refuse. */
-      beforeFirstMessage?: () => void | Promise<void>
+      beforeFirstMessage?: StructuredAgentSessionCreateOptions['beforeFirstMessage']
       /** Asked synchronously right before delivery can start; false withdraws the message. */
       beforeDelivery?: () => boolean
       /** Recorded before the conversation starts. */
@@ -66,6 +67,11 @@ export type BotAutomationSessions = {
 
 /** How a bot run ends: watch its turn from before the prompt is sent, then deliver its result. */
 export type BotRunResults = {
+  ownFreshConversation?(
+    automation: Automation,
+    run: AutomationRun,
+    opening: Parameters<NonNullable<StructuredAgentSessionCreateOptions['beforeFirstMessage']>>[0]
+  ): Promise<void>
   watch(): Promise<BotTurnWatch>
   deliver(result: BotRunResult): Promise<BotRunCompletion>
   /** Its session refused the prompt or couldn't open, so no turn began. With `notStarted`, the chat
@@ -291,6 +297,8 @@ export function createBotAutomationDispatcher(
                   title: run.title,
                   run: fields,
                   beforeDelivery: gate.open,
+                  beforeFirstMessage: (opening) =>
+                    results.ownFreshConversation?.(automation, run, opening),
                   actsFor: {
                     actsFor,
                     ...(run.triggeredBy ? { triggeredBy: run.triggeredBy } : {})

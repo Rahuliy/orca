@@ -26,6 +26,7 @@ export function createChatTabLayoutQueue(deps: {
   hostIdOf: (worktreeId: string) => WorkspaceSessionPartitionId
   /** Owning store for incremental saved-partition caching; released with the store. */
   cacheOwner?: () => SavedPartitionCacheOwner | null
+  flush?: () => Promise<void> | undefined
   apply: (
     command: ChatTabLayoutCommand,
     run?: { admit: (partitions?: readonly WorkspaceSessionState[]) => boolean }
@@ -142,5 +143,11 @@ export function createChatTabLayoutQueue(deps: {
     noteRequestWrite(queue)
     return queue
   }
-  return Object.assign(enqueue, { pendingOpens: () => [...pending] })
+  return Object.assign(enqueue, {
+    pendingOpens: () => [...pending],
+    settled: async () => {
+      await queue
+      await deps.flush?.()
+    }
+  })
 }

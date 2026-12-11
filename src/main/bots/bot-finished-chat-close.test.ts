@@ -3,6 +3,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Automation } from '../../shared/automations/automation-definition'
+import type { AutomationRun } from '../../shared/automations/history/automation-run'
+import { runFixture } from '../automations/closeout/automation-closeout.test-fixture'
 import type { Bot } from '../../shared/bot-types'
 import type { AgentSessionExecutionLocation } from '../../shared/agent-session/lifecycle/agent-session-record'
 import {
@@ -189,6 +191,7 @@ describe('closeFinishedBotChat', () => {
     await r.host.setSessionTabVisibility(HOME, true)
     const bot = makeBot(HOME)
     const automations: Automation[] = []
+    const automationRuns: AutomationRun[] = []
     const itemWrites = new BotItemWriteRevisions()
     let onItemsRead: (() => void) | undefined
     let linkedSessions = new Set<string>()
@@ -224,6 +227,7 @@ describe('closeFinishedBotChat', () => {
       getExistingOrchestrationDb: () => d,
       getOrchestrationDb: () => d,
       listAutomations: () => automations,
+      listAutomationRuns: () => automationRuns,
       lookAround: {
         botOfLook: (id: string) => (lookSessions.has(id) ? bot.id : null),
         botOfTidyUp: (id: string) => (bg.tidy.has(id) ? bot.id : null),
@@ -250,6 +254,7 @@ describe('closeFinishedBotChat', () => {
       bot,
       runtime,
       automations,
+      automationRuns,
       itemWrites,
       bg,
       setOnItemsRead: (fn: (() => void) | undefined) => {
@@ -263,6 +268,27 @@ describe('closeFinishedBotChat', () => {
       }
     }
   }
+
+  it('retains receipt-owned history after policy rollback while ordinary finished chats still close', async () => {
+    const { rig: r, store, bot, runtime, automationRuns } = await setup(TASK_CHAT)
+    addDoneItem(store, bot.id, TASK_CHAT)
+    automationRuns.push({
+      ...runFixture(),
+      chatSessionId: TASK_CHAT,
+      status: 'completed',
+      receiptCloseRequested: {
+        activationId: 'disabled-policy',
+        activatedAt: 100,
+        retentionReason: 'receipt-missing'
+      }
+    })
+    expect(await closeFinishedBotChat(runtime, bot.id, TASK_CHAT, 'task')).toBe(false)
+    expect(r.host.hasSession(TASK_CHAT)).toBe(true)
+    expect(sessionTabPlaceCheck(readAgentSessionRecordStore()!)(TASK_CHAT)).not.toBe('closed')
+    automationRuns.pop()
+    expect(await closeFinishedBotChat(runtime, bot.id, TASK_CHAT, 'task')).toBe(true)
+    expect(r.host.hasSession(TASK_CHAT)).toBe(false)
+  })
 
   it('closes a finished idle off-screen task chat and lets bots.chats.open reopen it', async () => {
     const { rig: r, store, bot, runtime } = await setup(TASK_CHAT)

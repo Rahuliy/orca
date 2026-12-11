@@ -1,6 +1,15 @@
 import * as z from 'zod'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 
+export function automationEvidenceFields() {
+  return {
+    automationCloseout: z.unknown().optional(),
+    automationCloseoutSha256: z.string().optional(),
+    automationReceipt: z.unknown().optional(),
+    automationReceiptSha256: z.string().optional()
+  }
+}
+
 export const AgentJournalHarnessSwitchSchema = lazyZodSchema(() =>
   z.object({
     fromAgent: z.string().min(1),

@@ -53,6 +53,8 @@ import {
   withNativeChatComposerDraftAddition
 } from './native-chat-composer-draft-addition'
 import { journalNativeChatComposerDraftAddition } from './native-chat-composer-draft-journal'
+import { automationDesktopInput } from './automation-desktop-input'
+import { structuredAgentSessionIdOfDraftScope } from './native-chat-draft-scope'
 
 /** Edit scopes share input machinery but never enter draft persistence. */
 export function openNativeChatEditDraft(scopeKey: string, draft: NativeChatComposerDraft): void {
@@ -148,6 +150,20 @@ export function updateNativeChatComposerDraft(
       persistNativeChatComposerDraft(scopeKey, 'immediate')
     }
     return
+  }
+  const sessionId = structuredAgentSessionIdOfDraftScope(scopeKey)
+  if (
+    sessionId &&
+    (text ||
+      images.length ||
+      unsavedText ||
+      targetSelection ||
+      current.text ||
+      current.images.length ||
+      current.unsavedText ||
+      current.targetSelection)
+  ) {
+    automationDesktopInput.intent(sessionId)
   }
   if (text === '' && images.length === 0 && !targetSelection) {
     installNativeChatDraftRecord(scopeKey)

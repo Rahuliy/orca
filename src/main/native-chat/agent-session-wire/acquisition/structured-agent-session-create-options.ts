@@ -1,5 +1,15 @@
 import type { StructuredAgentSessionFirstMessage } from '../../../../shared/agent-session/lifecycle/operations/structured-agent-session-create'
 import type { reserveRequestFor } from './structured-agent-session-attach'
+import type { AgentSessionRecord } from '../../../../shared/agent-session/lifecycle/agent-session-record'
+
+export type StructuredSessionOpening = {
+  fresh: boolean
+  /** Native callers may pin the selected folder in the opening transaction, before delivery. */
+  pinLaunchDirectory?: (directory: string) => void
+  record: AgentSessionRecord
+  operationId: string
+  messageId: string
+}
 
 export type StructuredAgentSessionCreateOptions = {
   firstMessage?: StructuredAgentSessionFirstMessage
@@ -7,7 +17,7 @@ export type StructuredAgentSessionCreateOptions = {
   userConversationName?: string
   /** In-process callers may reject background work after preparation without taking its slot;
    *  awaited right before the opening message, and a throw sends nothing. */
-  beforeFirstMessage?: () => void | Promise<void>
+  beforeFirstMessage?: (opening: StructuredSessionOpening) => void | Promise<void>
   /** Asked synchronously after the last await, right before the new chat is registered and its
    *  delivery woken; false withdraws the opening message, which then never reaches the agent. */
   beforeDelivery?: () => boolean

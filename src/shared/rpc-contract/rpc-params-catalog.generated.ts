@@ -159,7 +159,9 @@ import {
   SourceRequest,
   WriteRequest
 } from './artifacts/artifacts-params'
+import { AutomationReceiptRegistrationParam } from './automations/automation-completion-receipt-params'
 import {
+  AutomationCloseoutConfigure,
   AutomationCreate,
   AutomationId,
   AutomationList,
@@ -1388,6 +1390,8 @@ export const RPC_PARAMS_BY_METHOD = {
   'artifacts.unshare': SourceRequest,
   'artifacts.update': WriteRequest,
   'automation.cancelRun': AutomationRunCancel,
+  'automation.closeout.configure': AutomationCloseoutConfigure,
+  'automation.closeout.receipt': AutomationReceiptRegistrationParam,
   'automation.create': AutomationCreate,
   'automation.delete': AutomationId,
   'automation.list': AutomationList,

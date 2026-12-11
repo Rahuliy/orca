@@ -2,6 +2,7 @@
 import './diagnostics/react-commits/react-devtools-commit-hook-shim'
 import './diagnostics/react-commits/react-commit-cascade-observer'
 import './assets/main.css'
+import { installAutomationDesktopInput } from './components/native-chat/drafts/automation-desktop-input'
 
 import { StrictMode } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -39,6 +40,8 @@ import {
 } from './components/terminal-pane/input/focus/regular-terminal-focus-ownership'
 
 const disposeOsFileDropGuard = installOsFileDropCancellationGuard()
+const disposeAutomationDesktopInput = installAutomationDesktopInput()
+import.meta.hot?.dispose(disposeAutomationDesktopInput)
 import.meta.hot?.dispose(disposeOsFileDropGuard)
 const disposeBodyOverlayAttributes = installBodyOverlayAttributes()
 import.meta.hot?.dispose(disposeBodyOverlayAttributes)

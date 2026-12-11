@@ -1,3 +1,4 @@
+import type { AutomationReceiptClosePolicy } from './automation-return-target'
 import type { TuiAgent } from '../agent-launch/catalog/tui-agent'
 import type { SetupDecision } from '../worktree/create-types'
 import type { TaskSourceContext, WorkspaceRunContext } from '../work-items/task-source-context'
@@ -44,6 +45,8 @@ export type AutomationCreator = {
 
 export type Automation = {
   id: string
+  /** Host-minted future-run policy; public configuration accepts only enabled/disabled. */
+  receiptClosePolicy?: AutomationReceiptClosePolicy | null
   /** Optional client request key used to make cross-authority creates retry-safe. */
   creationKey?: string
   name: string
@@ -164,5 +167,6 @@ export type AutomationUpdateInput = { launchSetupPatch?: AutomationLaunchSetupPa
     | 'enabled'
     | 'missedRunGraceMinutes'
     | 'createdBy'
+    | 'receiptClosePolicy'
   >
 >

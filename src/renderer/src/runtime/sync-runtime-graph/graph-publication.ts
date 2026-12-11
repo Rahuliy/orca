@@ -43,9 +43,9 @@ import {
 } from './orchestration-graph-revision'
 import type { RuntimeRendererSyncWindowGraph } from '../../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 
-export async function syncRuntimeGraph(): Promise<void> {
+export async function syncRuntimeGraph(): Promise<boolean> {
   if (!graphState.syncEnabled || !graphState.getStoreState) {
-    return
+    return false
   }
   // The store getter is injected to break the terminal-slice construction cycle.
   const state = graphState.getStoreState()
@@ -206,8 +206,10 @@ export async function syncRuntimeGraph(): Promise<void> {
     if (needsSenderResync || result?.mobileSessionResyncWorktrees?.length) {
       scheduleTrailingGraphSync()
     }
+    return true
   } catch (error) {
     console.error('[runtime] Failed to sync renderer graph:', error)
+    return false
   }
 }
 

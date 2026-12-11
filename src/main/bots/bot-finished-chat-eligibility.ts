@@ -1,3 +1,4 @@
+import { automationOwnsRetainedSession } from '../automations/closeout/automation-legacy-retention'
 import { isQueuedAgentJournalSubmission } from '../../shared/agent-session/requests/agent-session-queued-submission'
 import type { AgentSessionRecord } from '../../shared/agent-session/lifecycle/agent-session-record'
 import {
@@ -208,6 +209,7 @@ export function createDeletedBotOrphanSweeper(
       const matchIds = new Set<string>([...fromIds, chatId])
       const chatIds = [...matchIds]
       const eligible = (liveRecord: typeof record): boolean =>
+        !automationOwnsRetainedSession(runtime, chatIds) &&
         (host.deps.now?.() ?? Date.now()) - guards.lastActivityAt(liveRecord) >= quietMs &&
         isDeletedBotOrphanChat(
           runtime,

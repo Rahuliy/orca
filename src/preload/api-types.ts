@@ -1,3 +1,4 @@
+import type { AutomationInputUiApi } from './api/window-ui/ui-automation-input-api'
 import type {
   AntigravityAccountsApi,
   ClaudeAccountsApi,
@@ -186,7 +187,12 @@ export type PreloadApi = {
   fs: FilesystemApi['fs']
   git: Merged<GitInspectionApi & GitOperationApi>
   ui: Merged<
-    UiCommandEventApi & UiWindowApi & BotLinkEventApi & StartupDraftUiApi & HistorySwipeUiApi
+    UiCommandEventApi &
+      UiWindowApi &
+      BotLinkEventApi &
+      StartupDraftUiApi &
+      HistorySwipeUiApi &
+      AutomationInputUiApi
   >
   runtime: RuntimeApi['runtime']
   runtimeEnvironments: RuntimeApi['runtimeEnvironments']

@@ -1,6 +1,5 @@
 import { TERMINAL_TITLE_SCOPE, UNIFIED_TITLE_SCOPE } from './workspace-session-title-partitions'
 import type { AppState } from '../../../store/types'
-import type { WorkspaceSessionPatch } from '../../../../../shared/workspace-session/workspace-session-state-types'
 import {
   SESSION_RELEVANT_FIELDS,
   shouldPersistWorkspaceSession,
@@ -8,7 +7,15 @@ import {
 } from './workspace-session'
 import { buildWorkspaceSessionPatch } from './workspace-session-patch'
 import { buildWorkspaceSessionKeyedWrite } from './workspace-session-keyed-write'
-import type { WorkspaceSessionFieldEntries } from './workspace-session-acknowledged-entries'
+import type {
+  SessionWriteSubscriberDeps,
+  PersistResult,
+  PersistOutcome
+} from './session-write-subscriber-contract'
+export type {
+  SessionWriteSubscriberDeps,
+  WorkspaceSessionWrite
+} from './session-write-subscriber-contract'
 import {
   changedTitleBuckets,
   createTerminalSessionTabsProjection,
@@ -26,29 +33,6 @@ import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-reco
 type TabsByWorktree = AppState['tabsByWorktree']
 type UnifiedTabsByWorktree = AppState['unifiedTabsByWorktree']
 
-export type WorkspaceSessionWrite = {
-  patch: WorkspaceSessionPatch
-  fields: readonly SessionRelevantField[]
-}
-
-type PersistOutcome = Promise<void | { pendingFields?: readonly SessionRelevantField[] }>
-type PersistResult = void | PersistOutcome
-
-export type SessionWriteSubscriberDeps = {
-  store: {
-    subscribe: (listener: (state: AppState) => void) => () => void
-    getState: () => AppState
-  }
-  /** `pendingFields`: accepted but not applied yet (a fenced partition); kept for the next store wake. */
-  persist: (payload: WorkspaceSessionWrite) => PersistResult
-  persistKeyed?: (
-    fields: SessionRelevantField[],
-    build: () => WorkspaceSessionFieldEntries | null
-  ) => PersistOutcome | null
-  onPersistError?: (error: unknown) => void
-  debounceMs?: number
-}
-
 // Expose the real subscriber for mutation-gate tests; unrelated status/usage/title ticks can otherwise silently breach timer budgets.
 export function createSessionWriteSubscriber({
   store,
@@ -56,10 +40,11 @@ export function createSessionWriteSubscriber({
   persistKeyed,
   onPersistError,
   debounceMs = 150
-}: SessionWriteSubscriberDeps): () => void {
+}: SessionWriteSubscriberDeps): (() => void) & { flush(): Promise<boolean> } {
   let timer: ReturnType<typeof setTimeout> | null = null
   let disposed = false
   let writing = false
+  let inFlight: Promise<boolean> = Promise.resolve(true)
   // Every store update fires this subscriber; gate unrelated ticks before debounce/payload work (formerly 70–110ms). Durable tab projections retain identity for display-only frames but refresh on real session changes; null permits the first write.
   let prev: Record<string, unknown> | null = null
   let prevTerminalTabs: TabsByWorktree | null = null
@@ -106,12 +91,17 @@ export function createSessionWriteSubscriber({
     const fields = [...changed.keys()]
     pendingChangedFields.clear()
     writing = true
+    let acknowledge!: (accepted: boolean) => void
+    inFlight = new Promise<boolean>((resolve) => {
+      acknowledge = resolve
+    })
     const settle = (
       failed: boolean,
       error?: unknown,
       pendingFields: readonly SessionRelevantField[] = []
     ): void => {
       writing = false
+      acknowledge(!failed && pendingFields.length === 0)
       if (disposed) {
         return
       }
@@ -306,7 +296,7 @@ export function createSessionWriteSubscriber({
   evaluateSessionState(store.getState())
   const unsub = store.subscribe(evaluateSessionState)
 
-  return () => {
+  const dispose = () => {
     disposed = true
     unsub()
     if (timer !== null) {
@@ -314,4 +304,22 @@ export function createSessionWriteSubscriber({
     }
     pendingChangedFields.clear()
   }
+  return Object.assign(dispose, {
+    flush: async () => {
+      if (disposed || !shouldPersistWorkspaceSession(store.getState())) {
+        return false
+      }
+      evaluateSessionState(store.getState())
+      if (!(await inFlight)) {
+        return false
+      }
+      if (timer !== null) {
+        clearTimeout(timer)
+        timer = null
+      }
+      flushPendingWrite()
+      const accepted = await inFlight
+      return accepted && !disposed && deferredFields.size === 0 && pendingChangedFields.size === 0
+    }
+  })
 }
