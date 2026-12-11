@@ -1,3 +1,4 @@
+import { dispatchManualReadOnlyRun } from './dispatch/manual-read-only-run'
 import type {
   Automation,
   AutomationBotResultsTo
@@ -161,7 +162,10 @@ export function createBotAutomationDispatcher(
   results: BotRunResults,
   threads?: BotRunThreads
 ): AutomationBotLauncher {
-  return async ({ automation, run, target, gate }) => {
+  return async ({ automation, run, target, gate, effects }) => {
+    if (effects !== undefined) {
+      return dispatchManualReadOnlyRun(sessions, { automation, run, target, gate, effects })
+    }
     const turns = await results.watch()
     const asker = run.event ? automationEventAsker(run.event, target.bot.members) : null
     const onceDue = onceDueAt(automation)

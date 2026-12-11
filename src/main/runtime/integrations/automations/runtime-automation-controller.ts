@@ -1,3 +1,4 @@
+import type * as Manual from '../../../../shared/automations/manual-run-effects'
 import { hostQualifiedRepoSelector } from '../../workspaces/catalog/runtime-repo-selector'
 import { parseExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import type { AutomationService } from '../../../automations/automation-service'
@@ -10,16 +11,8 @@ import type { Repo } from '../../../../shared/repository/repo-types'
 import type { RuntimeStore } from '../../construction/runtime-store-contract'
 import type { AutomationRunEvent } from '../../../../shared/automation-event-triggers'
 import { AutomationWebhookSaves } from '../../../webhooks/automation-webhook-saves'
-import type {
-  AutomationListParams,
-  AutomationListResult
-} from '../../../../shared/automations/ownership/automation-list-scope'
-import type {
-  AutomationOwnerFenceOperation,
-  AutomationOwnerPrecondition,
-  AutomationDestination,
-  AutomationUpdatePreconditions
-} from '../../../../shared/automations/ownership/automation-owner-precondition'
+import type * as ListScope from '../../../../shared/automations/ownership/automation-list-scope'
+import type * as Ownership from '../../../../shared/automations/ownership/automation-owner-precondition'
 import type { EventRunOptions } from '../../../automations/automation-trigger-runs'
 import { paginateAutomationRuns } from '../../../../shared/automations/history/automation-run-cursor'
 import * as BatchUpdate from './runtime-automation-batch-update'
@@ -98,14 +91,14 @@ export class RuntimeAutomationController {
     return paginateAutomationRuns(this.listRuns(automationId), limit, cursor)
   }
 
-  listForScope(params: AutomationListParams = {}): AutomationListResult {
+  listForScope(params: ListScope.AutomationListParams = {}): ListScope.AutomationListResult {
     if (!this.store?.listAutomationsForScope) {
       throw new Error('runtime_unavailable')
     }
     return this.store.listAutomationsForScope(params)
   }
 
-  ownerPrecondition(id: string): AutomationOwnerPrecondition | null {
+  ownerPrecondition(id: string): Ownership.AutomationOwnerPrecondition | null {
     return this.store?.automationOwnerPrecondition?.(id) ?? null
   }
 
@@ -119,7 +112,7 @@ export class RuntimeAutomationController {
 
   async create(
     input: RuntimeAutomationCreateInput,
-    destination?: AutomationDestination,
+    destination?: Ownership.AutomationDestination,
     /** Runs after the target resolves, right before the write; a throw refuses it (a plugin
      *  creator that lost its approval meanwhile). */
     beforeWrite?: () => void,
@@ -198,7 +191,7 @@ export class RuntimeAutomationController {
   async update(
     id: string,
     updates: RuntimeAutomationUpdateInput,
-    options?: AutomationUpdatePreconditions
+    options?: Ownership.AutomationUpdatePreconditions
   ): Promise<Automation> {
     const store = this.store
     if (!store?.updateAutomation) {
@@ -286,7 +279,7 @@ export class RuntimeAutomationController {
 
   async delete(
     id: string,
-    expectedOwner?: AutomationOwnerPrecondition
+    expectedOwner?: Ownership.AutomationOwnerPrecondition
   ): Promise<{ removed: boolean; id: string }> {
     if (!this.store?.deleteAutomation) {
       throw new Error('runtime_unavailable')
@@ -297,7 +290,12 @@ export class RuntimeAutomationController {
     return { removed: true, id }
   }
 
-  async runNow(id: string, expectedOwner?: AutomationOwnerPrecondition): Promise<AutomationRun> {
+  async runNow(
+    id: string,
+    expectedOwner?: Ownership.AutomationOwnerPrecondition,
+    effects?: Manual.ManualRunEffects,
+    admission?: Manual.ManualRunAdmission
+  ): Promise<AutomationRun> {
     if (!this.service) {
       throw new Error('runtime_unavailable')
     }
@@ -306,6 +304,8 @@ export class RuntimeAutomationController {
     return await runAutomationNowFenced({
       automationId: id,
       service: this.service,
+      effects,
+      admission,
       fence: () => this.assertOwner(id, expectedOwner, 'execute')
     })
   }
@@ -319,8 +319,8 @@ export class RuntimeAutomationController {
 
   assertOwner(
     id: string,
-    expectedOwner: AutomationOwnerPrecondition | undefined,
-    operation: AutomationOwnerFenceOperation
+    expectedOwner: Ownership.AutomationOwnerPrecondition | undefined,
+    operation: Ownership.AutomationOwnerFenceOperation
   ): void {
     if (!this.store?.assertAutomationOwnerFence) {
       if (expectedOwner) {

@@ -1,3 +1,4 @@
+import type { ManualRunEffects } from '../../../shared/automations/manual-run-effects'
 import type {
   Automation,
   AutomationBotResultsTo
@@ -53,6 +54,7 @@ export type AutomationMainLauncher<Target> = ((request: {
   /** Ask it right before starting an agent, sending its prompt or delivering results: a run that
    *  already failed (a launch step timed out) must not act late. */
   gate: AutomationLaunchGate
+  effects?: ManualRunEffects
 }) => Promise<AutomationLaunch>) & {
   /** Preload lazy launch modules before the final synchronous admission check. */
   prepare?: () => Promise<void>

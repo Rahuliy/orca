@@ -115,6 +115,8 @@ export type AutomationPrecheckResult = {
 }
 
 export type AutomationRun = {
+  /** Invocation-local review receipt, never a saved automation occurrence or claim. */
+  effects?: 'read-only'
   id: string
   automationId: string
   runContext?: WorkspaceRunContext | null

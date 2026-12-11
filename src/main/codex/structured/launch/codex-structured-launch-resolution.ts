@@ -1,8 +1,9 @@
+import { manualReadOnlyScope } from '../../../../shared/automations/manual-run-effects'
 import { deliverHostMcpServers } from '../../../mcp-servers/session-host-mcp-delivery'
 import { codexPooledRunOf } from '../../app-server/shared-servers/codex-shared-server-kept-runs'
 import { pinProviderRelayFront } from '../../../provider-relay/provider-relay-front-pins'
 import { agentOwnMcpServerNames } from '../../../mcp-servers/agent-own-mcp-server-names'
-import { withSessionMcpToolsEnv } from '../../../mcp-servers/session-mcp-tools'
+import { withSessionMcpToolsEnv, SessionMcpTools } from '../../../mcp-servers/session-mcp-tools'
 import { pathEnvRelativeTo } from '../../../../shared/shell/command-resolution/node-cli-command-resolution'
 import { waitForPromiseWithSignal } from '../../../../shared/concurrency/abort-signal-reason'
 import {
@@ -43,7 +44,7 @@ import {
   NATIVE_CHAT_SCRATCH_DIR_ENV,
   withNativeChatVisualsEnv
 } from '../../../native-chat/conversation-files/native-chat-visuals-delivery'
-import { linkedSkillsSection } from '../../../native-chat/native-chat-skill-roots'
+import { linkedSkillsSection, NO_LINKED_SKILLS } from '../../../native-chat/native-chat-skill-roots'
 import {
   nothingExchangedOn,
   type SavedProviderTurnReads
@@ -145,6 +146,7 @@ export function codexStructuredLaunchPart(
 ): StructuredAgentLaunchPartResolver<CodexStructuredLaunch> {
   return async (basis) => {
     const { record } = basis
+    const restricted = manualReadOnlyScope(record.sessionId) !== null
     const recordHome = requireLegacyAgentSessionAccountHome(record.accountHome)
     const { command, prefixArgs, configuredProgram } = await resolveCodexStructuredInvocation({
       ...(deps.resolveCommand ? { resolveCommand: deps.resolveCommand } : {}),
@@ -160,7 +162,9 @@ export function codexStructuredLaunchPart(
     const model = record.options?.model
     const visuals = await basis.visuals()
     const launchDirectory = await basis.launchDirectory()
-    const selectedHome = await deps.prepareLaunchAccountHome?.(record, launchDirectory)
+    const selectedHome = restricted
+      ? null
+      : await deps.prepareLaunchAccountHome?.(record, launchDirectory)
     const accountHome = selectedHome
       ? requireLegacyAgentSessionAccountHome(selectedHome)
       : recordHome
@@ -175,25 +179,27 @@ export function codexStructuredLaunchPart(
         toHome: accountHome.path
       })
     }
-    const linkedSkills = await basis.linkedSkills()
-    const developerInstructions = await basis.instructions(
-      linkedSkillsSection(linkedSkills.projects, [])
-    )
+    const linkedSkills = restricted ? NO_LINKED_SKILLS : await basis.linkedSkills()
+    const developerInstructions = restricted
+      ? null
+      : await basis.instructions(linkedSkillsSection(linkedSkills.projects, []))
     const codexHome = accountHome.path || environment?.CODEX_HOME || getSystemCodexHomePath()
     // Codex merges a same-named server from Orca into one of its own, so that one runs alone.
     // Its tools may take the daemon's front unless the run is kept on a shared server, which has
     // none; a launch given one runs on its own relayed app-server even with sharing on (opener).
-    const offered = await basis.toolServers(
-      !configuredProgram && codexPooledRunOf(record.sessionId) === null
-    )
-    const tools = await deliverHostMcpServers(record.sessionId, 'Codex', offered, async () => [
-      ...(await agentOwnMcpServerNames(
-        'codex',
-        { ...environment, CODEX_HOME: codexHome, ORCA_CODEX_HOME: undefined },
-        launchDirectory
-      )),
-      ...codexArgsMcpServerNames(args)
-    ])
+    const offered = restricted
+      ? SessionMcpTools.none
+      : await basis.toolServers(!configuredProgram && codexPooledRunOf(record.sessionId) === null)
+    const tools = restricted
+      ? SessionMcpTools.none
+      : await deliverHostMcpServers(record.sessionId, 'Codex', offered, async () => [
+          ...(await agentOwnMcpServerNames(
+            'codex',
+            { ...environment, CODEX_HOME: codexHome, ORCA_CODEX_HOME: undefined },
+            launchDirectory
+          )),
+          ...codexArgsMcpServerNames(args)
+        ])
     // A front only the skipped host servers needed isn't this launch's: it may share a server.
     if (offered.front !== null && !tools.usesRelay) {
       pinProviderRelayFront(record.sessionId, null)
@@ -228,7 +234,12 @@ export function codexStructuredLaunchPart(
         // A token this app's tool relay issued for this run ends with it, so the agent does too.
         ...(tools.appBound ? { appBoundGrants: true as const } : {}),
         // Before the user's args: a later -c table replaces this one, so their hooks.state wins.
-        args: [...prefixArgs, ...codexOrcaHooksOffArgs(codexHome), ...args, 'app-server'],
+        args: [
+          ...prefixArgs,
+          ...(restricted ? [] : codexOrcaHooksOffArgs(codexHome)),
+          ...args,
+          'app-server'
+        ],
         codexHome: accountHome.path,
         resumeThreadId,
         ...(supersedeIfUnsaved ? { supersedeIfUnsaved } : {}),

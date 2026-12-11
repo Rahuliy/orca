@@ -1,3 +1,4 @@
+import { rpcCallerOperationKey } from '../../callers/rpc-caller-identity'
 import '../../../../../shared/remote-runtime/protocol/protocol-version'
 import { AUTOMATION_OWNER_FENCING_RUNTIME_CAPABILITY } from '../../../../../shared/automations/automation-runtime-capabilities'
 import type { AutomationOwnerPrecondition } from '../../../../../shared/automations/ownership/automation-owner-precondition'
@@ -8,6 +9,7 @@ import {
   AutomationCreate,
   AutomationId,
   AutomationList,
+  AutomationReadOnlyRun,
   AutomationRunCancel,
   AutomationRuns,
   AutomationUpdate
@@ -165,6 +167,29 @@ export const AUTOMATION_METHODS = [
         params.id,
         mutationOwner(params.id, params.expectedOwner, context)
       )
+  }),
+  defineMethod({
+    name: 'automation.runReadOnly',
+    permission: 'workspace',
+    share: 'not-shared',
+    params: AutomationReadOnlyRun,
+    handler: async (params, context) => {
+      if (context.caller?.kind !== 'local-cli' || context.plugin || context.pairedDeviceId) {
+        throw new InvalidArgumentError('Read-only manual runs require the authenticated local CLI.')
+      }
+      return {
+        run: await context.runtime.runAutomationNow(
+          params.id,
+          mutationOwner(params.id, params.expectedOwner, context),
+          params.effects,
+          {
+            callerKey: rpcCallerOperationKey(context.caller),
+            providerExecutable: params.providerExecutable,
+            signal: context.signal
+          }
+        )
+      }
+    }
   }),
   defineMethod({
     name: 'automation.runNow',

@@ -1,3 +1,4 @@
+import { isManualReadOnlySession } from '../../../../shared/automations/manual-run-effects'
 // Compose shared admission, cwd, environment, visuals and child sealing; agent parts add only agent-specific inputs and never set cwd/sealed env.
 
 import { toolFreeSession, type ReadOnlySessionMode } from '../../../bots/bot-look-around-policy'
@@ -194,7 +195,9 @@ async function composedPart<L>(
     environment: () => environments.agent(),
     // A read-only session gets no visuals folder, which is a place it could write.
     visuals: once(async () =>
-      readOnly ? null : ((await sources.prepareVisuals?.(record.sessionId)) ?? null)
+      readOnly || isManualReadOnlySession(record.sessionId)
+        ? null
+        : ((await sources.prepareVisuals?.(record.sessionId)) ?? null)
     ),
     // A launch asks once; the section is the first call's.
     instructions: (() => {
@@ -241,13 +244,19 @@ async function composedPart<L>(
         }
       : {}),
     // Ask, whatever the chat chose: the agent's part answers its asks from the read-only allow-list.
-    ...(readOnly ? { permissionMode: 'ask' as const } : permissionMode ? { permissionMode } : {}),
+    ...(readOnly || isManualReadOnlySession(record.sessionId)
+      ? { permissionMode: 'ask' as const }
+      : permissionMode
+        ? { permissionMode }
+        : {}),
     readOnly,
     toolFree
   }
   // A launch that resolves no tools leaves no earlier launch's pin behind.
   pin(null)
-  await sources.prepareLaunch?.(record, await launchDirectory())
+  if (!isManualReadOnlySession(record.sessionId)) {
+    await sources.prepareLaunch?.(record, await launchDirectory())
+  }
   const composed = await part(basis, identity)
   return {
     ...composed,

@@ -1,3 +1,4 @@
+import { requireManualSessionBoundary } from './codex-manual-run-boundary'
 import { copyCodexConversation } from '../../codex-conversation-copy'
 import { readCodexSessionAccountUsage } from './codex-session-account-usage'
 import { manageCodexSessionMcp } from './codex-session-mcp'
@@ -220,6 +221,7 @@ export class CodexStructuredSessionAdapter implements SessionAdapter {
     input: Parameters<SessionAdapter['dispatch']>[0]
   ): Promise<AgentSessionDispatchOutcome> {
     const session = this.session(input.sessionId)
+    await requireManualSessionBoundary(this.sessions, input.sessionId, session)
     session.dispatchPending = true
     try {
       const outcome = await dispatchCodexTurn(

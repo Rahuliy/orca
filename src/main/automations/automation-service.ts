@@ -39,7 +39,6 @@ import type {
 } from '../../shared/remote-runtime/session-graph/runtime-client-events'
 import type { AutomationRunEvent } from '../../shared/automation-event-triggers'
 import {
-  latestAutomationEvent,
   runForEvent,
   type AutomationOnceEffects,
   type AutomationTriggerRunContext,
@@ -47,6 +46,8 @@ import {
 } from './automation-trigger-runs'
 import { runDueAutomations } from './automation-due-runs'
 import type { AutomationServiceOptions } from './automation-service-options'
+import type { ManualRunRequest } from '../../shared/automations/manual-run-effects'
+import { runAutomationManually, ManualReadOnlyRuns } from './dispatch/manual-read-only-run'
 
 const DEFAULT_TICK_MS = 60 * 1000
 
@@ -138,19 +139,21 @@ export class AutomationService {
     this.timer = null
   }
 
-  async runNow(automationId: string): Promise<AutomationRun> {
+  readonly manualReadOnly = new ManualReadOnlyRuns()
+
+  async runNow(...request: ManualRunRequest): Promise<AutomationRun> {
     const generation = this.dispatchGeneration
-    const listed = this.store.listAutomations().find((entry) => entry.id === automationId)
-    if (!listed) {
-      throw new Error('Automation not found.')
-    }
-    const automation = captureLegacyRunTarget(this.store, listed, this.allowRemoteHostScheduling)
-    const target = this.resolveTarget(automation)
-    const event = latestAutomationEvent(this.store, automation)
-    const run = await this.runs.createRun(automation, Date.now(), 'manual', event)
-    // The saved pending row is the acknowledgement; the lane owns execution behind earlier launches.
-    this.launchInLane(automation, run, target, generation)
-    return run
+    return runAutomationManually({
+      request,
+      reviews: this.manualReadOnly,
+      store: this.store,
+      runs: this.runs,
+      allowRemoteHostScheduling: this.allowRemoteHostScheduling,
+      resolveTarget: (value) => this.resolveTarget(value),
+      dispatcher: this.botDispatcher,
+      active: () => !this.stopped && generation === this.dispatchGeneration,
+      launch: (automation, run, target) => this.launchInLane(automation, run, target, generation)
+    })
   }
 
   /** Detached so due runs start together; every failure after createRun settles the row. */

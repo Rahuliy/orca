@@ -1,3 +1,7 @@
+import type {
+  ManualRunEffects,
+  ManualRunAdmission
+} from '../../../../shared/automations/manual-run-effects'
 import type { AutomationsChangedPayload } from '../../../../shared/remote-runtime/session-graph/runtime-client-events'
 import type {
   AutomationOwnerPrecondition,
@@ -179,12 +183,18 @@ export abstract class OrcaRuntimeWithAutomationApiOperations extends OrcaRuntime
     })
   }
 
+  manualReadOnlySource(sessionId: string) {
+    return this.automation.service?.manualReadOnly.source(sessionId) ?? null
+  }
+
   runAutomationNow(
     id: string,
-    expectedOwner?: AutomationOwnerPrecondition
+    expectedOwner?: AutomationOwnerPrecondition,
+    effects?: ManualRunEffects,
+    admission?: ManualRunAdmission
   ): Promise<AutomationRun> {
     return this.automation.withExternalProbePriority(() =>
-      this.automation.runNow(id, expectedOwner)
+      this.automation.runNow(id, expectedOwner, effects, admission)
     )
   }
 
