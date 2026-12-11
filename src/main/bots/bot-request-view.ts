@@ -1,6 +1,7 @@
 // What each side of a bot request reads, worked out from Orca's record of it: who sent it and for whom,
 // how to answer and where the answer appears, and what the sender does when an answer comes back.
 import { CONNECTOR_SOURCE_NAMES } from '../../shared/connectors/external-conversation-link'
+import type { AdmittedHomeTaskSelectionInput } from '../../shared/rpc-contract/orchestration/home-task-commission'
 import { BOT_QUIET_MARKER } from '../../shared/bot-quiet-result'
 import { slackThreadPostCommand } from '../../shared/bots/bot-item-report-hint'
 import type { BotRequestConversation, BotWakingPlace } from './bot-request-asker'
@@ -18,6 +19,7 @@ import { BOT_REQUEST_UNREAD_NOTE } from './bot-request-pending-view'
 
 /** What Orca keeps beside the mail: never written from the sender's own fields. */
 export type BotRequestRecord = {
+  homeCommission?: AdmittedHomeTaskSelectionInput
   group?: BotGroupPeerScope
   /** The uid of the item `send --item` named: an ask about it stops waiting once it is closed or gone. */
   item?: string

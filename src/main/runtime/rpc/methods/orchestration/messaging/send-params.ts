@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { HomeTaskSelection } from '../../../../../../shared/rpc-contract/orchestration/home-task-commission'
 import {
   OptionalString,
   OptionalPlainString,
@@ -24,6 +25,7 @@ export const SendParams = lazyZodSchema(() =>
   z
     .object({
       to: OptionalString,
+      homeSelection: HomeTaskSelection.optional(),
       subject: requiredString('Missing --subject'),
       from: OptionalString,
       // Kept as '' until the worker_done check below runs, then normalized to undefined.
@@ -58,6 +60,21 @@ export const SendParams = lazyZodSchema(() =>
       devMode: OptionalBoolean
     })
     .superRefine((params, ctx) => {
+      if (
+        params.homeSelection &&
+        (params.type !== 'handoff' ||
+          !params.to?.startsWith('bot:') ||
+          params.chat === 'new' ||
+          params.item ||
+          params.on ||
+          params.onClient)
+      ) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['homeSelection'],
+          message: 'Home selection requires a local handoff to an existing host-resolved bot chat.'
+        })
+      }
       if (isDispatchMutationMessageType(params.type) && params.to && isGroupAddress(params.to)) {
         // Lifecycle authority targets one coordinator; fanout would leak signals to unrelated terminals.
         ctx.addIssue({

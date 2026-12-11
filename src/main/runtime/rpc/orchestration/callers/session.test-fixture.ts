@@ -76,9 +76,10 @@ export function createSessionCallerHarness(
   getVisibleSessionTabIndex: () => { present: boolean; sessionIds: string[] } = () => ({
     present: false,
     sessionIds: []
-  })
+  }),
+  databasePath = ':memory:'
 ): SessionCallerHarness {
-  const db = new OrchestrationDb(':memory:')
+  const db = new OrchestrationDb(databasePath)
   const runtime = new OrcaRuntimeService()
   runtime.setOrchestrationDb(db)
   vi.spyOn(runtime, 'ensureStructuredAgentSessionHost').mockResolvedValue()

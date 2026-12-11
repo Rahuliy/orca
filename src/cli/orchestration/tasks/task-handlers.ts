@@ -14,7 +14,7 @@ import { escapeTerminalControlCharacters } from '../../../shared/terminal/output
 import { ORCHESTRATION_TASK_UPDATE_NOTE_RUNTIME_CAPABILITY } from '../../../shared/orchestration/orchestration-runtime-capabilities'
 import type { RuntimeStatus } from '../../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import { readInjectedAgentSessionId } from '../../../shared/agent-session/lifecycle/launch/agent-session-caller-env'
-import { callOrchestrationMutation } from '../recovery/mutation-request'
+import { callHomeCommissionMutation as callOrchestrationMutation } from '../recovery/home-commission-mutation'
 import { readTextOrFileFlag } from '../../arguments/command-body-input'
 import {
   resolveCoordinatorTerminalHandle,

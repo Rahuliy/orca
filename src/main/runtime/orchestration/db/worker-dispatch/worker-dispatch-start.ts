@@ -1,4 +1,7 @@
+import { reopenSettledAdoptedTask } from './adopted-task-reopen'
 import type { DispatchContextRow, TaskRow, WorkerDispatchRow } from '../orchestration-records'
+import type { HomeTaskCommissionInput } from '../../../../../shared/rpc-contract/orchestration/home-task-commission'
+import { requireHomeTaskClaim, acceptHomeTaskClaim } from '../tasks/home-task-admission'
 import { OrchestrationError } from '../../orchestration-error'
 import { ensureMutationReceiptCapacity } from '../mutation-receipts/mutation-receipt-capacity'
 import { ORCHESTRATION_CONTRACT_VERSION as CURRENT_CONTRACT_VERSION } from '../../../../../shared/orchestration/orchestration-runtime-capabilities'
@@ -28,6 +31,7 @@ export function createStartingWorkerDispatch(
   this: OrchestrationDb,
   params: {
     taskId?: string
+    homeCommission?: HomeTaskCommissionInput
     taskSpec?: string
     /** The paired coordinator's ID for this Task: an existing one is reopened, else the new one takes it. */
     adoptTaskId?: string
@@ -77,6 +81,7 @@ export function createStartingWorkerDispatch(
 ): { dispatch: DispatchContextRow; worker: WorkerDispatchRow; task: TaskRow } {
   this.db.exec('BEGIN IMMEDIATE')
   try {
+    const homeAdmission = requireHomeTaskClaim(this, params)
     if (params.followUpOf) {
       assertWorkerFollowUpUnclaimed(this, params.followUpOf)
     }
@@ -144,7 +149,10 @@ export function createStartingWorkerDispatch(
         { effectsApplied: false }
       )
     }
-    const { priorFailures } = claimTaskForStart(this, task, { retryOf: params.retryOf })
+    const { priorFailures } = claimTaskForStart(this, task, {
+      retryOf: params.retryOf,
+      homeTaskKey: homeAdmission?.logical_key
+    })
 
     const id = generateId('ctx')
     const creatorDispatchId = this.resolveCreatorDispatchId(params.creator)
@@ -264,6 +272,9 @@ export function createStartingWorkerDispatch(
       to: 'dispatched',
       projection: { result: null, completed_at: null }
     })
+    if (homeAdmission) {
+      acceptHomeTaskClaim(this, homeAdmission, id, params.mutationReceipt!)
+    }
     this.db.exec('COMMIT')
     this.hasAnyDispatchContextsCache = true
     const dispatch = this.getDispatchContextById(id) as DispatchContextRow
@@ -287,31 +298,4 @@ export function attachWorkerDispatchStart(ctor: { prototype: object }): void {
   Object.assign(ctor.prototype, {
     createStartingWorkerDispatch
   })
-}
-
-/** A Task its paired coordinator reopened gets a new attempt here once its latest attempt settled. */
-function reopenSettledAdoptedTask(
-  db: OrchestrationDb,
-  task: TaskRow,
-  runId: string | undefined
-): void {
-  if (task.run_id !== runId) {
-    throw taskNotFoundError(`Task ${task.id} was not found in Run ${runId ?? ''}.`, {
-      taskId: task.id
-    })
-  }
-  const latest = db.getDispatchContext(task.id)
-  const worker = latest ? db.getWorkerDispatch(latest.id) : undefined
-  const settled = worker
-    ? ['succeeded', 'failed', 'stopped', 'abandoned'].includes(worker.state)
-    : !latest || ['completed', 'failed', 'circuit_broken'].includes(latest.status)
-  // A pending Task still waits on its dependencies; the ordinary promotion readies it.
-  if (settled && task.status !== 'ready' && task.status !== 'pending') {
-    transitionLifecycleWithDb(db.db, {
-      entity: 'task',
-      id: task.id,
-      from: task.status,
-      to: 'ready'
-    })
-  }
 }

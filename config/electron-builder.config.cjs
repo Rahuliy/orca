@@ -1,4 +1,8 @@
 const {
+  privateMacSigningOptions
+} = require('./scripts/desktop-distribution/macos/private-builder-environment.cjs')
+const privateMacSigning = privateMacSigningOptions(process.env)
+const {
   chmodSync,
   existsSync,
   lstatSync,
@@ -806,6 +810,7 @@ module.exports = {
     include: resolve(__dirname, 'nsis', 'orca-installer-hooks.nsh')
   },
   mac: {
+    ...privateMacSigning,
     // Alternate rank preserves Finder’s default; one entry per extension because app-builder globs the value as a string.
     fileAssociations: [
       ...MARKDOWN_FILE_EXTENSIONS.map((ext) => ({

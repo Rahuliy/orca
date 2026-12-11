@@ -1,4 +1,5 @@
 import type { TaskRow } from '../orchestration-records'
+import { homeTaskByTask, refuseHomeTask } from './home-task-admission'
 import type { OrchestrationDb } from '../orchestration-db'
 import { taskNotStartableError } from '../../coordinator/dispatch/task-dispatch-refusal'
 import {
@@ -18,8 +19,12 @@ import {
 export function claimTaskForStart(
   db: OrchestrationDb,
   task: TaskRow,
-  start: { retryOf?: string; onServer?: string; retriesAttemptHere?: boolean }
+  start: { retryOf?: string; onServer?: string; retriesAttemptHere?: boolean; homeTaskKey?: string }
 ): { priorFailures: number } {
+  const home = homeTaskByTask(db, task.id)
+  if (home && start.homeTaskKey !== home.logical_key) {
+    refuseHomeTask('This prebound Home Task requires its keyed native acceptance path.')
+  }
   const placement = getLiveRemotePlacement(db, task.id)
   if (placement?.state === 'reserved') {
     throw taskNotStartableError(

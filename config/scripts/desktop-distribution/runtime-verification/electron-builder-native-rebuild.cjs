@@ -1,3 +1,6 @@
+const {
+  requirePreparedNativeInputs
+} = require('../../native-build/node-addons/prepared-native-inputs.cjs')
 const { execFileSync } = require('node:child_process')
 const { resolve } = require('node:path')
 const { validateWindowsPackageArchitecture } = require('../../../windows-package-architecture.cjs')
@@ -12,6 +15,13 @@ function runElectronBuilderNativeRebuild(context, runner = execFileSync, runtime
   const platform = readPlatformName(context?.platform)
   const arch = readArchName(context?.arch)
   validateWindowsPackageArchitecture(platform, arch, runtime.environment ?? process.env)
+  requirePreparedNativeInputs({
+    root: runtime.projectDir ?? projectDir,
+    runtime: 'electron',
+    platform,
+    arch,
+    env: runtime.environment ?? process.env
+  })
   if (platform === 'win32') {
     runner(
       process.execPath,
@@ -57,7 +67,7 @@ function buildNativeRebuildArgs(
     'config/scripts/native-build/node-addons/rebuild-native-deps.mjs',
     `--platform=${platform}`,
     `--arch=${arch}`,
-    ...(canReusePreparedRuntime ? [] : ['--force'])
+    ...(canReusePreparedRuntime || environment.ORCA_PREPARED_NATIVE_ONLY === '1' ? [] : ['--force'])
   ]
 }
 

@@ -1,4 +1,6 @@
 import { stopHelperAfterStart } from './worker-stop'
+import { requireKeyedHomeStart, requireActiveHomeCommission } from '../home-task-admission'
+import { refuseHomeTask } from '../../../../orchestration/db/tasks/home-task-admission'
 import { OrchestrationError } from '../../../../orchestration/orchestration-error'
 import type { z } from 'zod'
 import type { RpcContext } from '../../../core'
@@ -69,6 +71,16 @@ export async function startWorker(
   startFollowUp?: WorkerFollowUp
 ): Promise<unknown> {
   const { runtime, orchestrationMutation, orchestrationCaller } = ctx
+  // A permission switch during preflight must not change the choice this start inherits.
+  const parentPermission =
+    startParams.on || startParams.terminal
+      ? undefined
+      : snapshotCoordinatorChatPermission(orchestrationCaller)
+  await requireActiveHomeCommission(runtime, startParams, orchestrationCaller)
+  const homeAdmission = requireKeyedHomeStart(runtime, startParams, orchestrationCaller)
+  if (homeAdmission && !orchestrationMutation) {
+    refuseHomeTask('A keyed Home start requires durable native mutation authority.')
+  }
   if (startParams.origin !== undefined && startParams.on) {
     throw new OrchestrationError(
       'invalid_argument',
@@ -76,11 +88,6 @@ export async function startWorker(
       { effectsApplied: false }
     )
   }
-  // A permission switch during preflight must not change the choice this start inherits.
-  const parentPermission =
-    startParams.on || startParams.terminal
-      ? undefined
-      : snapshotCoordinatorChatPermission(orchestrationCaller)
   const checked =
     startParams.origin !== undefined
       ? await checkedWorkerOrigin(startParams.origin, ctx, startFollowUp?.of)

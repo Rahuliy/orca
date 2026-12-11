@@ -19,6 +19,7 @@ import {
 import { planChangedChecks } from './check-changed-selection.mjs'
 import { resolveOxcCliInvocation } from '../../tool-invocation/oxc-cli-invocation.mjs'
 import { resolvePnpmCliInvocation } from '../../tool-invocation/pnpm-cli-invocation.mjs'
+import privateBuilder from '../../desktop-distribution/macos/private-builder-environment.cjs'
 
 const OUTPUT_TAIL_LINES = 200
 const HEARTBEAT_MS = 60_000
@@ -313,13 +314,24 @@ function buildTasks(root, plan, { files, mergeBase, maxWorkers, bun, transitive 
   return tasks
 }
 
-async function runTask(task, { root, env, runProcess, stepTimeoutMs }) {
+export async function runTask(task, { root, env, privateEnvironment, runProcess, stepTimeoutMs }) {
+  const selection = privateBuilder.readPrivateBuilderSelection(privateEnvironment ?? {})
   const startedAt = performance.now()
   let output = ''
   for (const { program, args } of task.steps) {
     try {
+      let childEnvironment = env
+      if (
+        selection &&
+        args[0] === 'config/scripts/native-build/node-addons/ensure-native-runtime.mjs'
+      ) {
+        if (program !== process.execPath || args.length !== 2 || args[1] !== '--runtime=node') {
+          throw new Error('Unexpected private native-readiness command')
+        }
+        childEnvironment = selection.environment
+      }
       const result = await runProcess(
-        { program, args, cwd: root, env, timeoutMs: stepTimeoutMs || null },
+        { program, args, cwd: root, env: childEnvironment, timeoutMs: stepTimeoutMs || null },
         'tail'
       )
       output += result.stdout + result.stderr
@@ -355,6 +367,7 @@ async function runPool(tasks, concurrency, run) {
 }
 
 export async function main(root, argv) {
+  const privateEnvironment = privateBuilder.readPrivateBuilderSelection(process.env)?.environment
   const startedAt = performance.now()
   const options = parseArgs(argv)
   const { ref, mergeBase } = resolveMergeBase(root, options.base)
@@ -431,6 +444,7 @@ export async function main(root, argv) {
     const result = await runTask(task, {
       root,
       env,
+      privateEnvironment,
       runProcess,
       stepTimeoutMs: options.stepTimeoutMs
     })

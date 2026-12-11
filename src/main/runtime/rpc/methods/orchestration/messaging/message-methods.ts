@@ -1,4 +1,9 @@
 import { ORCHESTRATION_REPLY_METHOD } from './reply-method'
+import { requireNativeHome } from '../home-task-admission'
+import {
+  admitHomeTask,
+  refuseHomeTask
+} from '../../../../orchestration/db/tasks/home-task-admission'
 import { defineOrchestrationMethod } from '../access/orchestration-method-access'
 import { inspectedRunAccess, taskCreateAccess, taskUpdateAccess } from '../access/run-access-rules'
 import type { TaskStatus } from '../../../../orchestration/db/orchestration-records'
@@ -60,6 +65,15 @@ export const ORCHESTRATION_MESSAGE_METHODS = [
     },
     handler: (params, { orchestrationCaller, runtime }, { run, deps }) => {
       const db = runtime.getOrchestrationDb()
+      if (params.homeCommission) {
+        if (params.parent || deps?.length) {
+          refuseHomeTask('Keyed Home admission creates one root Task without dependencies.')
+        }
+        const home = requireNativeHome(runtime, orchestrationCaller, params.homeCommission)
+        return {
+          task: admitHomeTask(db, params.homeCommission, { ...home, runId: run.id }, params)
+        }
+      }
       // A handle-less session creates root Tasks: Task lineage is recorded by terminal only.
       const creatorHandle = params.callerTerminalHandle
         ? orchestrationCallerIdentity(runtime, {

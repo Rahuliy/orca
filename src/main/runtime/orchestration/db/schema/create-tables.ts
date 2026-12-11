@@ -1,4 +1,6 @@
 import type { OrchestrationDb } from '../orchestration-db'
+import { HOME_TASK_ADMISSION_SCHEMA_SQL } from '../tasks/home-task-admission'
+import { HOME_COMMISSION_SELECTION_SCHEMA_SQL } from '../tasks/home-commission-selection'
 import { createCoreTablesSql } from './create-core-tables-sql'
 import { createGraphTablesSql } from './create-graph-tables-sql'
 import { DERIVED_DELIVERY_SCHEMA_SQL } from './migrate-v41'
@@ -16,6 +18,8 @@ import { PAIRED_SERVER_ASKS_SCHEMA_SQL } from '../federation/paired-server-asks-
 import { WORKER_BOUND_TERMINAL_SCHEMA_SQL } from '../worker-terminal/worker-bound-terminals'
 
 export function createTables(this: OrchestrationDb): void {
+  this.db.exec(HOME_TASK_ADMISSION_SCHEMA_SQL)
+  this.db.exec(HOME_COMMISSION_SELECTION_SCHEMA_SQL)
   this.db.exec(
     `${createCoreTablesSql()}\n${createGraphTablesSql()}\n${REMOVED_WORK_SCHEMA_SQL}\n${BOT_REQUEST_SCHEMA_SQL}\n${BOT_REQUEST_OUTCOME_SCHEMA_SQL}\n${BOT_REQUEST_PENDING_NOTICE_SCHEMA_SQL}\n${BOT_CONVERSATION_ACTS_FOR_SCHEMA_SQL}\n${BOT_RUN_RESEND_SCHEMA_SQL}\n${MAIL_WAKE_ATTEMPT_SCHEMA_SQL}\n${REMOTE_OWNED_SCHEMA_SQL}\n${PEER_RUN_SCHEMA_SQL}\n${WORKER_PRESENCE_SCHEMA_SQL}\n${PAIRED_SERVER_ASKS_SCHEMA_SQL}\n${WORKER_BOUND_TERMINAL_SCHEMA_SQL}`
   )

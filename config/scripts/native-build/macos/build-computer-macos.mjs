@@ -1,3 +1,4 @@
+import { privateSwiftArguments } from '../../desktop-distribution/macos/private-builder-environment.cjs'
 import { spawnSync } from 'node:child_process'
 import { chmodSync, copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -17,6 +18,7 @@ const entitlementsPath = path.join(
 )
 const bundleId = process.env.ORCA_COMPUTER_MACOS_BUNDLE_ID ?? 'com.stablyai.orca.computer-use'
 const displayName = 'Orca Computer Use'
+const privateSwiftArgs = privateSwiftArguments(process.env)
 const signingIdentity = resolveSigningIdentity()
 const universalTriples = ['arm64-apple-macosx', 'x86_64-apple-macosx']
 
@@ -47,6 +49,7 @@ function buildUniversalBinary() {
     // SwiftPM 6.4+ swiftbuild default skips the .build/<triple>/release layout lipo reads (#21145)
     run('swift', [
       'build',
+      ...privateSwiftArgs,
       '-c',
       'release',
       '--package-path',

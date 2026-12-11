@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { HomeTaskCommission } from './home-task-commission'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 import {
   OptionalBoolean,
@@ -99,7 +100,8 @@ export const TaskCreateParams = lazyZodSchema(() =>
     deps: OptionalString,
     parent: OptionalString,
     callerTerminalHandle: OptionalString,
-    run: OptionalString
+    run: OptionalString,
+    homeCommission: HomeTaskCommission.optional()
   })
 )
 

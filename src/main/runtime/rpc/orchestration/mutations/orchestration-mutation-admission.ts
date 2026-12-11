@@ -78,3 +78,34 @@ export function beginAtomicWorkerReceipt(
   }
   return { disposition: row.state, row }
 }
+
+/** Mutations whose pending receipt a restart re-enters, so a stop or cancel still finishes rather
+ *  than answering operation_unknown: each re-runs its ordinary owner, which is safe to repeat. */
+export const RESUMABLE_PENDING_METHODS: ReadonlySet<string> = new Set([
+  'orchestration.workerRelease',
+  'orchestration.workerStop',
+  'orchestration.peerRunCancel'
+])
+
+export type InFlightMutation = {
+  method: string
+  payloadHash: string
+  promise: Promise<unknown>
+}
+
+export type DurableMutationInvocation = {
+  identity: {
+    callerFingerprint: string
+    requestId: string
+    method: string
+    payloadHash: string
+  }
+  recordReceipt: (receipt: unknown) => void
+  /** Saves what the effect will use on the pending row, before the effect, so recovery reuses it. */
+  checkpointReceipt: (checkpoint: unknown) => void
+  markWorkerDoneEffectFree: () => void
+  markEffectPossible: () => void
+  replayedReceipt?: unknown
+  /** A restart's pending row's checkpoint: the effect resumes with it rather than minting anew. */
+  pendingCheckpoint?: unknown
+}

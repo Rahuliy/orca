@@ -10,6 +10,9 @@ export const ORCHESTRATION_WORKER_COMMAND_SPECS: CommandSpec[] = [
     allowedFlags: [
       ...GLOBAL_FLAGS,
       'task',
+      'home-request',
+      'home-key',
+      'home-target',
       'spec',
       'spec-file',
       'keep-open',
@@ -38,6 +41,7 @@ export const ORCHESTRATION_WORKER_COMMAND_SPECS: CommandSpec[] = [
     ],
     identityFlagRoles: { from: 'caller', terminal: 'target' },
     notes: [
+      'Keyed Home work requires --home-request <native-handoff-id> --home-key <key> --home-target <target>, --run and the exact prebound --task; it never uses --spec or --retry-of.',
       "--item <n> (from a bot's own chat) links the worker to that item and moves your own item to In progress, unless it still asks your owner a question (it stays Needs you); another bot's item keeps its status. It can't be combined with --on. Link every worker you start for an item, reviewers included.",
       '--for <message id> links the worker to a question you took and are starting it to answer. The start never fails on it: the receipt says when the question could not be linked, and why.',
       'With --spec and no bound Run, a coordinator gets a new Run bound to it, named after the Task title; the receipt names the Run it created or joined.',

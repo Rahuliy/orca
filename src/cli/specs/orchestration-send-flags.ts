@@ -1,6 +1,8 @@
 // `orchestration send` flags.
 export const ORCHESTRATION_SEND_FLAGS = [
   'to',
+  'home-key',
+  'home-target',
   'chat',
   'item',
   'file',

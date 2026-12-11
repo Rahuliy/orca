@@ -1,9 +1,10 @@
+import type { SendParamsInput, SendBotRequestArgs } from './bot-request-send-contract'
 /** Stores mail to a bot with Orca's record of the request beside it, after the checks pass. */
 
 import { isBotGroupMemberSession } from '../../../../../../shared/bots/bot-group'
+import { readHomeRequestSelection, selectHomeRecipient } from './home-request-selection'
 import { runtimeBotGroups } from '../../../../../bots/bot-group-runtime'
 import { randomUUID } from 'node:crypto'
-import type { z } from 'zod'
 import { runtimeBotChats } from '../../../../../bots/bot-chat-session'
 import {
   failureHeldChat,
@@ -21,39 +22,28 @@ import {
   botRequestRefusal,
   isBotRequestPurpose
 } from '../../../../../bots/bot-request-policy'
-import type { OrchestrationDb } from '../../../../orchestration/db/orchestration-db'
 import { generateId } from '../../../../orchestration/db/generated-id'
 import { OrchestrationError } from '../../../../orchestration/orchestration-error'
 import type { RunRow } from '../../../../orchestration/db/orchestration-records'
 import type { RpcContext } from '../../../core'
-import type { OrcaRuntimeService } from '../../../../orca-runtime'
-import type { SendParams } from './send-params'
 import {
   botAddressReach,
   readActingSender,
   receivingBot,
   refuse,
   toOtherChat,
-  type ActingMail,
-  type ActingSender,
-  type ReceivingBot
+  type ActingMail
 } from './bot-recipient'
 import { exposeMessage } from './mailbox-message-receipt'
 import { resolveItem } from '../../bots-items-write-support'
 import { recordReceiptForPostCommitNudge } from './mutation-replay-nudge'
 import { botRequestChain, botRequestSendKey } from './bot-request-chain'
 import { answersRequest, askedInConversation, botRequestSender } from './bot-request-record'
-import type { PairedSender } from '../../../../../../shared/orchestration/mailbox/paired-sender-name'
 import { resolveBareOrchestrationRecipient } from './recipient-routing'
 import { sessionCallerOf } from '../../../../orchestration/addressing/orchestration-caller-identity'
 import { handoffMailbox } from '../../../../orchestration/dock/worker-dock-delegations'
 import { statusNoteInstead } from './bot-status-note'
 import { assertGroupRequestChat } from './bot-group-request-chat'
-
-type SendParamsInput = Pick<
-  z.infer<typeof SendParams>,
-  'subject' | 'body' | 'type' | 'priority' | 'threadId' | 'item'
->
 
 /** Mail that reaches a bot, by any address, is held to who the sending turn is for; null for other mail. */
 export async function sendToBot(
@@ -106,35 +96,10 @@ export async function sendToBot(
     senderRunId: mail.routing.run?.id,
     senderPaneKey: mail.sender.paneKey ?? undefined,
     recordMutationReceipt: context.recordMutationReceipt,
+    selectionMutation: context.orchestrationMutation,
     ...(mail.holdNudge ? { held } : {})
   })
   return { receipt, nudge: () => held.splice(0).forEach((nudge) => nudge()) }
-}
-
-type SendBotRequestArgs = ActingMail & {
-  runtime: OrcaRuntimeService
-  db: OrchestrationDb
-  params: SendParamsInput
-  from: string
-  to: string
-  receiving: ReceivingBot
-  acting: ActingSender
-  senderRunId: string | undefined
-  senderPaneKey: string | undefined
-  recordMutationReceipt: ((receipt: unknown) => void) | undefined
-  messageId?: string
-  /** Who sent it as the card shows them, for a sender this Orca has no record of (another computer's). */
-  senderSnapshot?: string
-  /** Its sender is an agent on a computer paired with this one, either side of the pairing. */
-  pairedSender?: PairedSender
-  /** Store images claimed for the receiving chat (`send --item --file`). */
-  images?: readonly string[]
-  /** Nudges the sender runs later instead of now. */
-  held?: (() => void)[]
-  /** Commits with the request's admission, before anyone is woken for it. */
-  onAdmitted?: () => void
-  /** Orca picked the addressed chat (`--item`'s, a maker comment's); the sender didn't name it. */
-  chatPicked?: boolean
 }
 
 /** Every refusal, from the first check to a blocked admission, leaves the owner's card. */
@@ -155,6 +120,7 @@ async function admitBotRequestMail(
   asked: Pick<BotRequestRecord, 'askedInConversation'>
 ): Promise<unknown> {
   const { runtime, db, params, receiving, acting } = args
+  const selectionSource = await readHomeRequestSelection(args)
   const chain = botRequestChain(db, acting.sessionId, acting.turn)
   /** Checked now and again just before storing, after every wait, against the bot as it is then. */
   const check = () => {
@@ -215,7 +181,9 @@ async function admitBotRequestMail(
   const key = {
     rootKey: chain.rootKey ?? `send:${randomUUID()}`,
     // Only this same send again is a duplicate; a new request to a bot the chain reached is delivered.
-    ...(sendTurn ? { sendKey: botRequestSendKey(sendTurn, target.id, purpose, params) } : {}),
+    ...(sendTurn && !selectionSource
+      ? { sendKey: botRequestSendKey(sendTurn, target.id, purpose, params) }
+      : {}),
     toBotId: target.id,
     purpose
   }
@@ -239,7 +207,6 @@ async function admitBotRequestMail(
     return blockedReceipt(blocked).receipt
   }
   // The whole payload is Orca's, so the receiving bot never reads the sender's own fields as these.
-  const payload = botRequestPayload(record, messageId, args.from, args.images)
   const request = {
     ...key,
     fromBotId: record.fromBotId,
@@ -263,8 +230,18 @@ async function admitBotRequestMail(
       throw new OrchestrationError(recipient.code, recipient.message)
     }
     // The bot may have been paused or removed while the Chat was found.
-    check()
+    const currentTarget = check().bot
     runtimeBotGroups(runtime).assertPeerScope(groupScope)
+    if (selectionSource) {
+      record.homeCommission = selectHomeRecipient(
+        runtime,
+        selectionSource,
+        address,
+        currentTarget.id,
+        recipient
+      )
+    }
+    const payload = botRequestPayload(record, messageId, args.from, args.images)
     const mail = {
       id: messageId,
       from: args.from,
@@ -281,7 +258,14 @@ async function admitBotRequestMail(
     }
     const admission: BotRequestAdmission = reserved
       ? { kind: 'sent', message: db.admitReservedBotRequest(mail, args.onAdmitted) }
-      : db.admitBotRequest({ ...request, message: mail, onAdmitted: args.onAdmitted })
+      : db.admitBotRequest({
+          homeSelection: record.homeCommission,
+          selectionMutation: args.selectionMutation,
+          ...request,
+          record: JSON.stringify(record),
+          message: mail,
+          onAdmitted: args.onAdmitted
+        })
     if (admission.kind !== 'sent') {
       return blockedReceipt(admission)
     }

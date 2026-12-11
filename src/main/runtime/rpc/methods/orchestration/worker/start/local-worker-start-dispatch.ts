@@ -1,4 +1,5 @@
 import type { TuiAgent } from '../../../../../../../shared/agent-launch/catalog/tui-agent'
+import { requireKeyedHomeStart } from '../../home-task-admission'
 import type { AgentLaunchModeReceipt as WorkerStartModeReceipt } from '../../../../../../../shared/agent-launch/contracts/agent-launch-intent'
 import {
   reusedWorkerLaunchReceipt,
@@ -109,7 +110,9 @@ export function createLocalWorkerStartDispatch(
         : 'orchestration_default'
       : 'existing_worktree'
   }
+  requireKeyedHomeStart(runtime, params, callerSession)
   const started = db.createStartingWorkerDispatch({
+    homeCommission: params.homeCommission,
     creator: resolveDispatchCreator(runtime, params.from, callerSession),
     maxDepth: runtime.getNestedWorkerMaxDepth(),
     requiredCreatorDispatchId: helperCreator?.id,

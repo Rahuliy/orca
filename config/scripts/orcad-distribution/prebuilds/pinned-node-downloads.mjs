@@ -1,3 +1,9 @@
+import { privateCacheFileIdentity, chmodPrivatePinnedExecutable } from './private-cache-files.mjs'
+import privateBuilder from '../../desktop-distribution/macos/private-builder-environment.cjs'
+import {
+  acquirePrivatePinnedArchive,
+  extractPrivatePinnedExecutable
+} from './private-pinned-acquisition.mjs'
 // Hash-verified downloads of the pinned Node's build inputs (headers, node.lib) and executable.
 import { chmodSync, copyFileSync, existsSync, mkdirSync, rmSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -43,7 +49,12 @@ export async function copyPinnedNodeExecutable(source, destination, sha256) {
 }
 
 /** Reuses a cached file only when it still hashes to the pin; anything else is re-fetched. */
-export async function fetchPinnedFile({ url, destination, sha256 }) {
+export async function fetchPinnedFile({ url, destination, sha256, environment = process.env }) {
+  if (privateBuilder.readPrivateBuilderSelection(environment)) {
+    throw new Error(
+      'Private generic acquisition is unselected; only the pinned Mac executable archive is admitted'
+    )
+  }
   if (existsSync(destination) && (await sha256File(destination)) === sha256) {
     return destination
   }
@@ -62,7 +73,17 @@ export async function fetchPinnedFile({ url, destination, sha256 }) {
 }
 
 // Keep --nodedir per target: Windows links architecture-specific Release/node.lib absent from the headers tarball.
-export async function preparePinnedNodeDir({ target, workDir, cacheDir = pinnedNodeCacheDir() }) {
+export async function preparePinnedNodeDir({
+  target,
+  workDir,
+  cacheDir = pinnedNodeCacheDir(),
+  environment = process.env
+}) {
+  if (privateBuilder.readPrivateBuilderSelection(environment)) {
+    throw new Error(
+      'Private headers/prebuild acquisition is unselected; preparation is a separate step'
+    )
+  }
   const { version, headers } = NODE_RUNTIME_PIN
   const tarball = await fetchPinnedFile({
     url: nodeRuntimeHeadersUrl(),
@@ -86,10 +107,63 @@ export async function preparePinnedNodeDir({ target, workDir, cacheDir = pinnedN
 }
 
 /** The pinned `node` for a default or compat `target`, verified against both hashes. */
-export async function ensurePinnedNodeExecutable({ target, cacheDir = pinnedNodeCacheDir() }) {
+export async function ensurePinnedNodeExecutable(
+  { target, cacheDir = pinnedNodeCacheDir() },
+  { environment = process.env } = {}
+) {
   const asset = nodeRuntimeAsset(target)
   if (!asset) {
     throw new Error(`The Node runtime pin has no asset for ${target}`)
+  }
+  const selection = privateBuilder.readPrivateBuilderSelection(environment)
+  if (selection) {
+    if (
+      target !== 'darwin-arm64' ||
+      cacheDir !== selection.environment.ORCA_NODE_RUNTIME_CACHE_DIR
+    ) {
+      throw new Error('Private Node acquisition target/cache mismatch')
+    }
+    const member = nodeRuntimeExecutablePath(target, asset.archive)
+    const executable = join(cacheDir, member)
+    let existing
+    try {
+      existing = await privateCacheFileIdentity(cacheDir, executable, asset.executableSize, {
+        allowMissing: true
+      })
+    } catch (error) {
+      if (error.code !== 'ENOENT') {
+        throw error
+      }
+    }
+    if (existing?.sha256 === asset.executableSha256 && existing.mode & 0o111) {
+      return executable
+    }
+    if (environment.ORCA_PRIVATE_PINNED_ACQUISITION !== '1') {
+      throw new Error(
+        'Private pinned Node is not prepared; acquisition is a separate explicit step'
+      )
+    }
+    const archive = await acquirePrivatePinnedArchive({
+      url: nodeRuntimeReleaseUrl(asset.source, asset.archive),
+      destination: join(cacheDir, asset.archive),
+      sha256: asset.archiveSha256,
+      cacheRoot: cacheDir
+    })
+    const accepted = await extractPrivatePinnedExecutable({
+      archive,
+      cacheRoot: cacheDir,
+      member,
+      sha256: asset.executableSha256,
+      bytes: asset.executableSize,
+      extract
+    })
+    await chmodPrivatePinnedExecutable(
+      cacheDir,
+      accepted,
+      asset.executableSha256,
+      asset.executableSize
+    )
+    return accepted
   }
   const member = nodeRuntimeExecutablePath(target, asset.archive)
   const executable = join(cacheDir, member)

@@ -1,4 +1,5 @@
 import type { DispatchContextRow } from '../orchestration-records'
+import { homeTaskByTask, refuseHomeTask } from '../tasks/home-task-admission'
 import { OrchestrationError } from '../../orchestration-error'
 import { parsePaneKey } from '../../../../../shared/workspace-layout/stable-pane-id'
 import { ORCHESTRATION_CONTRACT_VERSION as CURRENT_CONTRACT_VERSION } from '../../../../../shared/orchestration/orchestration-runtime-capabilities'
@@ -44,6 +45,9 @@ export function createDispatchContext(
   }
 ): DispatchContextRow {
   const { taskId, assigneeHandle, assigneePaneKey, launchTokenHash, processIncarnation } = params
+  if (homeTaskByTask(this, taskId)) {
+    refuseHomeTask('Prebound Home Tasks require keyed worker-start, not context-only dispatch.')
+  }
   const depth = this.resolveChildDispatchDepth(params.creator, params.maxDepth)
   const task = this.getTask(taskId)
   if (!task) {

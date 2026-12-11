@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { HomeTaskCommission } from './home-task-commission'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 import { OptionalFiniteNumber, OptionalString, requiredString } from '../rpc-param-primitives'
 import { CrossStoreParentRefSchema } from '../workspaces/cross-store-parent-params'
@@ -16,6 +17,7 @@ export const WorkerStartParams = lazyZodSchema(() =>
   z
     .object({
       task: OptionalString,
+      homeCommission: HomeTaskCommission.optional(),
       spec: OptionalString,
       taskTitle: OptionalString,
       deps: OptionalString,

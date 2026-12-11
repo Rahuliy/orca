@@ -19,7 +19,7 @@ import { readInjectedAgentSessionId } from '../../../shared/agent-session/lifecy
 import { WORKER_DONE_BLANK_BODY_ERROR } from '../../../shared/rpc-contract/orchestration/orchestration-params'
 import { requireWorkerDoneSettlement } from '../workers/orchestration-worker-settlement'
 import { getOptionalStructuredMessagePayload } from './message-payload'
-import { callOrchestrationMutation } from '../recovery/mutation-request'
+import { callHomeCommissionMutation as callOrchestrationMutation } from '../recovery/home-commission-mutation'
 import { isDevCliInvocation } from '../recovery/runtime-compatibility'
 import { refuseAgentServerRoute, requirePeerMailCarrier } from '../identity/agent-server-route'
 import {

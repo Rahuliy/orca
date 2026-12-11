@@ -1,7 +1,12 @@
 #!/usr/bin/env node
+import {
+  requirePreparedElectronInputs,
+  assertNativeRepairAllowed
+} from './prepared-native-inputs.cjs'
 // Use @electron/rebuild API to skip optional ssh2 cpu-features: missing buildcheck.gypi/unsupported Electron V8 APIs can block install; ssh2 falls back to JS.
 // electron-builder install-app-deps lacks ignoreModules (26.x); this script also serves beforeBuild.
 
+import { readCliOptions } from './native-rebuild-options.cjs'
 import { rebuild } from '@electron/rebuild'
 import {
   hasAdoptedSharedElectronDist,
@@ -80,9 +85,20 @@ const forceRebuild =
   process.env.ORCA_FORCE_NATIVE_REBUILD === '1' || cliOptions.force || isCrossHostRebuild
 let modulesToRebuild = onlyModules
 
+const preparedOnly = requirePreparedElectronInputs(
+  projectDir,
+  rebuildPlatform,
+  rebuildArch,
+  forceRebuild
+)
+
 warnAboutNodeModulesAboveSharedStore(projectDir)
-ensureElectronPackageInstalled()
-restoreNodePtyWindowsConptyRuntime()
+if (!preparedOnly) {
+  ensureElectronPackageInstalled()
+}
+if (!preparedOnly) {
+  restoreNodePtyWindowsConptyRuntime()
+}
 
 const patchedNodePtyRebuildReason = forceRebuild ? null : getPatchedNodePtyRebuildReason()
 
@@ -108,6 +124,8 @@ if (patchedNodePtyRebuildReason) {
 } else {
   console.log(`[rebuild] Forcing native rebuild for ${rebuildPlatform}-${rebuildArch}.`)
 }
+
+assertNativeRepairAllowed(preparedOnly)
 
 // Forced rebuild skips cpu-features install hook; regenerate missing buildcheck.gypi before node-gyp or fresh/pruned installs fail.
 if (!ignoreModules.includes('cpu-features')) {
@@ -444,51 +462,6 @@ function getElectronPlatformPath() {
     default:
       throw new Error(`Electron builds are not available on platform: ${electronInstallPlatform}`)
   }
-}
-
-function readCliOptions(args) {
-  const options = { force: false }
-  for (let index = 0; index < args.length; index += 1) {
-    const arg = args[index]
-    if (arg === '--force') {
-      options.force = true
-      continue
-    }
-    if (arg === '--platform') {
-      options.platform = readRequiredArgValue(args, (index += 1), '--platform')
-      continue
-    }
-    if (arg.startsWith('--platform=')) {
-      options.platform = readInlineArgValue(arg, '--platform')
-      continue
-    }
-    if (arg === '--arch') {
-      options.arch = readRequiredArgValue(args, (index += 1), '--arch')
-      continue
-    }
-    if (arg.startsWith('--arch=')) {
-      options.arch = readInlineArgValue(arg, '--arch')
-      continue
-    }
-    throw new Error(`Unknown argument: ${arg}`)
-  }
-  return options
-}
-
-function readRequiredArgValue(args, index, flag) {
-  const value = args[index]
-  if (!value || value.startsWith('--')) {
-    throw new Error(`Missing value for ${flag}`)
-  }
-  return value
-}
-
-function readInlineArgValue(arg, flag) {
-  const value = arg.slice(`${flag}=`.length)
-  if (!value) {
-    throw new Error(`Missing value for ${flag}`)
-  }
-  return value
 }
 
 function getElectronExecutablePath() {

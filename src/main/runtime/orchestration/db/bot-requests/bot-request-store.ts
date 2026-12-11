@@ -2,6 +2,8 @@
 // where, and for which original message. Its own table, made on every open like the removed-work
 // record; changes to it are numbered migrations (migrate-v48).
 import type { MessageRow } from '../orchestration-records'
+import { reserveHomeCommission } from '../tasks/home-commission-selection'
+import type { AdmittedHomeTaskSelectionInput } from '../../../../../shared/rpc-contract/orchestration/home-task-commission'
 import type { MessageInsert } from '../messages/message-insert'
 import type { OrchestrationDb } from '../orchestration-db'
 import type { BotRequestPurpose } from '../../../../bots/bot-request-policy'
@@ -60,10 +62,38 @@ export function admitBotRequest(
     message: MessageInsert
     /** Commits with the stored request, before anyone is woken for it. */
     onAdmitted?: () => void
+    homeSelection?: AdmittedHomeTaskSelectionInput
+    selectionMutation?: {
+      callerFingerprint: string
+      requestId: string
+      method: string
+      payloadHash: string
+    }
   }
 ): BotRequestAdmission {
   return withinAdmission(this, () => {
-    const admission = admitWithin(this, input)
+    if (input.homeSelection) {
+      const original = reserveHomeCommission(
+        this,
+        input.homeSelection,
+        input.toBotId,
+        input.message.id,
+        input.selectionMutation,
+        input.record
+      )
+      if (original) {
+        return { kind: 'duplicate', messageId: original }
+      }
+    }
+    const admission = admitWithin(
+      this,
+      input.homeSelection ? { ...input, sendKey: undefined } : input
+    )
+    if (input.homeSelection && admission.kind !== 'sent') {
+      throw new Error(
+        'Fresh keyed reservation did not store its exact handoff; admission rolled back.'
+      )
+    }
     if (admission.kind === 'sent') {
       input.onAdmitted?.()
     }

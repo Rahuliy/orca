@@ -1,3 +1,7 @@
+const {
+  privateSocketScratchPrefix,
+  terminalHostChildEnvironment
+} = require('../macos/private-builder-environment.cjs')
 const { existsSync, mkdtempSync, readFileSync, rmSync, statSync } = require('node:fs')
 const { spawn, spawnSync } = require('node:child_process')
 const { randomUUID } = require('node:crypto')
@@ -158,15 +162,14 @@ async function runTerminalHostRoundTrip({
   entry,
   deadline,
   stderr,
-  scratchPrefix = '/tmp/oth-'
+  scratchPrefix,
+  environment = process.env
 }) {
   // A short path: the socket must fit sun_path.
-  const scratch = mkdtempSync(scratchPrefix)
+  const scratch = mkdtempSync(privateSocketScratchPrefix(environment, scratchPrefix))
   const socketPath = join(scratch, 'd.sock')
   const tokenPath = join(scratch, 'token')
-  // POSIX sh so the probe's arithmetic does not depend on the builder's login shell (e.g. fish).
-  const env = { ...process.env, SHELL: '/bin/sh', ORCA_USER_DATA_PATH: join(scratch, 'user-data') }
-  delete env.ELECTRON_RUN_AS_NODE
+  const env = terminalHostChildEnvironment(environment, scratch)
   const daemon = spawn(
     command[0],
     [...command.slice(1), entry, '--socket', socketPath, '--token', tokenPath],

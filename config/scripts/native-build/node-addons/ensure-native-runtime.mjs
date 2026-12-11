@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { requirePreparedNativeInputs } from './prepared-native-inputs.cjs'
+import { isDirectInvocation } from '../../tool-invocation/script-entry-detection.mjs'
 
 import { spawnSync } from 'node:child_process'
 import { createRequire } from 'node:module'
@@ -44,38 +46,76 @@ const NATIVE_MODULES = nativeRuntimeModules()
 const NODE_PTY_CONPTY_RUNTIME_FILES = ['conpty.dll', 'OpenConsole.exe']
 const CHILD_CHECK_FLAG = '--check-only'
 
-if (process.argv.includes(CHILD_CHECK_FLAG)) {
-  const failures = collectNativeModuleFailures()
-  if (failures.length > 0) {
-    for (const failure of failures) {
-      console.error(`${failure.moduleName}: ${failure.message}`)
+export function ensureNativeRuntimeEntry({
+  root = projectDir,
+  env = process.env,
+  selectedRuntime = runtime,
+  force = forceRebuild,
+  checkOnly = process.argv.includes(CHILD_CHECK_FLAG),
+  effects = {
+    provider: ensureUnpackagedProviderExec,
+    node: ensureNodeRuntime,
+    electron: ensureElectronRuntime,
+    menu: ensureMacMenuDeadKeyAddon,
+    collect: collectNativeModuleFailures
+  }
+} = {}) {
+  const preparedOnly = requirePreparedNativeInputs({
+    root,
+    runtime: selectedRuntime ?? (env.ELECTRON_RUN_AS_NODE === '1' ? 'electron' : 'node'),
+    env
+  })
+  if (preparedOnly && force) {
+    throw new Error('Prepared-only native inputs cannot be forced to rebuild')
+  }
+  if (checkOnly) {
+    const failures = effects.collect()
+    if (failures.length) {
+      throw Object.assign(
+        new Error(failures.map((f) => `${f.moduleName}: ${f.message}`).join('\n')),
+        { exitCode: 1 }
+      )
     }
-    process.exit(1)
+    return
   }
-  process.exit(0)
-}
-
-if ((runtime === 'node' || runtime === 'electron') && process.platform !== 'win32') {
-  ensureUnpackagedProviderExec()
-}
-
-if (runtime === 'node') {
-  ensureNodeRuntime()
-} else if (runtime === 'electron') {
-  ensureElectronRuntime()
-  if (process.platform === 'darwin') {
-    ensureMacMenuDeadKeyAddon()
+  if (
+    (selectedRuntime === 'node' || selectedRuntime === 'electron') &&
+    process.platform !== 'win32' &&
+    !preparedOnly
+  ) {
+    effects.provider()
   }
-} else {
-  console.error(
-    'Usage: node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=node|electron'
-  )
-  process.exit(2)
+  if (selectedRuntime === 'node') {
+    effects.node(preparedOnly)
+  } else if (selectedRuntime === 'electron') {
+    effects.electron(preparedOnly)
+    if (process.platform === 'darwin') {
+      effects.menu(preparedOnly)
+    }
+  } else {
+    throw Object.assign(
+      new Error(
+        'Usage: node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=node|electron'
+      ),
+      { exitCode: 2 }
+    )
+  }
+}
+if (isDirectInvocation(import.meta.url, process.argv[1])) {
+  try {
+    ensureNativeRuntimeEntry()
+  } catch (error) {
+    if (!error.exitCode) {
+      throw error
+    }
+    console.error(error.message)
+    process.exitCode = error.exitCode
+  }
 }
 
 // Why: `pnpm dev` runs this on every launch; skip the multi-second node-gyp rebuild while the
 // addon is current, and keep dev usable without it because the app only warns when it is missing.
-function ensureMacMenuDeadKeyAddon() {
+function ensureMacMenuDeadKeyAddon(preparedOnly = false) {
   const sourceDir = resolve(projectDir, 'native/macos-menu-dead-key')
   const addon = resolve(projectDir, 'out/native/orca_menu_dead_key.node')
   const expectedArch = process.arch === 'x64' ? 'x86_64' : process.arch
@@ -88,6 +128,9 @@ function ensureMacMenuDeadKeyAddon() {
     spawnSync('/usr/bin/lipo', [addon, '-verify_arch', expectedArch]).status === 0
   if (current) {
     return
+  }
+  if (preparedOnly) {
+    throw new Error('Prepared Mac menu helper is stale or unknown; no rebuild')
   }
   try {
     const {
@@ -113,11 +156,23 @@ function readRuntimeArg() {
   return null
 }
 
-function ensureNodeRuntime() {
-  const initial = runNodeCheck()
-  const patchedNodePtyRebuildReason = getPatchedNodePtyRebuildReason()
+export function ensureNodeRuntime(
+  preparedOnly = false,
+  {
+    check = runNodeCheck,
+    stale = getPatchedNodePtyRebuildReason,
+    rebuild = rebuildNodeRuntimeModules,
+    verify = verifyNodeRuntimeAfterRebuild
+  } = {}
+) {
+  const initial = check()
+  const patchedNodePtyRebuildReason = stale()
   if (initial.ok && !patchedNodePtyRebuildReason && !forceRebuild) {
     return
+  }
+
+  if (preparedOnly) {
+    throw new Error('Prepared Node native check failed or is stale; no rebuild')
   }
 
   if (patchedNodePtyRebuildReason || forceRebuild) {
@@ -132,8 +187,8 @@ function ensureNodeRuntime() {
       'node-pty',
       ...failedModules.filter((moduleName) => moduleName !== 'node-pty')
     ]
-    rebuildNodeRuntimeModules(rebuildModules)
-    verifyNodeRuntimeAfterRebuild()
+    rebuild(rebuildModules)
+    verify()
     return
   }
 
@@ -142,8 +197,8 @@ function ensureNodeRuntime() {
     `[native-runtime] ${formatRuntimeLabel('node')} cannot load native modules; rebuilding ${failedModules.join(', ')} for Node.`
   )
   printCheckError(initial)
-  rebuildNodeRuntimeModules(failedModules)
-  verifyNodeRuntimeAfterRebuild()
+  rebuild(failedModules)
+  verify()
 }
 
 function verifyNodeRuntimeAfterRebuild() {
@@ -157,11 +212,23 @@ function verifyNodeRuntimeAfterRebuild() {
   }
 }
 
-function ensureElectronRuntime() {
-  const initial = runElectronCheck()
-  const patchedNodePtyRebuildReason = getPatchedNodePtyRebuildReason()
+export function ensureElectronRuntime(
+  preparedOnly = false,
+  {
+    check = runElectronCheck,
+    stale = getPatchedNodePtyRebuildReason,
+    repair = () =>
+      runNodeScript(['config/scripts/native-build/node-addons/rebuild-native-deps.mjs'])
+  } = {}
+) {
+  const initial = check()
+  const patchedNodePtyRebuildReason = stale()
   if (initial.ok && !patchedNodePtyRebuildReason) {
     return
+  }
+
+  if (preparedOnly) {
+    throw new Error('Prepared Electron native check failed or is stale; no rebuild')
   }
 
   if (patchedNodePtyRebuildReason) {
@@ -175,9 +242,9 @@ function ensureElectronRuntime() {
     )
     printCheckError(initial)
   }
-  runNodeScript(['config/scripts/native-build/node-addons/rebuild-native-deps.mjs'])
+  repair()
 
-  const final = runElectronCheck()
+  const final = check()
   if (!final.ok) {
     console.error(
       `[native-runtime] Native modules still do not load for ${formatRuntimeLabel('electron')}.`

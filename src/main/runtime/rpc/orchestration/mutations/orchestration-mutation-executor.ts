@@ -1,12 +1,21 @@
 import {
+  beginAtomicWorkerReceipt,
+  openMutationReceiptAccess,
+  RESUMABLE_PENDING_METHODS,
+  type InFlightMutation,
+  type DurableMutationInvocation
+} from './orchestration-mutation-admission'
+export type { DurableMutationInvocation } from './orchestration-mutation-admission'
+import {
   isDurableMutation,
   isTerminalPromptMutation
 } from '../../../../../shared/orchestration/orchestration-rpc-contract'
-import {
-  beginAtomicWorkerReceipt,
-  openMutationReceiptAccess
-} from './orchestration-mutation-admission'
 import type { OrcaRuntimeService } from '../../../orca-runtime'
+import {
+  replayKeyedHomeStart,
+  requireActiveHomeCommission
+} from '../../methods/orchestration/home-task-admission'
+import type { WorkerStartInput } from '../../methods/orchestration/worker/start/worker-start-input'
 import type { OrchestrationEntryCaller } from '../../../orchestration/addressing/orchestration-caller-identity'
 import { OrchestrationError } from '../../../orchestration/orchestration-error'
 import {
@@ -29,37 +38,6 @@ import {
   replayStableCallerParams,
   shouldObserveCompletedMutation
 } from './orchestration-mutation-receipt'
-
-export type DurableMutationInvocation = {
-  identity: {
-    callerFingerprint: string
-    requestId: string
-    method: string
-    payloadHash: string
-  }
-  recordReceipt: (receipt: unknown) => void
-  /** Saves what the effect will use on the pending row, before the effect, so recovery reuses it. */
-  checkpointReceipt: (checkpoint: unknown) => void
-  markWorkerDoneEffectFree: () => void
-  markEffectPossible: () => void
-  replayedReceipt?: unknown
-  /** A restart's pending row's checkpoint: the effect resumes with it rather than minting anew. */
-  pendingCheckpoint?: unknown
-}
-
-/** Mutations whose pending receipt a restart re-enters, so a stop or cancel still finishes rather
- *  than answering operation_unknown: each re-runs its ordinary owner, which is safe to repeat. */
-const RESUMABLE_PENDING_METHODS: ReadonlySet<string> = new Set([
-  'orchestration.workerRelease',
-  'orchestration.workerStop',
-  'orchestration.peerRunCancel'
-])
-
-type InFlightMutation = {
-  method: string
-  payloadHash: string
-  promise: Promise<unknown>
-}
 
 export class OrchestrationMutationExecutor {
   private readonly inFlight = new Map<string, InFlightMutation>()
@@ -134,6 +112,15 @@ export class OrchestrationMutationExecutor {
           )}`
         : basePayloadHash
     const identity = { callerFingerprint, requestId, method: request.method, payloadHash }
+    if (request.method === 'orchestration.workerStart') {
+      // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: the dispatcher validated this method input against WorkerStartParams before entering the executor.
+      const workerParams = params as WorkerStartInput
+      await requireActiveHomeCommission(this.runtime, workerParams, caller)
+      const replay = replayKeyedHomeStart(this.runtime, workerParams, caller, identity)
+      if (replay) {
+        return attachMutationReceipt(replay.receipt, replay.requestId, true)
+      }
+    }
     const atomicWorkerAcceptance =
       request.method === 'orchestration.workerStart' ||
       request.method === 'orchestration.federationAttachStart'
