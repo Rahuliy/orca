@@ -1,0 +1,27 @@
+{
+  "attempt_id": "0cc33cab-b140-4750-a2d1-79b3bdb36c3c",
+  "credentials": false,
+  "initial_budget": {
+    "cumulative": 35090398,
+    "free": 11755315200,
+    "own": 41978,
+    "prospective": 8192
+  },
+  "method": "GET",
+  "network_deadline_seconds": 15,
+  "parent_deadline_seconds": 20,
+  "pid": 80636,
+  "proxy": false,
+  "redirects": false,
+  "request_count": 1,
+  "retry_allowed": false,
+  "selected_sri": "sha512-+3dteY1I1Nga1CZOyuydH57v9RJNb+/4zjZltNgH5EKWN4EWZLqKuLzHfjVDMTDvAdYd+YhRQStAmMGiJ0ZmBQ==",
+  "source_sha256": {
+    "legacy_policy.py": "81cc8fb75b873b202ec0504dac36a982505ca12313237f6617344da2bf80bd03",
+    "parser.py": "81cc8fb75b873b202ec0504dac36a982505ca12313237f6617344da2bf80bd03",
+    "transport.py": "81cc8fb75b873b202ec0504dac36a982505ca12313237f6617344da2bf80bd03"
+  },
+  "state": "unknown",
+  "url": "https://registry.npmjs.org/@types/express/-/express-5.0.6.tgz",
+  "utc": "2026-12-04T15:37:46.708062+00:00"
+}

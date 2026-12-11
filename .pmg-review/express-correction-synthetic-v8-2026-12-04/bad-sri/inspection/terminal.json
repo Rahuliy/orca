@@ -1,0 +1,15 @@
+{
+  "attempt_id": "c0b95348-cc86-4c59-88ef-93bf3978a20f",
+  "diagnostic": {
+    "code": "checkpoint-or-boundary-hold",
+    "error": "SRI mismatch before parsing",
+    "error_type": "ValueError",
+    "phase": "compressed-verification"
+  },
+  "input_sha256": "42d059e823a80e969b6afde4e47f79448cc634c0781014c81acfd95d6d0c7862",
+  "observed_compressed_bytes": 214,
+  "parser_started": false,
+  "phase": "compressed-verification",
+  "relaunch_allowed": false,
+  "state": "HOLD"
+}

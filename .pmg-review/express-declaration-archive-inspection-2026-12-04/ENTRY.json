@@ -1,0 +1,10 @@
+{
+  "free": 11817189376,
+  "used": 34422930,
+  "largest": 4693350,
+  "archive_stage_reservation": 131072,
+  "current_native_fixture_preparation_reservation": 8388608,
+  "cap": 67108864,
+  "protected_launch_threshold": 5375135956,
+  "proposal_sha256": "5a091634189ff7ff1b4154331afa87b67b105b8f7c6902dd710a18d57b0b39aa"
+}

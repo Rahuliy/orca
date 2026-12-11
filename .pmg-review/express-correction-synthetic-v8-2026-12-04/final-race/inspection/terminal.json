@@ -1,0 +1,15 @@
+{
+  "attempt_id": "f3293182-bc48-4d4b-a642-fa62f0d24b99",
+  "diagnostic": {
+    "code": "checkpoint-or-boundary-hold",
+    "error": "[Errno 17] File exists: '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-correction-synthetic-v8-2026-12-04/final-race/inspection/.verified-input.partial' -> '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.",
+    "error_type": "FileExistsError",
+    "phase": "verified-retention"
+  },
+  "input_sha256": "42d059e823a80e969b6afde4e47f79448cc634c0781014c81acfd95d6d0c7862",
+  "observed_compressed_bytes": 214,
+  "parser_started": false,
+  "phase": "verified-retention",
+  "relaunch_allowed": false,
+  "state": "HOLD"
+}

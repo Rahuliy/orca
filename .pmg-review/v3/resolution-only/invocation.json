@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/usr/local/bin/node",
+    "/Users/rahuliyer/Library/pnpm/store/v11/links/@/typescript/7.0.2/f67fd18f58b6de9dc7529c73bb837b1bc425b92d59dd9ce937bb25f7e1470429/node_modules/typescript/bin/tsc",
+    "--project",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v3/tsconfig.resolve-only.json",
+    "--pretty",
+    "false",
+    "--listFilesOnly",
+    "--traceResolution"
+  ],
+  "configSHA256": "1fa369008a8270f28b8657ef60bcf87e3b2c0df25ec64ea8a7f5a91f3c90feed",
+  "compilerSHA256": "2219f428a7e55aaf1f7ad85b9b0f0cf5078aeb76ccc9a7c6036c92d48f492ffd",
+  "noSemanticCheck": true
+}

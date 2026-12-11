@@ -1,0 +1,50 @@
+{
+  "allFrozenPathCount": 4022,
+  "files": [
+    {
+      "bytes": 48424,
+      "kind": "regular",
+      "path": "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v22-2026-12-04/MANIFEST.json",
+      "sha256": "63259a5dc329fae24fc007673257c921d7cc76a9e5b71bd8e43aad460092a0de"
+    },
+    {
+      "bytes": 4377,
+      "kind": "regular",
+      "path": "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v22-2026-12-04/ROOT-REVIEW.md",
+      "sha256": "6dd2b0f76c6bb13d240a3a205684b978a8916a30a0d5799794e941f0c75e21de"
+    }
+  ],
+  "noFollowingSymlinks": true,
+  "previousStageRetained": 1044597,
+  "previousStageSourceCeiling": 1048576,
+  "references": [
+    {
+      "bytes": 780603,
+      "kind": "regular",
+      "path": "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v17-2026-12-04/history-before.json",
+      "sha256": "a844eade8ccf2935f75b41b13047ba8e293a89038453c8ff4d938f43136fd440",
+      "shape": "rows"
+    },
+    {
+      "bytes": 265,
+      "kind": "regular",
+      "path": "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v17-2026-12-04/history-directory-links.json",
+      "sha256": "39d2ae32b77f495ae7255b604969aa2d5ac22db3a7f67f0fcdde9fd27407385f",
+      "shape": "rows"
+    },
+    {
+      "bytes": 203883,
+      "kind": "regular",
+      "path": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/connect-archive-v22-2026-12-04/HISTORY-PINS.json",
+      "sha256": "d35147ac26d7d5f3aa6ddb13d77ef99f302f7d42d3bae10681e617071d975caa",
+      "shape": "history"
+    },
+    {
+      "bytes": 48424,
+      "kind": "regular",
+      "path": "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v22-2026-12-04/MANIFEST.json",
+      "sha256": "63259a5dc329fae24fc007673257c921d7cc76a9e5b71bd8e43aad460092a0de",
+      "shape": "manifest"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "tests": 13,
+  "failures": 0,
+  "errors": 0,
+  "network": false,
+  "filesystem_extraction": false,
+  "controller_sha256": "1cc87728c0ee8115b83723d8d6234f4b17ec2d879e7053d6b7e5c502fe9a44d0"
+}

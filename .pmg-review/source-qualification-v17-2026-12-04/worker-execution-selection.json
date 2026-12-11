@@ -1,0 +1,63 @@
+{
+  "allowedInvocations": 1,
+  "configPath": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/source-qualification-v17-2026-12-04/WORKER-CONFIG.json",
+  "configSHA256": "7c0a2cd64188cb6614f612a0f8173f73eed3f746cc7dcd520dbea14922cb0af8",
+  "evidence": "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v17-2026-12-04/ROOT-EXECUTION-SELECTION.md",
+  "executionSelected": true,
+  "historyDirectoryLinksSHA256": "39d2ae32b77f495ae7255b604969aa2d5ac22db3a7f67f0fcdde9fd27407385f",
+  "historySHA256": "a844eade8ccf2935f75b41b13047ba8e293a89038453c8ff4d938f43136fd440",
+  "invocationId": "fff51132-baab-46d8-8248-54509fea2dd2",
+  "measurements": {
+    "cumulative": 46675897,
+    "free": 12139757568,
+    "futureReservation": 524288,
+    "newSinceEntry": 1419536,
+    "reviewAndGateAllowance": 16384,
+    "successor": 1419421
+  },
+  "noRelaunch": true,
+  "physicalInputs": [
+    {
+      "bytes": 240672256,
+      "device": 16777233,
+      "inode": 1964268,
+      "path": "/usr/local/bin/node",
+      "realPath": "/usr/local/bin/node",
+      "sha256": "91d3afb67a7dc211f642f2328f822505ff1c1ad381e98ffdd21b003970deeeda"
+    },
+    {
+      "bytes": 102352,
+      "device": 16777233,
+      "inode": 3133182,
+      "path": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "realPath": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+      "sha256": "5c5950c62eee5fd227a67e4bdfcde81c9add59799bba0949635f3d5ba9661c26"
+    },
+    {
+      "bytes": 102560,
+      "device": 16777233,
+      "inode": 1152921500312524150,
+      "path": "/usr/bin/sandbox-exec",
+      "realPath": "/usr/bin/sandbox-exec",
+      "sha256": "97da2b6160df132c0a559e30fb5d931c65560d99e48172324531b87a5bf5b5fd"
+    }
+  ],
+  "priorManifestSHA256": "6a425944bbb51ffc6bf078b4cf54b037bebc326ac3c8f8f20ee72d4828ee843d",
+  "reviewApproved": true,
+  "reviewer": "orca_session_id:777fcd7b-688f-46cc-b327-925a60251175",
+  "selectionRef": "msg_e69fd2c4412c",
+  "sourcePins": {
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/closed-parser-publication-v13-2026-12-04/inactive-worker-policy.sb": "953735ee6c1325d909a49e713de6a433a97bc8e0aab560e41edfc84c78f08771",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/source-qualification-v17-2026-12-04/directory-publication.py": "83d5fb1e9247e7b5f2935dcb0ebd77fdc1b968f5e784279cfe8bf2f66a2cbba2",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/source-qualification-v17-2026-12-04/durable-recorder.py": "94a40d641d894d30d84b65810cf5f1d46cd6094f317a0e06bcf9d34700f21793",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/source-qualification-v17-2026-12-04/outer-capture.py": "14203da49840c002e871ecb5e1f828bd1bfe966cdc31dd903279c21ff1f94fe4",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/source-qualification-v17-2026-12-04/worker-budget.py": "4f66916eba323b4d5f994e88f2cf7288e52bf5ff619b4c077a7a5c046cb99be9",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/source-qualification-v17-2026-12-04/worker-caller.py": "d8c7c48d88ca8c6f30c8cb80a3716b3ceef73fcd0ff8dfeacf0682d1c1669a1e",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/source-qualification-v17-2026-12-04/worker-child.cjs": "6457df2dd99d3abc2cd3e159939c8aad68a07a0cebb1430211664641f3b9f5dc",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/source-qualification-v17-2026-12-04/worker-controller.py": "d7c45365ac1dc5401cbda6ed94177e3ad1e7628d54b1d3776287043c436b132a",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/source-qualification-v17-2026-12-04/worker-core.cjs": "25ba8a55511aa42424e411fbf1ba10646f5170c21254c89425e72c36249480ff",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/source-qualification-v17-2026-12-04/worker-entry.cjs": "92a1c9cf7a48820d6618dc82ea86c64c9a6b5ab9cdc31e8bac34911634de1569",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/source-qualification-v17-2026-12-04/worker-loader.py": "25973d93a862f4615bb2c395ca0e9e6c448807af8c84bf7dcd19821930e0c610"
+  },
+  "sourceReviewSHA256": "17e033ad2178772908c5d762cae6e010f4e763ec6e656dcc36e49e93464e26a4"
+}

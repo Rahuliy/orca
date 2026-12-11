@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-I",
+    "-B",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-correction-synthetic-v8-2026-12-04/fake-padding/bootstrap.py",
+    "transport",
+    "b767d2dbffd8ee23e1f11e16c77f5e98170457938ad9bb864d9f36a637bd64c6"
+  ],
+  "attempt_id": "d2e622da-e8f2-4a60-a4da-6db638d2a644",
+  "binding": "b767d2dbffd8ee23e1f11e16c77f5e98170457938ad9bb864d9f36a637bd64c6",
+  "budget": {
+    "cumulative": 35644959,
+    "free": 12543848448,
+    "own": 0,
+    "prospective": 8192
+  },
+  "cwd": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-correction-synthetic-v8-2026-12-04/fake-padding",
+  "environment": {
+    "LANG": "C.UTF-8",
+    "PATH": "/usr/bin:/bin"
+  },
+  "independent_review_sha256": "e12a3ea15cf17dd401152e3540ea2952cb6689deca4a5a5b0987356a937bc0c6",
+  "relaunch_allowed": false,
+  "state": "unknown until terminal"
+}

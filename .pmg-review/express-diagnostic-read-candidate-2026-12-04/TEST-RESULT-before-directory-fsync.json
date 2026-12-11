@@ -1,0 +1,13 @@
+{
+  "tests": 14,
+  "failures": 0,
+  "errors": 0,
+  "actual_network_requests": 0,
+  "real_archive_bytes": false,
+  "selection_sha256": "8ba038dce34273bb5c2d173a6a3b671fb5036c417d9c7fa5ffebbb8f6730daa2",
+  "source_sha256": {
+    "transport.py": "b29984b87a67d3abcccf4d969419d558a5324d2012035dab6452dafa607eec01",
+    "parser.py": "5603c86b41d769dc8b7477f54ac088a6b2f6565d7f05fecc2d0d27c296e5d5fa",
+    "legacy_policy.py": "acd25a8fb7f82ae6ee6c134fb14b064b1e7261dee79d50e60e0ecaf9ca113ea5"
+  }
+}

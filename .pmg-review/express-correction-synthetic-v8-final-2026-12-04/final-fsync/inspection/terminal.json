@@ -1,0 +1,15 @@
+{
+  "attempt_id": "e55e1596-5e40-4142-97bb-69dea264cd21",
+  "diagnostic": {
+    "code": "checkpoint-or-boundary-hold",
+    "error": "synthetic final file fsync failure",
+    "error_type": "OSError",
+    "phase": "verified-retention"
+  },
+  "input_sha256": "42d059e823a80e969b6afde4e47f79448cc634c0781014c81acfd95d6d0c7862",
+  "observed_compressed_bytes": 214,
+  "parser_started": false,
+  "phase": "verified-retention",
+  "relaunch_allowed": false,
+  "state": "HOLD"
+}

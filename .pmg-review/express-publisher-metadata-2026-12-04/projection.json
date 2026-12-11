@@ -1,0 +1,31 @@
+{
+  "name": "@types/express",
+  "version": "5.0.6",
+  "types": "index.d.ts",
+  "typings": null,
+  "exports": null,
+  "dependencies": {
+    "@types/body-parser": "*",
+    "@types/serve-static": "^2",
+    "@types/express-serve-static-core": "^5.0.0"
+  },
+  "peerDependencies": {},
+  "peerDependenciesMeta": null,
+  "typeScriptVersion": "5.2",
+  "minimumTypeScriptVersion": null,
+  "typesVersions": null,
+  "engines": null,
+  "dist": {
+    "shasum": "2d724b2c990dcb8c8444063f3580a903f6d500cc",
+    "tarball": "https://registry.npmjs.org/@types/express/-/express-5.0.6.tgz",
+    "fileCount": 5,
+    "integrity": "sha512-sKYVuV7Sv9fbPIt/442koC7+IIwK5olP1KWeD88e/idgoJqDm3JV/YUiPwkoKK92ylff2MGxSz1CSjsXelx0YA==",
+    "signatures": [
+      {
+        "sig": "MEUCIQDm1AMsQNzbpWGocN6VjjMu2pSr2QB3HkZHmLzr3K8qYAIgd9Y+k5HxoaSSFb3oz6dqnw3YBAAceyMCA4Hn4oamxgs=",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      }
+    ],
+    "unpackedSize": 7576
+  }
+}

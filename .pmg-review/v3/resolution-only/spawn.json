@@ -1,0 +1,6 @@
+{
+  "pid": 12811,
+  "parentPid": 12810,
+  "commandSHA256": "06ca136e6312551c0a6862c6152cc44bd23d947376a6ea9d3958ac4c60075fb7",
+  "authority": "launcher observation only; controller persists native incarnation before signalling"
+}

@@ -1,0 +1,7 @@
+{
+  "unchanged_legacy_function_copy_sha256": "1b1e8cdf0bfd628eb51fd8dc40312e4d4f0d3e36bc0e1769f9dd5720be74afc0",
+  "exact_parse_tail_sha256": "bf567b1de304ad42ae3b64fad6defcaa241265423d5dfa078febf09b1856ab1b",
+  "single_pass_seam": "wrapper measures and checkpoints exactly one bounded decompression, then invokes the unchanged parse-tail bytes",
+  "no_acceptance_policy_changes": true,
+  "no_network_or_new_read": true
+}

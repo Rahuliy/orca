@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-I",
+    "-B",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/body-parser-archive-v15-2026-12-04/bootstrap.py",
+    "transport",
+    "<verified-binding-sha256>"
+  ],
+  "caller_argv": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-I",
+    "-B",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/body-parser-archive-v15-2026-12-04/bootstrap.py",
+    "capture"
+  ],
+  "capture_timeout_seconds": 30,
+  "cwd": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/body-parser-archive-v15-2026-12-04",
+  "environment": {
+    "LANG": "C.UTF-8",
+    "PATH": "/usr/bin:/bin"
+  },
+  "parent_argv": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-I",
+    "-B",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/body-parser-archive-v15-2026-12-04/bootstrap.py",
+    "parent"
+  ],
+  "retained_capture_bytes": 65536,
+  "timeout_seconds": 20
+}

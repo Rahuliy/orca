@@ -1,0 +1,26 @@
+{
+  "attempt_id": "30c5d5d3-0982-4bfa-99c2-fdbafc761876",
+  "diagnostic": {
+    "acceptance_policy_changed": false,
+    "code": "legacy-policy-refusal",
+    "field_id": "not-located",
+    "field_length": null,
+    "field_offset": null,
+    "format_id": "not-located",
+    "header_offset": null,
+    "legacy_error": "duplicate TAR entry",
+    "legacy_error_type": "ValueError"
+  },
+  "input_sha256": "76b7337e057d9ffcafdf2bdb387af454aef467d2d1626bda4583110034a0be4d",
+  "observed_compressed_bytes": 241,
+  "outer_length_observation": {
+    "admitted": true,
+    "cap": 65536,
+    "complete": true,
+    "produced_bytes": 10240
+  },
+  "parser_started": true,
+  "phase": "legacy-parser",
+  "relaunch_allowed": false,
+  "state": "HOLD"
+}

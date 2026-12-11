@@ -30,6 +30,7 @@ import {
   ORCAD_FENCED_AUTOMATION
 } from './orcad-fenced-automation'
 import { resolveBotAutomationRunTarget, type AutomationBotRunTarget } from '../bot-run-target'
+import { pmgActionRefusal } from '../../../shared/automations/pmg-fixed-action'
 
 export type AutomationRepoRunTarget = {
   ok: true
@@ -150,6 +151,9 @@ export function captureLegacyRunTarget(
   automation: Automation,
   allowRemoteHostScheduling: boolean
 ): Automation {
+  if (Object.hasOwn(automation, 'action')) {
+    return automation
+  }
   // The scheduler's first write; a fenced row must stay as the move exported it.
   if (isOrcadFencedAutomation(store, automation)) {
     throw new AutomationDispatchCancelledError(ORCAD_FENCED_AUTOMATION)
@@ -170,6 +174,9 @@ export function resolveAutomationRunTarget(
   automation: Automation,
   options: AutomationRunTargetOptions = {}
 ): AutomationRunTargetResult {
+  if (Object.hasOwn(automation, 'action')) {
+    return { ok: false, error: pmgActionRefusal(automation.action) }
+  }
   if (automation.bot) {
     return resolveBotAutomationRunTarget(store, automation.bot)
   }

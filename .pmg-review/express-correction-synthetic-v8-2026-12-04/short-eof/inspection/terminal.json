@@ -1,0 +1,15 @@
+{
+  "attempt_id": "b20b0e77-881b-4231-ad1e-fd348cb25e1c",
+  "diagnostic": {
+    "code": "checkpoint-or-boundary-hold",
+    "error": "final artifact full readback mismatch",
+    "error_type": "ValueError",
+    "phase": "verified-retention"
+  },
+  "input_sha256": "42d059e823a80e969b6afde4e47f79448cc634c0781014c81acfd95d6d0c7862",
+  "observed_compressed_bytes": 214,
+  "parser_started": false,
+  "phase": "verified-retention",
+  "relaunch_allowed": false,
+  "state": "HOLD"
+}

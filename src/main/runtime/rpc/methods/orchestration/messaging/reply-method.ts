@@ -40,6 +40,8 @@ import {
   refuseLegacyAttachedRecipient
 } from './legacy-attachment-recipient-refusal'
 import { supersededReplyWarning } from './superseded-reply-warning'
+import { botOfSession } from '../../../../../bots/bot-session-tabs'
+import { capturePmgOwnerReply } from '../../../../../automations/pmg-owner-reply'
 
 export const ORCHESTRATION_REPLY_METHOD = defineOrchestrationMethod({
   name: 'orchestration.reply',
@@ -201,6 +203,13 @@ export const ORCHESTRATION_REPLY_METHOD = defineOrchestrationMethod({
         body: params.body,
         threadId: original.thread_id ?? original.id,
         replyTo: original.id,
+        answerSenderSnapshot: capturePmgOwnerReply(
+          original,
+          sessionCallerOf(orchestrationCaller),
+          orchestrationCaller?.orcaSessionId
+            ? botOfSession(runtime.bots, orchestrationCaller.orcaSessionId)?.id
+            : undefined
+        ),
         runId: recipient.runId,
         // Refuses a group room's second answer, before the original is marked read.
         payload: botAnswerPayload(db, original, answerTurn !== null)

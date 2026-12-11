@@ -1,0 +1,14 @@
+{
+  "attempt_id": "81b8b4d1-17eb-4ffa-ad06-26a2ef5f1f79",
+  "diagnostic": {
+    "code": "checkpoint-or-boundary-hold",
+    "error": "synthetic receipt persistence failure: intent.json",
+    "error_type": "OSError",
+    "phase": "intent"
+  },
+  "input_sha256": "92c5371a12419a8251f2e2bd0c32a586049ecc7373ffd4a04f0c2abf13e2a2ff",
+  "parser_started": false,
+  "phase": "intent",
+  "relaunch_allowed": false,
+  "state": "HOLD"
+}

@@ -1,0 +1,8 @@
+{
+  "tests": 4,
+  "failures": 0,
+  "errors": 0,
+  "network": false,
+  "acceptance_policy_changed": false,
+  "diagnostics_sha256": "d3b062e2cc55780ee1dacc3875bcc5a1382ddf76aa3cea18782c1f29fe62ff8e"
+}

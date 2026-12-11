@@ -1,0 +1,7 @@
+(version 1)
+(allow default)
+(deny file-read-data (require-all (subpath "/Users") (require-not (subpath "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action")) (require-not (subpath "/Users/rahuliyer/Library/pnpm/store/v11/links"))))
+
+(deny network*)
+(deny file-write* (require-all (require-not (literal "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v6/boundary-state/owned-write.bin"))))
+(deny process-exec (require-all (require-not (literal "/usr/local/bin/node")) (require-not (literal "/Users/rahuliyer/Library/pnpm/store/v11/links/@esbuild/darwin-arm64/0.28.2/2e5d15c0779900bb4af1ac87f2f675f21cf4ac43939546844692a8b7838911a4/node_modules/@esbuild/darwin-arm64/bin/esbuild"))))

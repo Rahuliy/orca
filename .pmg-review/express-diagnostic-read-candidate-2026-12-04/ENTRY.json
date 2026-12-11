@@ -1,0 +1,9 @@
+{
+  "free": 11757854720,
+  "cumulative": 35048420,
+  "candidate_stage_reservation": 262144,
+  "native_fixture_reservation": 8388608,
+  "cap": 67108864,
+  "network_requests": 0,
+  "prior_offline_manifest_sha256": "d9e7bd6d2e11931d84225605caaa5a1686b65b03f20de8e938df635cc8240703"
+}

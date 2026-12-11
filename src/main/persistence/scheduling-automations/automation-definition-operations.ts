@@ -69,6 +69,9 @@ export function createAutomation(
   // id: chosen by a caller that registered it elsewhere first (a webhook's mint).
   options?: { destination?: AutomationDestination; id?: string; resolvedRepo?: Repo }
 ): Automation {
+  if (Object.hasOwn(input, 'action')) {
+    throw new Error('PMG HOLD: fixed action authoring is unavailable on this host.')
+  }
   if (input.creationKey) {
     const existing = (operations.state.automations ?? []).find(
       (automation) => automation.creationKey === input.creationKey

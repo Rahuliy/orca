@@ -1,0 +1,25 @@
+{
+  "url": "https://registry.npmjs.org/@types/express/-/express-5.0.6.tgz",
+  "method": "GET",
+  "attempts": 1,
+  "redirects": false,
+  "retries": false,
+  "credentials": false,
+  "proxy": false,
+  "compressed_cap": 32768,
+  "outer_cap": 65536,
+  "network_deadline_seconds": 15,
+  "parent_deadline_seconds": 20,
+  "pid": 77954,
+  "utc": "2026-12-04T15:18:48.148734+00:00",
+  "controller_sha256": "1cc87728c0ee8115b83723d8d6234f4b17ec2d879e7053d6b7e5c502fe9a44d0",
+  "selection_sha256": "5a091634189ff7ff1b4154331afa87b67b105b8f7c6902dd710a18d57b0b39aa",
+  "initial_budget": {
+    "free": 11801841664,
+    "used": 34609745,
+    "largest": 4693350,
+    "own": 16041,
+    "extra": 8192
+  },
+  "state": "intent; unknown until receipt; no retry"
+}

@@ -1,0 +1,48 @@
+{
+  "argv": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-I",
+    "-B",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/metadata-ingress-v20-2026-12-04/ingress.py"
+  ],
+  "cap": 262144,
+  "cwd": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/metadata-ingress-v20-2026-12-04",
+  "environment": {
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin"
+  },
+  "history": {
+    "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v18-2026-12-04/INPUT-INVENTORY.json": "e716b3c7398e90c21899335a56a3e2395a5ba6d0f8e67ba71187f0876620fa6b",
+    "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v19-2026-12-04/MANIFEST.json": "cd280635a288bdcec4e8c918db4d9a327c600b6ff9890780a87fea5c4658c0a6",
+    "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v19-2026-12-04/ROOT-METADATA-REVIEW.md": "52126e4892e45c87164cf1c92bcc9ae40ede1a5714090e13d42979e475d6b2ba"
+  },
+  "mode": "production",
+  "originalInvocation": "a3e0d621-2a88-42ea-9dc8-9b704832421c",
+  "output": "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v20-2026-12-04/metadata-actual",
+  "physical": [
+    {
+      "bytes": 102352,
+      "device": 16777233,
+      "inode": 3133182,
+      "path": "/Library/Developer/CommandLineTools/usr/bin/python3",
+      "realPath": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+      "sha256": "5c5950c62eee5fd227a67e4bdfcde81c9add59799bba0949635f3d5ba9661c26"
+    },
+    {
+      "bytes": 333483,
+      "device": 16777233,
+      "inode": 18016591,
+      "path": "/private/etc/ssl/cert.pem",
+      "realPath": "/private/etc/ssl/cert.pem",
+      "sha256": "9dae8d76e55cb08991f2b672d58999ea15560d910759c16b544f843bdffbb994"
+    }
+  ],
+  "sources": {
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/pre-entry-connect-v19-2026-12-04/directory-publication.py": "68c0b4aa2d11fdf8045eab98d0dd1c0bbfc8e5d26fe0854ce83b31e0b4524775",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/pre-entry-connect-v19-2026-12-04/durable-recorder.py": "48b018d541b5af263549430e3432b74afa599bef776ddaf36a4872fecef28da6",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/pre-entry-connect-v19-2026-12-04/metadata-core.py": "a93e38665be6a210d86c4d6252e90e4124dbb9789ca9fafeb2508369833fd8a4",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/pre-entry-connect-v19-2026-12-04/metadata-store.py": "f3e1d71292cc44d244a615f6db043c90e57892fc73d14d25ea2bdb158809b073"
+  },
+  "url": "https://registry.npmjs.org/@types%2Fconnect"
+}

@@ -1,0 +1,10 @@
+{
+  "acquisition_attempt_id": null,
+  "attempt_id": "8ebc9253-024f-4d7a-9cb7-f5176dbfe1dd",
+  "expected_sri": "sha512-cU4YEgtSktYzFgOiO089hFUNRZ7S8/Cmg1rLLurrc939VhhJUbUNpN53Ls5sPACh5YFooNHWYYO6ilng7zvq5g==",
+  "input_sha256": "cd72c76486c91c4032a0b357522fe03413380d37ad7d8661bd98feb5209f1bf6",
+  "network_enabled": false,
+  "new_read_selected": false,
+  "relaunch_allowed": false,
+  "state": "unknown until terminal"
+}

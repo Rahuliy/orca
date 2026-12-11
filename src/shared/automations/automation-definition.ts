@@ -9,6 +9,7 @@ import type {
 import type { AutomationEventTrigger } from '../automation-event-triggers'
 import type { AutomationBotTarget } from '../automation-bot-target'
 import type { AutomationOnce } from '../automation-once'
+import type { PmgFixedAction } from './pmg-fixed-action'
 
 export type {
   AutomationBotResultsTo,
@@ -43,6 +44,8 @@ export type AutomationCreator = {
 }
 
 export type Automation = {
+  /** Internal, inactive registration only; public authoring must refuse this branch. */
+  action?: PmgFixedAction
   id: string
   /** Optional client request key used to make cross-authority creates retry-safe. */
   creationKey?: string

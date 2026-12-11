@@ -1,0 +1,21 @@
+{
+  "attempt_id": "58f17f7c-0f07-4f86-8da4-1ec27db3f269",
+  "diagnostic": {
+    "code": "checkpoint-or-boundary-hold",
+    "error": "synthetic receipt persistence failure: outer-length.json",
+    "error_type": "OSError",
+    "phase": "outer-checkpoint"
+  },
+  "input_sha256": "92c5371a12419a8251f2e2bd0c32a586049ecc7373ffd4a04f0c2abf13e2a2ff",
+  "observed_compressed_bytes": 227,
+  "outer_length_observation": {
+    "admitted": false,
+    "cap": 65536,
+    "complete": true,
+    "produced_bytes": 10240
+  },
+  "parser_started": false,
+  "phase": "outer-checkpoint",
+  "relaunch_allowed": false,
+  "state": "HOLD"
+}

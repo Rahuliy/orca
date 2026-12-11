@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-I",
+    "-B",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/source-qualification-v17-2026-12-04/api-loader.py"
+  ],
+  "cwd": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/source-qualification-v17-2026-12-04",
+  "deadline_seconds": 15,
+  "environment": {
+    "LANG": "C",
+    "PATH": "/usr/bin:/bin"
+  },
+  "input": {
+    "bytes": 3385,
+    "device": 16777233,
+    "inode": 185850112,
+    "path": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/body-parser-archive-v15-2026-12-04/actual-inspection/verified-input.tgz",
+    "sha256": "689567e54f2c09c2b3128c25a726b7e23c3fe54d94aa178a296ddf6ea1c68d20",
+    "sri": "sha512-2xqOfKcCjEVvPzOqRa3Db4+CzY45+urO0ib+EvtV5G8z2SRhjVsEI8C6fXZjd0gLEszk27Z3UTpSgTI5Nh5QTg=="
+  },
+  "invocation_id": "b54dd4f3-4433-4a38-9f52-4ae3302e6e62",
+  "loaderSHA256": "a9f4382669ad8a58107efc57c8a9493fd145f94fb2dfd69034888e67aedd3eef",
+  "operational_admission": false,
+  "output": "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v17-2026-12-04/actual-api-interpretation",
+  "selection": "msg_ebe1cf8ddf5b",
+  "sourcePins": {
+    "closed-prefix.py": "be9aff5199771f66510f276bce413aeb43e270fdca84f6405da0b3095d1c637e",
+    "composition.py": "f045da4ab207a49a122ac2d6637fe5abcc3bfaa8aa3c73480ec95fea1e72d14e",
+    "declaration-observation.py": "5edb457ae7b224719853d7915069781c4bd815c1f826e796b5b62639bfd1988b",
+    "stage-budget.py": "760a00d12ee832c1985e1a365d6518fbe55525168945391e87eb0244e11696c0",
+    "strict-policy.py": "979763f878cd3fb0a56fb86727040cea224826940b5bf76034914cb247efd042"
+  },
+  "toolCaptureMax": 32768
+}

@@ -1,0 +1,13 @@
+{
+  "attempt_id": "101bebfa-8f09-492f-bf55-354ecc874e59",
+  "binding": "12c1ab17e379c00019d340393346ae2049b00db082fdc285f056368abf45fc7d",
+  "child_reaped": true,
+  "elapsed_seconds": 0.261,
+  "exit_code": 0,
+  "relaunch_allowed": false,
+  "state": "HOLD",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 2353,
+  "stdout_sha256": "321bac44c4735fdbe212c591a57f7262a5cb5f3a3bbc396aed36b79a83523905"
+}

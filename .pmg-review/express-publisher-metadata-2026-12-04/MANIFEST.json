@@ -1,0 +1,45 @@
+{
+  "files": {
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-publisher-metadata-2026-12-04/NEXT-INPUT-PROPOSAL.json": {
+      "bytes": 1257,
+      "sha256": "5a091634189ff7ff1b4154331afa87b67b105b8f7c6902dd710a18d57b0b39aa"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-publisher-metadata-2026-12-04/PROCESS.json": {
+      "bytes": 607,
+      "sha256": "d783244fdb018b94a990d235087fa9e0d2072ed6b31057eaad021a1b83695395"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-publisher-metadata-2026-12-04/RESULT.md": {
+      "bytes": 3419,
+      "sha256": "0b673c560142274f849584f8b8a727fe5e38d2864fe45054b56f247e149f253c"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-publisher-metadata-2026-12-04/attempt.json": {
+      "bytes": 904,
+      "sha256": "a4e7993fcc926e975630b1ce53c7eb640d64f045bd9602b17036adb59cad9652"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-publisher-metadata-2026-12-04/controller-before.py": {
+      "bytes": 6366,
+      "sha256": "793178ad39a29764f59f7fa179b28ef49c4ba52ac0e8c4b093bc591286323e07"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-publisher-metadata-2026-12-04/fetch_once.py": {
+      "bytes": 6361,
+      "sha256": "58c50c8ba395ab4472062df1f8dc0d28c44b91a77d53bd24c72a4e5677c9df5f"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-publisher-metadata-2026-12-04/pre-entry-failure.json": {
+      "bytes": 392,
+      "sha256": "67e15909bd90d5cb734f8d70ca07c80f11eb762faa1399701fcf1964b895612b"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-publisher-metadata-2026-12-04/projection.json": {
+      "bytes": 966,
+      "sha256": "73cda8934627b29e6059e1e85f81c3eb09b833a20d8d86a1c94eb5d7b377e994"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-publisher-metadata-2026-12-04/receipt.json": {
+      "bytes": 1270,
+      "sha256": "524047d97c571b75b52763e45c8b629d1570202ccb614c7e28829961c1c08a74"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-publisher-metadata-2026-12-04/response.json": {
+      "bytes": 1817,
+      "sha256": "0ea6ed7e7de787e91ec96b985559a47fe251919b9238153132e00d4937fdb72e"
+    }
+  },
+  "state": "ONE_PUBLISHER_METADATA_READ; NEXT_ARCHIVE_UNSELECTED"
+}

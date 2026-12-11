@@ -1,0 +1,26 @@
+{
+  "attempt_id": "ec57a8b5-ad3b-4422-b181-c4d8485737ce",
+  "diagnostic": {
+    "acceptance_policy_changed": false,
+    "code": "legacy-policy-refusal",
+    "field_id": "not-located",
+    "field_length": null,
+    "field_offset": null,
+    "format_id": "not-located",
+    "header_offset": null,
+    "legacy_error": "path escape or unexpected package root",
+    "legacy_error_type": "ValueError"
+  },
+  "input_sha256": "423407b89bf83687f406fb59677c65fb4849d29917870a6f87202d0a42c6bd1d",
+  "observed_compressed_bytes": 249,
+  "outer_length_observation": {
+    "admitted": true,
+    "cap": 65536,
+    "complete": true,
+    "produced_bytes": 10240
+  },
+  "parser_started": true,
+  "phase": "legacy-parser",
+  "relaunch_allowed": false,
+  "state": "HOLD"
+}

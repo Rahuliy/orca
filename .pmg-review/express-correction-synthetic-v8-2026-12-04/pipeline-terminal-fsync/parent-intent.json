@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-I",
+    "-B",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-correction-synthetic-v8-2026-12-04/pipeline-terminal-fsync/bootstrap.py",
+    "transport",
+    "e2225c2ce7f5a73b4786b6ecc8217244f79e1c5e3a88a1a4f23a4afe5f62e8ef"
+  ],
+  "attempt_id": "176aafd9-c3c0-461b-bb9a-4fd1b705e460",
+  "binding": "e2225c2ce7f5a73b4786b6ecc8217244f79e1c5e3a88a1a4f23a4afe5f62e8ef",
+  "budget": {
+    "cumulative": 35674858,
+    "free": 12543590400,
+    "own": 0,
+    "prospective": 8192
+  },
+  "cwd": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-correction-synthetic-v8-2026-12-04/pipeline-terminal-fsync",
+  "environment": {
+    "LANG": "C.UTF-8",
+    "PATH": "/usr/bin:/bin"
+  },
+  "independent_review_sha256": "b6092c1e6f04c83fd1594abbfc34116f8ed828dcb8ac186a69941971aa795d46",
+  "relaunch_allowed": false,
+  "state": "unknown until terminal"
+}

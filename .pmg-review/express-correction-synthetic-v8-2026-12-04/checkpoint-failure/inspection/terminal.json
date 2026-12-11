@@ -1,0 +1,15 @@
+{
+  "attempt_id": "a9e54cee-9185-42fe-8737-934b0efd8b85",
+  "diagnostic": {
+    "code": "checkpoint-or-boundary-hold",
+    "error": "synthetic receipt write failure: verified-compressed.json",
+    "error_type": "OSError",
+    "phase": "compressed-checkpoint"
+  },
+  "input_sha256": "42d059e823a80e969b6afde4e47f79448cc634c0781014c81acfd95d6d0c7862",
+  "observed_compressed_bytes": 214,
+  "parser_started": false,
+  "phase": "compressed-checkpoint",
+  "relaunch_allowed": false,
+  "state": "HOLD"
+}

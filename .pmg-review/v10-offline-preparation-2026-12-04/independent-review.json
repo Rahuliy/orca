@@ -1,0 +1,22 @@
+{
+  "approved": true,
+  "attempts": 1,
+  "callerCommandSHA256": "b8cedd710de1ed170636c3dd1062e654ee7c8cda5100e85c8fb856e1fde7c0df",
+  "callerSHA256": "5c63d8dc1ddaff8c322aae2444826b82ae8f3b0f5903de65cabc956c6e505434",
+  "commandSHA256": "176665b8cde44e336cb962d5840709a6e09674deb64cc75853cfd5550fd0e80e",
+  "executionSelection": "msg_2a71a4dc70b2",
+  "inputs": {
+    "/Library/Developer/CommandLineTools/usr/bin/python3": "5c5950c62eee5fd227a67e4bdfcde81c9add59799bba0949635f3d5ba9661c26",
+    "/Users/rahuliyer/Library/pnpm/store/v11/links/@types/node/24.19.2/dd786d2cfd24961475d81ea6ee08ece82c69e3cf3076a505048bbce0d6e8e8eb/node_modules/@types/node/child_process.d.ts": "45660ca397a0254c7ed61255fe8174ac0951452e4565207d41313b6fbf5b8431",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/stdio-observer.cjs": "aa3f5a0ce3edcd096fe4aec46ae7ecc077df4d3fb97b21c69e851ee1cdf52b91",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/stdio-policy.sb": "d5ac97f03a0976c9e33b9c441bf49aa66f95c9a9a35cb5201b40e50c286046ea",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/stdio-step.cjs": "30f8e22d6449f8b302549d187f4c7c0b33f34dbce047e11fd4f7732604eec366",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/stdio-supervisor.py": "5adc4812463420c03a22af68e1bd0d36414a4c054f9e1ccdcbf80d3de9c229c9",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v6/boundary-control.sb": "8bc611170462b19336728667afd222075b4bcf1bf825b069125f80b576263b33",
+    "/usr/bin/sandbox-exec": "97da2b6160df132c0a559e30fb5d931c65560d99e48172324531b87a5bf5b5fd",
+    "/usr/local/bin/node": "91d3afb67a7dc211f642f2328f822505ff1c1ad381e98ffdd21b003970deeeda"
+  },
+  "limits": "One exact reviewed Node stdio control only through this receipt-only caller. No retry/substitution/IPC/fixture, policy change or runtime activation. Any evidence/capacity/identity uncertainty holds without relaunch. Source guards are not kernel containment or quota guarantees.",
+  "reviewedAt": "2026-12-04T17:44:32.207508+00:00",
+  "reviewer": "orca_session_id:777fcd7b-688f-46cc-b327-925a60251175"
+}

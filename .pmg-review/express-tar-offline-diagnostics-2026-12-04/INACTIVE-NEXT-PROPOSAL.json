@@ -1,0 +1,23 @@
+{
+  "selected": false,
+  "network_enabled_in_current_code": false,
+  "parser_acceptance_change_selected": false,
+  "purpose": "Recover exact format/field evidence for the already-consumed/unretained input, without claiming compatibility",
+  "new_http_request_requires_separate_selection": true,
+  "url": "https://registry.npmjs.org/@types/express/-/express-5.0.6.tgz",
+  "sri": "sha512-sKYVuV7Sv9fbPIt/442koC7+IIwK5olP1KWeD88e/idgoJqDm3JV/YUiPwkoKK92ylff2MGxSz1CSjsXelx0YA==",
+  "compressed_cap": 32768,
+  "outer_stream_cap": 65536,
+  "http_requests": 1,
+  "retry": false,
+  "redirect": false,
+  "credentials": false,
+  "next_gate": "Pin a future transport composition with fsynced verified-compressed checkpoint before parsing, measured outer checkpoint and terminal field identifiers; requalify budget and exact write set before any read",
+  "separately_proposed_output_change": {
+    "verified_raw_compressed_artifact_max_bytes": 32768,
+    "why": "Retain SRI-verified bytes before parser refusal so field/format analysis can continue offline without another read",
+    "authorized_now": false
+  },
+  "policy": "Keep the exact old strict NUL-padding, links/special/duplicate/path and cap acceptance rules. Any GNU/PAX/version/padding change is a separate policy review.",
+  "no_transitive_fetch_extraction_import_install_or_alias": true
+}

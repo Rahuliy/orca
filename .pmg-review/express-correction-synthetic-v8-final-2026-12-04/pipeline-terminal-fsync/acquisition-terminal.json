@@ -1,0 +1,71 @@
+{
+  "attempt_id": "f923d760-c1c9-4cd7-9453-c93961041861",
+  "binding": "3b2f91282c843fa232a3aea6681109c5092cf411e4ee821774c611b5b67fadec",
+  "ca_sha256": "9dae8d76e55cb08991f2b672d58999ea15560d910759c16b544f843bdffbb994",
+  "credentials": false,
+  "elapsed_seconds": 0.2143,
+  "final_budget": {
+    "cumulative": 35810165,
+    "free": 12554981376,
+    "own": 4077,
+    "prospective": 8192
+  },
+  "final_url": "https://registry.npmjs.org/@types/express/-/express-5.0.6.tgz",
+  "initial_budget": {
+    "cumulative": 35807088,
+    "free": 12555046912,
+    "own": 1000,
+    "prospective": 8192
+  },
+  "inspection": {
+    "durable_recovery": {
+      "relaunch_allowed": false,
+      "state": "unknown"
+    },
+    "test_driver_observation": {
+      "artifact_identity": {
+        "bytes": 214,
+        "dev": 16777233,
+        "ino": 185621479
+      },
+      "attempt_id": "047c308b-d6b8-4dab-aceb-32806c6b6416",
+      "compatibility_qualified": false,
+      "declarations": 1,
+      "entry_count": 2,
+      "input_sha256": "42d059e823a80e969b6afde4e47f79448cc634c0781014c81acfd95d6d0c7862",
+      "observed_compressed_bytes": 214,
+      "outer_length_observation": {
+        "admitted": true,
+        "cap": 65536,
+        "complete": true,
+        "produced_bytes": 10240
+      },
+      "parser_started": true,
+      "persistence_error": "OSError",
+      "phase": "legacy-parser",
+      "relaunch_allowed": false,
+      "state": "accepted-by-unchanged-policy",
+      "terminal_persisted": false
+    }
+  },
+  "method": "GET",
+  "network_deadline_seconds": 15,
+  "observed_compressed_bytes": 214,
+  "parent_attempt_id": "ad9fe063-f382-4124-89ff-f6f52f720800",
+  "parent_deadline_seconds": 20,
+  "pid": 87940,
+  "proxy": false,
+  "redirects": false,
+  "request_count": 1,
+  "retry_allowed": false,
+  "selected_sri": "sha512-V0fOQExXDXqpctCrz2AQpR610/zr6LqJEQXWKGxHxn1BbdoA40d2fREoJ0mnKKPIo03s8SOFlmEuoB+HfDgBLA==",
+  "source_sha256": {
+    "legacy_policy.py": "acd25a8fb7f82ae6ee6c134fb14b064b1e7261dee79d50e60e0ecaf9ca113ea5",
+    "parser.py": "582e0ec13306af1d9b5911b6d60ff857c9050c5cbfd97cea2dc918a9538cf1e9",
+    "transport.py": "f6b2e028875dd79bdc99afb597638fff1718bb867925be83e192b420152d4659"
+  },
+  "state": "HOLD",
+  "status": 200,
+  "url": "https://registry.npmjs.org/@types/express/-/express-5.0.6.tgz",
+  "utc": "2026-12-04T16:20:07.202222+00:00"
+}

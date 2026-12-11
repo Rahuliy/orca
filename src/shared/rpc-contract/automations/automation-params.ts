@@ -106,6 +106,7 @@ export const AutomationCreate = lazyZodSchema(() =>
   z
     .object({
       creationKey: OptionalString,
+      action: z.never().optional(),
       name: requiredString('Missing automation name'),
       prompt: requiredString('Missing automation prompt'),
       precheck: AutomationPrecheck,
@@ -144,6 +145,7 @@ export const AutomationCreate = lazyZodSchema(() =>
 export const AutomationUpdateFields = lazyZodSchema(() =>
   z
     .object({
+      action: z.never().optional(),
       name: OptionalString,
       prompt: OptionalString,
       precheck: AutomationPrecheck,

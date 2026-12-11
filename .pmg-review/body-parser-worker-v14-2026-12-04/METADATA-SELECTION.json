@@ -1,0 +1,28 @@
+{
+  "archives": false,
+  "attemptId": "54f5ee34-d286-4324-98e6-54d424dc7ffe",
+  "authority": "msg_cc1c1950854f; conditional metadata response only after offline splice checks",
+  "caSHA256": "9dae8d76e55cb08991f2b672d58999ea15560d910759c16b544f843bdffbb994",
+  "cacheIndexSHA256": "d1aa68861dd29a037fd1e2feb95aad6466dc27880994c968af7ad6809b096b9a",
+  "candidatePolicy": "First numeric stable declaration major2, minimum version, never dist-tags; rationale is actual four imported function types, observed runtime ^2.3.0, Node24/@typesNode24 and TS7.0.2; archive/API and full compatibility remain unproved.",
+  "cap": 262144,
+  "credentials": false,
+  "deadlineSeconds": 15,
+  "headers": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Gordon-PMG-body-parser-metadata"
+  },
+  "host": "registry.npmjs.org",
+  "localEvidenceSHA256": "36b04e4a73beca5ca43eae6506abdc7b30e73cd47867ad6b8099431cd56485fc",
+  "lockSHA256": "551b94377e5d78fc48634d12bfc62387fc9a7babe6c8e724cf4547a8a0d975f7",
+  "method": "GET",
+  "proxy": false,
+  "pythonSHA256": "5c5950c62eee5fd227a67e4bdfcde81c9add59799bba0949635f3d5ba9661c26",
+  "redirects": false,
+  "retries": false,
+  "socketTimeoutSeconds": 10,
+  "transitiveRequests": false,
+  "url": "https://registry.npmjs.org/@types%2fbody-parser",
+  "urlEvidence": "Reviewed prior official scoped metadata URL https://registry.npmjs.org/@types%2fexpress/5.0.6; selected body-parser name and no qualified local exact declaration version require the one package metadata path."
+}

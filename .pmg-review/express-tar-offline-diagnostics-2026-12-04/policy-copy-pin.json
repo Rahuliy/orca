@@ -1,0 +1,6 @@
+{
+  "original_source_sha256": "1cc87728c0ee8115b83723d8d6234f4b17ec2d879e7053d6b7e5c502fe9a44d0",
+  "unchanged_function_segment_sha256": "efe0b0a707f18f2a56d9cd50d00390be052ea6f56082a4df81be99a5d7703a75",
+  "offline_copy_sha256": "1b1e8cdf0bfd628eb51fd8dc40312e4d4f0d3e36bc0e1769f9dd5720be74afc0",
+  "acceptance_policy": "Unchanged original function bytes; no network entry or transport code copied"
+}

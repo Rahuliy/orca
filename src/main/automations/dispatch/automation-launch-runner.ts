@@ -19,6 +19,7 @@ import { parseWslDistroHold } from '../../../shared/remote-runtime/wsl-hosts/wsl
 import { AwakeDeadlineError, withinAwakeDeadline } from '../../power/awake-deadline'
 import { dispatchStep, precheckStep, type AutomationLaunchStep } from './automation-launch-steps'
 import { createAutomationLaunchGate } from '../launch/automation-launch-gate'
+import { pmgActionRefusal } from '../../../shared/automations/pmg-fixed-action'
 
 type RunTarget = Extract<AutomationRunTargetResult, { ok: true }>
 
@@ -67,6 +68,13 @@ export async function runAutomationLaunch<Target extends RunTarget>(
   ctx: AutomationLaunchContext<Target>
 ): Promise<AutomationRun> {
   const { automation, run, target } = ctx
+  if (Object.hasOwn(automation, 'action')) {
+    return ctx.transition({
+      status: 'skipped_unavailable',
+      workspaceId: automation.workspaceId,
+      error: pmgActionRefusal(automation.action)
+    }).run
+  }
   let dispatched = false
   // A late wake-up of a timed-out step finds the gate closed, so it never starts, sends or posts.
   const gate = createAutomationLaunchGate(() => dispatched || ctx.isDispatching())

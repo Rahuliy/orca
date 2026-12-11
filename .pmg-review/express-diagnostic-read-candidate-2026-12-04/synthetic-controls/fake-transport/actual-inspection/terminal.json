@@ -1,0 +1,28 @@
+{
+  "attempt_id": "68a95a29-5aa7-4d39-a236-3e9bba7e0b9b",
+  "diagnostic": {
+    "acceptance_policy_changed": false,
+    "code": "strict-padding-after-nul",
+    "field_id": "tar.name",
+    "field_length": 100,
+    "field_offset": 0,
+    "format_bytes_hex": "7573746172003030",
+    "format_id": "posix-ustar",
+    "header_offset": 0,
+    "nonzero_tail_relative_offset": 22,
+    "offending_absolute_byte_offset": 22,
+    "terminator_relative_offset": 20
+  },
+  "input_sha256": "f136a958c751c899ebedad1b331ebf74f9094819e23ca1d84d36678061506810",
+  "observed_compressed_bytes": 218,
+  "outer_length_observation": {
+    "admitted": true,
+    "cap": 65536,
+    "complete": true,
+    "produced_bytes": 10240
+  },
+  "parser_started": true,
+  "phase": "legacy-parser",
+  "relaunch_allowed": false,
+  "state": "HOLD"
+}

@@ -1,0 +1,1 @@
+export default { cacheDir: new URL("./vite-cache", import.meta.url).pathname, test: { include: ["src/main/automations/pmg-native-action.test.ts"], environment: "node", maxWorkers: 1, isolate: true }, resolve: { alias: { zod: "/Users/rahuliyer/Library/pnpm/store/v11/links/@/zod/4.6.7/4c9f15c99caaca8b83ba8ab68f247a75121c86fb7e498876ed36daccd0f3d3ce/node_modules/zod" } } };

@@ -1,0 +1,15 @@
+{
+  "attempt_id": "a5f86f3d-5885-4730-8771-2babe132232c",
+  "diagnostic": {
+    "code": "checkpoint-or-boundary-hold",
+    "error": "retained artifact already exists",
+    "error_type": "FileExistsError",
+    "phase": "verified-retention"
+  },
+  "input_sha256": "42d059e823a80e969b6afde4e47f79448cc634c0781014c81acfd95d6d0c7862",
+  "observed_compressed_bytes": 214,
+  "parser_started": false,
+  "phase": "verified-retention",
+  "relaunch_allowed": false,
+  "state": "HOLD"
+}

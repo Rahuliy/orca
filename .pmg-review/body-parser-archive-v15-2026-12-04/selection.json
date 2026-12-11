@@ -1,0 +1,23 @@
+{
+  "compressed_cap": 32768,
+  "credentials": false,
+  "execution_gate": "independent exact-source review and release before parent invocation",
+  "http_requests": 1,
+  "metadata_claims_not_measurements": {
+    "fileCount": 5,
+    "unpackedSize": 9546
+  },
+  "no_admission_extraction_import_alias_resolution_compiler": true,
+  "outer_stream_cap": 65536,
+  "package": "@types/body-parser",
+  "prefix_exceptions": false,
+  "proxy": false,
+  "purpose": "one package-specific in-memory archive diagnostic only",
+  "redirect": false,
+  "retry": false,
+  "selected": true,
+  "selection_authority": "msg_c0f9a2d795e6",
+  "sri": "sha512-2xqOfKcCjEVvPzOqRa3Db4+CzY45+urO0ib+EvtV5G8z2SRhjVsEI8C6fXZjd0gLEszk27Z3UTpSgTI5Nh5QTg==",
+  "url": "https://registry.npmjs.org/@types/body-parser/-/body-parser-2.2.0.tgz",
+  "version": "2.2.0"
+}

@@ -1,0 +1,26 @@
+{
+  "artifact_identity": {
+    "bytes": 97,
+    "dev": 16777233,
+    "ino": 185621382
+  },
+  "attempt_id": "ced0d97e-bc0d-4f6c-b6bf-ca2699d10928",
+  "diagnostic": {
+    "code": "checkpoint-or-boundary-hold",
+    "error": "outer decompression ceiling",
+    "error_type": "ValueError",
+    "phase": "bounded-decompression"
+  },
+  "input_sha256": "8b72e4745e296be78b2c667c026a848aa685e9be213efb856cd7d840d937c432",
+  "observed_compressed_bytes": 97,
+  "outer_length_observation": {
+    "admitted": false,
+    "cap": 65536,
+    "complete": true,
+    "produced_bytes": 65537
+  },
+  "parser_started": false,
+  "phase": "bounded-decompression",
+  "relaunch_allowed": false,
+  "state": "HOLD"
+}

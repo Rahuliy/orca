@@ -107,6 +107,12 @@ export function mergeAutomationUpdate(
   updates: AutomationUpdateInput,
   options?: AutomationUpdatePreconditions & { resolvedRepo?: Repo }
 ): Automation {
+  if (Object.hasOwn(updates, 'action')) {
+    throw new Error('PMG HOLD: fixed action authoring is unavailable on this host.')
+  }
+  if (Object.hasOwn(current, 'action')) {
+    throw new Error('PMG HOLD: fixed actions cannot be edited as agent automations.')
+  }
   const projectionContext = automationProjectionContext(
     operations.state,
     operations.storageAuthority,

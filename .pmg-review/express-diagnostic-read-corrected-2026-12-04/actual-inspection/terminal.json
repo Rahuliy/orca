@@ -1,0 +1,33 @@
+{
+  "artifact_identity": {
+    "bytes": 2645,
+    "dev": 16777233,
+    "ino": 185640084
+  },
+  "attempt_id": "5c70af2a-f338-4bb5-a0f2-6186375024b8",
+  "diagnostic": {
+    "acceptance_policy_changed": false,
+    "code": "strict-padding-after-nul",
+    "field_id": "ustar.name-prefix",
+    "field_length": 155,
+    "field_offset": 345,
+    "format_bytes_hex": "7573746172003030",
+    "format_id": "posix-ustar",
+    "header_offset": 0,
+    "nonzero_tail_relative_offset": 131,
+    "offending_absolute_byte_offset": 476,
+    "terminator_relative_offset": 0
+  },
+  "input_sha256": "c88bbca1dc366bb28fc6da3af746c14529c303f7eb13330705f92cb190c0e8bc",
+  "observed_compressed_bytes": 2645,
+  "outer_length_observation": {
+    "admitted": true,
+    "cap": 65536,
+    "complete": true,
+    "produced_bytes": 12288
+  },
+  "parser_started": true,
+  "phase": "legacy-parser",
+  "relaunch_allowed": false,
+  "state": "HOLD"
+}

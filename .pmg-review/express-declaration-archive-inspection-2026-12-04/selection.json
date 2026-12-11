@@ -1,0 +1,27 @@
+{
+  "authorized_now": false,
+  "stage": "One exact archive transfer and read-only outer/declaration inspection; no extraction, import, install or links",
+  "package": "@types/express",
+  "version": "5.0.6",
+  "version_basis": "Publisher lower-bound candidate; not lock-resolved or semantically qualified",
+  "source_metadata_sha256": "0ea6ed7e7de787e91ec96b985559a47fe251919b9238153132e00d4937fdb72e",
+  "url": "https://registry.npmjs.org/@types/express/-/express-5.0.6.tgz",
+  "integrity": "sha512-sKYVuV7Sv9fbPIt/442koC7+IIwK5olP1KWeD88e/idgoJqDm3JV/YUiPwkoKK92ylff2MGxSz1CSjsXelx0YA==",
+  "compressed_cap_bytes": 32768,
+  "outer_tar_stream_cap_bytes": 65536,
+  "reported_unpacked_bytes": 7576,
+  "reported_file_count": 5,
+  "redirects": false,
+  "retries": false,
+  "credentials": false,
+  "transitive_fetch": false,
+  "required_next_review": "Verify archive SRI and bounded entry/declaration metadata, then select exact local dependency versions from declared/import edges. No wildcard-to-latest resolution.",
+  "declared_dependencies": {
+    "@types/body-parser": "*",
+    "@types/serve-static": "^2",
+    "@types/express-serve-static-core": "^5.0.0"
+  },
+  "declared_peers": {},
+  "typeScriptVersion": "5.2",
+  "dependency_versions_selected": false
+}

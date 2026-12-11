@@ -1,0 +1,18 @@
+{
+  "attempt_id": "d1211118-c6f5-4cc0-a313-daf6f89ef713",
+  "compatibility_qualified": false,
+  "declarations": 1,
+  "entry_count": 2,
+  "input_sha256": "ebc930b75d88a08ce98d3c97a7b25c24ab5e08f418bfc58c355710b99ad9ee19",
+  "observed_compressed_bytes": 228,
+  "outer_length_observation": {
+    "admitted": true,
+    "cap": 65536,
+    "complete": true,
+    "produced_bytes": 10240
+  },
+  "parser_started": true,
+  "phase": "legacy-parser",
+  "relaunch_allowed": false,
+  "state": "accepted-by-unchanged-policy"
+}

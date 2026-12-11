@@ -1,0 +1,26 @@
+{
+  "python": {
+    "bytes": 102352,
+    "device": 16777233,
+    "inode": 3133182,
+    "path": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "realPath": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "sha256": "5c5950c62eee5fd227a67e4bdfcde81c9add59799bba0949635f3d5ba9661c26"
+  },
+  "tarfile": {
+    "bytes": 95981,
+    "device": 16777233,
+    "inode": 3135228,
+    "path": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/tarfile.py",
+    "realPath": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/tarfile.py",
+    "sha256": "650f45bb9286754f3cc1ecfc52efd569e5b3d6a61035be5ac06709a49954635f"
+  },
+  "zlib": {
+    "bytes": 170768,
+    "device": 16777233,
+    "inode": 3133455,
+    "path": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/zlib.cpython-39-darwin.so",
+    "realPath": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/lib-dynload/zlib.cpython-39-darwin.so",
+    "sha256": "e0e52f0cebf4cb204d862a01d617a5237b7bea088b2af868d3533dfd1f0912eb"
+  }
+}

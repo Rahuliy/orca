@@ -1,0 +1,16 @@
+{
+  "decision": "approved-one-retained-body-parser-diagnostic",
+  "diagnostic_invocation_id": "30a85443-71c3-4585-a3b0-95de7a8e1b74",
+  "evidence": "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v16-2026-12-04/ROOT-RETAINED-REVIEW.md",
+  "loader_sha256": "325f3ceb3866d805f40c600cc26c3c7770837dd28a302b9a760606ca4a758149",
+  "reviewer": "orca_session_id:777fcd7b-688f-46cc-b327-925a60251175",
+  "run_command_sha256": "3a347d025b380a6b6461de6f8c43a9709e0cdf9e872de96d948cfca3b033dbef",
+  "runtime_pins_sha256": "70f7ff66272eb2feefd824af9a27af937ab6f91baaadde5765eb82069c2af265",
+  "source_sha256": {
+    "closed-prefix.py": "be9aff5199771f66510f276bce413aeb43e270fdca84f6405da0b3095d1c637e",
+    "composition.py": "92a62f3114ea221dfc25c6b80425c9ddcb7840753500d47c144ba96505e5d208",
+    "declaration-observation.py": "877e12c1ed47ddaea6bcd7c10c9eb5db5ce99816c84586b3e3a5fe5b7001a5c3",
+    "preparation-budget.py": "b6c6e82feb2ca5d10100c520df3a84841856825a96c96b61c963967d4e62d9b1",
+    "strict-policy.py": "03a8e23d97d6d6e01579c5dff451a8ffe52aea1cc74a446a405dd1e3f7b7ef5a"
+  }
+}

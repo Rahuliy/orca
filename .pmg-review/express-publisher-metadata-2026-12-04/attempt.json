@@ -1,0 +1,29 @@
+{
+  "url": "https://registry.npmjs.org/@types%2fexpress/5.0.6",
+  "method": "GET",
+  "attempts": 1,
+  "response_cap": 65536,
+  "redirects": false,
+  "retries": false,
+  "credentials": false,
+  "proxy": false,
+  "alternate_registry": false,
+  "network_deadline_seconds": 15,
+  "parent_process_deadline_seconds": 20,
+  "utc": "2026-12-04T15:13:18.548098+00:00",
+  "pid": 77208,
+  "controller_sha256": "58c50c8ba395ab4472062df1f8dc0d28c44b91a77d53bd24c72a4e5677c9df5f",
+  "ca_path": "/private/etc/ssl/cert.pem",
+  "ca_sha256": "9dae8d76e55cb08991f2b672d58999ea15560d910759c16b544f843bdffbb994",
+  "state": "intent; unknown until receipt",
+  "initial_budget": {
+    "free_bytes": 11826393088,
+    "cumulative_bytes": 34155187,
+    "largest_bytes": 4693350,
+    "own_bytes": 13119,
+    "prospective_bytes": 8192,
+    "launch_threshold": 5375135956,
+    "cumulative_cap": 67108864,
+    "own_cap": 131072
+  }
+}

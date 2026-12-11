@@ -1,0 +1,42 @@
+{
+  "files": {
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-declaration-archive-inspection-2026-12-04/ENTRY.json": {
+      "bytes": 320,
+      "sha256": "e6f2dd6c937b67cfd58e0a88058709a09e18fefbd4bed7f7177170319067d833"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-declaration-archive-inspection-2026-12-04/FAILURE-INTERPRETATION.json": {
+      "bytes": 1256,
+      "sha256": "820f1bad279a0c94ceb84496d3ffe75bb5390bcd812a05e81bda131f8d449e57"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-declaration-archive-inspection-2026-12-04/RESULT.md": {
+      "bytes": 3635,
+      "sha256": "563f127f9cac1ef2faf61ee3f43bf55127879a71548eaafaf36fb863b9a37f81"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-declaration-archive-inspection-2026-12-04/attempt.json": {
+      "bytes": 743,
+      "sha256": "e5152103453782a850a8eba57c0ba23c95b5dfa6eac05972524e3a4b3bb65f08"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-declaration-archive-inspection-2026-12-04/inspect_once.py": {
+      "bytes": 10817,
+      "sha256": "1cc87728c0ee8115b83723d8d6234f4b17ec2d879e7053d6b7e5c502fe9a44d0"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-declaration-archive-inspection-2026-12-04/parser-checks.json": {
+      "bytes": 195,
+      "sha256": "410b8d557a8290f7ea21826fd3c9769330b61f41b8fc85142236c072a3d54dbb"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-declaration-archive-inspection-2026-12-04/parser_checks.py": {
+      "bytes": 3452,
+      "sha256": "450bc57a6fd2e455496ba68ebfa11fa332918b12adf678dc27a17e133d851b04"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-declaration-archive-inspection-2026-12-04/receipt.json": {
+      "bytes": 1155,
+      "sha256": "684ca79c1b834711ac8faa0c5c08340f8049f5b49e45e646edfddb7e18446ad2"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-declaration-archive-inspection-2026-12-04/selection.json": {
+      "bytes": 1257,
+      "sha256": "5a091634189ff7ff1b4154331afa87b67b105b8f7c6902dd710a18d57b0b39aa"
+    }
+  },
+  "publisher_files_preserved": 10,
+  "state": "ONE_GET_CONSUMED; TAR_PARSER_HOLD; NO_DECLARATION_EDGE_PROOF"
+}

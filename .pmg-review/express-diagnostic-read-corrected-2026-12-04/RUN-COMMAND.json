@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-I",
+    "-B",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-diagnostic-read-corrected-2026-12-04/bootstrap.py",
+    "transport",
+    "<verified-binding-sha256>"
+  ],
+  "parent_argv": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-I",
+    "-B",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-diagnostic-read-corrected-2026-12-04/bootstrap.py",
+    "parent"
+  ],
+  "cwd": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-diagnostic-read-corrected-2026-12-04",
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8"
+  },
+  "timeout_seconds": 20
+}

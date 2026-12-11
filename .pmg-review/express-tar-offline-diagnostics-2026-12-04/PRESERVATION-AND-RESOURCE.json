@@ -1,0 +1,13 @@
+{
+  "free": 11754262528,
+  "cumulative_pmg_bytes": 35017732,
+  "largest_file_bytes": 4693350,
+  "offline_stage_bytes_before_seal": 166431,
+  "protected_launch_threshold": 5375135956,
+  "cumulative_cap": 67108864,
+  "offline_stage_cap": 262144,
+  "network_requests": 0,
+  "actual_publisher_archive_or_declaration_bytes": false,
+  "failed_packet_files_preserved": 9,
+  "failed_packet_mismatches": []
+}

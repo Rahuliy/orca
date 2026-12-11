@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-I",
+    "-B",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/body-parser-retained-v16-2026-12-04/retained-loader.py"
+  ],
+  "cwd": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/body-parser-retained-v16-2026-12-04",
+  "deadline_seconds": 15,
+  "environment": {
+    "LANG": "C",
+    "PATH": "/usr/bin:/bin"
+  },
+  "input": {
+    "bytes": 3385,
+    "device": 16777233,
+    "inode": 185850112,
+    "path": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/body-parser-archive-v15-2026-12-04/actual-inspection/verified-input.tgz",
+    "sha256": "689567e54f2c09c2b3128c25a726b7e23c3fe54d94aa178a296ddf6ea1c68d20",
+    "sri": "sha512-2xqOfKcCjEVvPzOqRa3Db4+CzY45+urO0ib+EvtV5G8z2SRhjVsEI8C6fXZjd0gLEszk27Z3UTpSgTI5Nh5QTg=="
+  },
+  "invocation_id": "30a85443-71c3-4585-a3b0-95de7a8e1b74",
+  "operational_admission": false,
+  "output": "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v16-2026-12-04/actual-retained-diagnostic",
+  "selection": "msg_6e6af0313a1e",
+  "toolCaptureMax": 32768
+}

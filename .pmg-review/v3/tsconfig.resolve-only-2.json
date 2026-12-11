@@ -1,0 +1,68 @@
+{
+  "compilerOptions": {
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "customConditions": [
+      "orca-source"
+    ],
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "allowImportingTsExtensions": true,
+    "jsx": "react-jsx",
+    "types": [
+      "node"
+    ],
+    "lib": [
+      "ESNext",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "paths": {
+      "@renderer/*": [
+        "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/renderer/src/*"
+      ],
+      "@/*": [
+        "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/renderer/src/*"
+      ],
+      "hast": [
+        "/Users/rahuliyer/Library/pnpm/store/v11/links/@types/hast/3.0.4/5987dae544efe872611ba78ccd8a8c0bb6c20ebddb1bd5434f9172c78359bdb3/node_modules/@types/hast/index.d.ts"
+      ],
+      "mdast": [
+        "/Users/rahuliyer/Library/pnpm/store/v11/links/@types/mdast/4.0.4/9b192b6d6b22f899d93d332fecbec68511288b970e45270082c44a58071b0fad/node_modules/@types/mdast/index.d.ts"
+      ],
+      "unist": [
+        "/Users/rahuliyer/Library/pnpm/store/v11/links/@types/unist/3.0.3/e427addb34d44aa0624338ef4c2e66299991812a4a25b386c37b9dce1ec01a98/node_modules/@types/unist/index.d.ts"
+      ]
+    },
+    "incremental": false,
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false,
+    "inlineSourceMap": false,
+    "emitDeclarationOnly": false,
+    "typeRoots": [
+      "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/node_modules/@types"
+    ]
+  },
+  "files": [
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/dispatch/automation-launch-runner.ts",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/ownership/run-target-resolution.ts",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/pmg-native-action.test.ts",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/pmg-native-delivery.ts",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/pmg-owner-reply.ts",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/persistence/scheduling-automations/automation-definition-operations.ts",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/persistence/scheduling-automations/automation-definition-update.ts",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/runtime/rpc/methods/orchestration/messaging/reply-method.ts",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/automation-definition.ts",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/pmg-fixed-action.ts",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/rpc-contract/automations/automation-params.ts",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/persistence/scheduling-automations/automation-native-action-persistence.test.ts",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/types/build-constants.d.ts"
+  ]
+}

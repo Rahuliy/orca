@@ -1,0 +1,45 @@
+{
+  "attempt_id": "e464772f-c599-468f-8bdd-3c1d2ac38dde",
+  "binding": "0f34ddee03355e2dc4de8162f209b7b3f2ae636e8e8725d7f4af8f11179849d2",
+  "credentials": false,
+  "initial_budget": {
+    "candidateOwn": 105211,
+    "cumulative": 43977211,
+    "free": 10392686592,
+    "largest": 4693350,
+    "newSinceEntry": 1856545,
+    "prospective": 8192,
+    "standaloneReviews": [
+      "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-v10-root-review-2026-12-04.md",
+      "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-v10-stdio-independent-review-2026-12-04.md",
+      "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-v11-root-review-2026-12-04.md",
+      "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-v12-root-review-2026-12-04.md",
+      "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-v13-root-review-2026-12-04.md",
+      "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-v14-root-review-2026-12-04.md"
+    ],
+    "successor": 1856545
+  },
+  "method": "GET",
+  "network_deadline_seconds": 15,
+  "parent_attempt_id": "b183a1e1-29c4-4634-96a5-7964e9edbdcf",
+  "parent_deadline_seconds": 20,
+  "pid": 26918,
+  "proxy": false,
+  "redirects": false,
+  "request_count": 1,
+  "retry_allowed": false,
+  "selected_sri": "sha512-2xqOfKcCjEVvPzOqRa3Db4+CzY45+urO0ib+EvtV5G8z2SRhjVsEI8C6fXZjd0gLEszk27Z3UTpSgTI5Nh5QTg==",
+  "source_sha256": {
+    "capture.py": "2deacfa2232f4a352d4b3ece7d13c13065b328bd2a8612bd8103136c8684e889",
+    "declaration-observation.py": "2ae396a80230c56c84dec26d14ee35112ea4cf8d4a9cc3409b1e23d50042f9be",
+    "directory-publication.py": "8977135ec45b13e474ef7dbdd8c263375e0b0ae60ea092840eb535998717a52d",
+    "legacy_policy.py": "960017daff68184c84738cab31f20cfc39674f1b364c0574ad7dd3618730dac8",
+    "parser.py": "52a6547c3e86fa56628438fdce7e12715d5b2495731b1c89f9a2a56025622729",
+    "receipt-recorder.py": "0f6a7f6c78eec1ecee7708eb2c2566fd3992a776f3fd92407f6c6a093681be9f",
+    "stage-budget.py": "95aa51bfd249cf39f9b26729546b2c9b2a348532918c4a4d8156355e29cfb9eb",
+    "transport.py": "bdecd53c891d10cda94afcfb014a24de4fd1c081c080f1ff226ad5802f7ff678"
+  },
+  "state": "unknown",
+  "url": "https://registry.npmjs.org/@types/body-parser/-/body-parser-2.2.0.tgz",
+  "utc": "2026-12-04T20:21:52.483663+00:00"
+}

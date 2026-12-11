@@ -1,0 +1,396 @@
+{
+  "tests": 22,
+  "failures": 0,
+  "errors": 0,
+  "network": false,
+  "new_read_selected": false,
+  "acceptance_policy_changed": false,
+  "fixture_observations": [
+    {
+      "case": "fixture-00",
+      "legacy_accept": false,
+      "candidate_accept": false,
+      "phase": "compressed-verification",
+      "diagnostic": {
+        "code": "checkpoint-or-boundary-hold",
+        "phase": "compressed-verification",
+        "error_type": "ValueError",
+        "error": "compressed ceiling"
+      },
+      "durable_recovery": {
+        "state": "recorded-hold",
+        "relaunch_allowed": false,
+        "attempt_id": "4a93d984-9e4c-40ee-ade3-95a409a9e1f3"
+      }
+    },
+    {
+      "case": "fixture-01",
+      "legacy_accept": true,
+      "candidate_accept": false,
+      "phase": "compressed-checkpoint",
+      "diagnostic": {
+        "code": "checkpoint-or-boundary-hold",
+        "phase": "compressed-checkpoint",
+        "error_type": "OSError",
+        "error": "synthetic receipt persistence failure: verified-compressed.json"
+      },
+      "durable_recovery": {
+        "state": "recorded-hold",
+        "relaunch_allowed": false,
+        "attempt_id": "a79207ae-00de-440b-8e54-6ea0a7bb3a47"
+      }
+    },
+    {
+      "case": "fixture-02",
+      "legacy_accept": true,
+      "candidate_accept": true,
+      "phase": "legacy-parser",
+      "diagnostic": null,
+      "durable_recovery": {
+        "state": "recorded-parser-result",
+        "relaunch_allowed": false,
+        "attempt_id": "c756745b-720f-4210-a8a2-ee456a63f6cc"
+      }
+    },
+    {
+      "case": "fixture-03",
+      "legacy_accept": false,
+      "candidate_accept": false,
+      "phase": "legacy-parser",
+      "diagnostic": {
+        "code": "legacy-policy-refusal",
+        "format_id": "not-located",
+        "field_id": "not-located",
+        "header_offset": null,
+        "field_offset": null,
+        "field_length": null,
+        "legacy_error_type": "ValueError",
+        "legacy_error": "duplicate TAR entry",
+        "acceptance_policy_changed": false
+      },
+      "durable_recovery": {
+        "state": "recorded-hold",
+        "relaunch_allowed": false,
+        "attempt_id": "17dff999-292c-4da9-ad27-504006194947"
+      }
+    },
+    {
+      "case": "fixture-04",
+      "legacy_accept": false,
+      "candidate_accept": false,
+      "phase": "legacy-parser",
+      "diagnostic": {
+        "code": "legacy-policy-refusal",
+        "format_id": "not-located",
+        "field_id": "not-located",
+        "header_offset": null,
+        "field_offset": null,
+        "field_length": null,
+        "legacy_error_type": "ValueError",
+        "legacy_error": "path escape or unexpected package root",
+        "acceptance_policy_changed": false
+      },
+      "durable_recovery": {
+        "state": "recorded-hold",
+        "relaunch_allowed": false,
+        "attempt_id": "01c0e4a5-d2ee-4bb4-8d57-961bdad75347"
+      }
+    },
+    {
+      "case": "fixture-05",
+      "legacy_accept": false,
+      "candidate_accept": false,
+      "phase": "legacy-parser",
+      "diagnostic": {
+        "code": "link-special-or-extended",
+        "format_id": "gnu",
+        "field_id": "tar.entry-type",
+        "header_offset": 2048,
+        "field_offset": 2204,
+        "field_length": 1,
+        "format_bytes_hex": "7573746172202000",
+        "acceptance_policy_changed": false
+      },
+      "durable_recovery": {
+        "state": "recorded-hold",
+        "relaunch_allowed": false,
+        "attempt_id": "e7c2ce73-b01a-416c-85c9-8a0a3a9f7a34"
+      }
+    },
+    {
+      "case": "fixture-06",
+      "legacy_accept": false,
+      "candidate_accept": false,
+      "phase": "legacy-parser",
+      "diagnostic": {
+        "code": "strict-padding-after-nul",
+        "format_id": "gnu",
+        "field_id": "gnu-extension-in-legacy-prefix-view",
+        "header_offset": 0,
+        "field_offset": 345,
+        "field_length": 155,
+        "format_bytes_hex": "7573746172202000",
+        "acceptance_policy_changed": false,
+        "terminator_relative_offset": 0,
+        "nonzero_tail_relative_offset": 1,
+        "offending_absolute_byte_offset": 346
+      },
+      "durable_recovery": {
+        "state": "recorded-hold",
+        "relaunch_allowed": false,
+        "attempt_id": "ad9e4872-aec0-43e1-9f8d-e4783a9a147e"
+      }
+    },
+    {
+      "case": "fixture-07",
+      "legacy_accept": true,
+      "candidate_accept": true,
+      "phase": "legacy-parser",
+      "diagnostic": null,
+      "durable_recovery": {
+        "state": "recorded-parser-result",
+        "relaunch_allowed": false,
+        "attempt_id": "07018f16-0fe3-43ab-b1f6-5c7a1609538c"
+      }
+    },
+    {
+      "case": "fixture-08",
+      "legacy_accept": true,
+      "candidate_accept": false,
+      "phase": "intent",
+      "diagnostic": {
+        "code": "checkpoint-or-boundary-hold",
+        "phase": "intent",
+        "error_type": "OSError",
+        "error": "synthetic receipt persistence failure: intent.json"
+      },
+      "durable_recovery": {
+        "state": "unknown",
+        "relaunch_allowed": false
+      }
+    },
+    {
+      "case": "fixture-09",
+      "legacy_accept": false,
+      "candidate_accept": false,
+      "phase": "legacy-parser",
+      "diagnostic": {
+        "code": "strict-padding-after-nul",
+        "format_id": "posix-ustar",
+        "field_id": "tar.link-name",
+        "header_offset": 0,
+        "field_offset": 157,
+        "field_length": 100,
+        "format_bytes_hex": "7573746172003030",
+        "acceptance_policy_changed": false,
+        "terminator_relative_offset": 0,
+        "nonzero_tail_relative_offset": 1,
+        "offending_absolute_byte_offset": 158
+      },
+      "durable_recovery": {
+        "state": "recorded-hold",
+        "relaunch_allowed": false,
+        "attempt_id": "76119b53-9ad5-4467-9dcd-223de2d31565"
+      }
+    },
+    {
+      "case": "fixture-10",
+      "legacy_accept": false,
+      "candidate_accept": false,
+      "phase": "legacy-parser",
+      "diagnostic": {
+        "code": "link-special-or-extended",
+        "format_id": "posix-ustar",
+        "field_id": "tar.entry-type",
+        "header_offset": 2048,
+        "field_offset": 2204,
+        "field_length": 1,
+        "format_bytes_hex": "7573746172003030",
+        "acceptance_policy_changed": false
+      },
+      "durable_recovery": {
+        "state": "recorded-hold",
+        "relaunch_allowed": false,
+        "attempt_id": "4ef82b0c-fe4d-49c5-89f1-a04de4f502c5"
+      }
+    },
+    {
+      "case": "fixture-12",
+      "legacy_accept": false,
+      "candidate_accept": false,
+      "phase": "legacy-parser",
+      "diagnostic": {
+        "code": "strict-padding-after-nul",
+        "format_id": "posix-ustar",
+        "field_id": "tar.name",
+        "header_offset": 0,
+        "field_offset": 0,
+        "field_length": 100,
+        "format_bytes_hex": "7573746172003030",
+        "acceptance_policy_changed": false,
+        "terminator_relative_offset": 20,
+        "nonzero_tail_relative_offset": 22,
+        "offending_absolute_byte_offset": 22
+      },
+      "durable_recovery": {
+        "state": "recorded-hold",
+        "relaunch_allowed": false,
+        "attempt_id": "47f4732b-091e-4ac5-93cd-e19b1500b007"
+      }
+    },
+    {
+      "case": "fixture-13",
+      "legacy_accept": false,
+      "candidate_accept": false,
+      "phase": "bounded-decompression",
+      "diagnostic": {
+        "code": "checkpoint-or-boundary-hold",
+        "phase": "bounded-decompression",
+        "error_type": "ValueError",
+        "error": "outer decompression ceiling"
+      },
+      "durable_recovery": {
+        "state": "recorded-hold",
+        "relaunch_allowed": false,
+        "attempt_id": "6682ab9a-91a2-47b3-8617-e36e3ae27a23"
+      }
+    },
+    {
+      "case": "fixture-14",
+      "legacy_accept": true,
+      "candidate_accept": false,
+      "phase": "outer-checkpoint",
+      "diagnostic": {
+        "code": "checkpoint-or-boundary-hold",
+        "phase": "outer-checkpoint",
+        "error_type": "OSError",
+        "error": "synthetic receipt persistence failure: outer-length.json"
+      },
+      "durable_recovery": {
+        "state": "recorded-hold",
+        "relaunch_allowed": false,
+        "attempt_id": "58f17f7c-0f07-4f86-8da4-1ec27db3f269"
+      }
+    },
+    {
+      "case": "fixture-15",
+      "legacy_accept": false,
+      "candidate_accept": false,
+      "phase": "legacy-parser",
+      "diagnostic": {
+        "code": "link-special-or-extended",
+        "format_id": "posix-ustar",
+        "field_id": "tar.entry-type",
+        "header_offset": 0,
+        "field_offset": 156,
+        "field_length": 1,
+        "format_bytes_hex": "7573746172003030",
+        "acceptance_policy_changed": false
+      },
+      "durable_recovery": {
+        "state": "recorded-hold",
+        "relaunch_allowed": false,
+        "attempt_id": "1772a0ef-54ba-46a1-acc8-5507c88fb188"
+      }
+    },
+    {
+      "case": "fixture-16",
+      "legacy_accept": true,
+      "candidate_accept": true,
+      "phase": "legacy-parser",
+      "diagnostic": null,
+      "durable_recovery": {
+        "state": "unknown",
+        "relaunch_allowed": false
+      }
+    },
+    {
+      "case": "fixture-17",
+      "legacy_accept": false,
+      "candidate_accept": false,
+      "phase": "legacy-parser",
+      "diagnostic": {
+        "code": "unsupported-format",
+        "format_id": "unsupported",
+        "field_id": "tar.format",
+        "header_offset": 0,
+        "field_offset": 257,
+        "field_length": 8,
+        "format_bytes_hex": "6f74686572213030",
+        "acceptance_policy_changed": false
+      },
+      "durable_recovery": {
+        "state": "recorded-hold",
+        "relaunch_allowed": false,
+        "attempt_id": "34d504c8-02a3-4547-bb34-bab365fe57ea"
+      }
+    },
+    {
+      "case": "fixture-18",
+      "legacy_accept": true,
+      "candidate_accept": true,
+      "phase": "legacy-parser",
+      "diagnostic": null,
+      "durable_recovery": {
+        "state": "recorded-parser-result",
+        "relaunch_allowed": false,
+        "attempt_id": "620b70f1-6131-446f-a3b5-ccc17f550bed"
+      }
+    },
+    {
+      "case": "fixture-19",
+      "legacy_accept": false,
+      "candidate_accept": false,
+      "phase": "legacy-parser",
+      "diagnostic": {
+        "code": "strict-padding-after-nul",
+        "format_id": "posix-ustar",
+        "field_id": "ustar.name-prefix",
+        "header_offset": 0,
+        "field_offset": 345,
+        "field_length": 155,
+        "format_bytes_hex": "7573746172003030",
+        "acceptance_policy_changed": false,
+        "terminator_relative_offset": 0,
+        "nonzero_tail_relative_offset": 1,
+        "offending_absolute_byte_offset": 346
+      },
+      "durable_recovery": {
+        "state": "recorded-hold",
+        "relaunch_allowed": false,
+        "attempt_id": "e6abdcbb-fd31-40d7-84f2-50cddb84459c"
+      }
+    },
+    {
+      "case": "fixture-20",
+      "legacy_accept": true,
+      "candidate_accept": true,
+      "phase": "legacy-parser",
+      "diagnostic": null,
+      "durable_recovery": {
+        "state": "recorded-parser-result",
+        "relaunch_allowed": false,
+        "attempt_id": "3043eeac-2449-4a28-8966-2d534692b02d"
+      }
+    },
+    {
+      "case": "fixture-21",
+      "legacy_accept": false,
+      "candidate_accept": false,
+      "phase": "compressed-verification",
+      "diagnostic": {
+        "code": "checkpoint-or-boundary-hold",
+        "phase": "compressed-verification",
+        "error_type": "ValueError",
+        "error": "SRI mismatch before parsing"
+      },
+      "durable_recovery": {
+        "state": "recorded-hold",
+        "relaunch_allowed": false,
+        "attempt_id": "580bba48-ef0a-4bb3-bd1b-29a34ad4ed54"
+      }
+    }
+  ],
+  "diagnostics_sha256": "09665d2c4f9d0aacaa35c530f704feeda3e99f0a766a08499260dbd5b8907d84",
+  "legacy_copy_sha256": "1b1e8cdf0bfd628eb51fd8dc40312e4d4f0d3e36bc0e1769f9dd5720be74afc0"
+}

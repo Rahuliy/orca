@@ -1,0 +1,8 @@
+{
+  "attempt_id": "db123c25-c87b-4d66-80d2-4927174aa9ae",
+  "input_sha256": "b9a2f767bf373709330442ba4cdb13be5f2904d5b53d1029bdfb20d7454365cb",
+  "network_enabled": false,
+  "new_read_selected": false,
+  "relaunch_allowed": false,
+  "state": "unknown until terminal"
+}

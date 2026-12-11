@@ -1,0 +1,15 @@
+{
+  "process_exit": 1,
+  "reaped_by_parent_subprocess_run": true,
+  "network_attempts": 1,
+  "fallback_or_retry": false,
+  "raw_archive_retained": false,
+  "inspection_json_exists": false,
+  "archive_tgz_exists": false,
+  "actual_declaration_edges_observed": false,
+  "sri_checkpoint": "Source-qualified control flow: verify_and_inspect compares SHA512 before decompression/TAR parsing; reaching the recorded text-field error requires that comparison to pass. No separately persisted measured archive digest checkpoint or raw bytes survived the parser failure.",
+  "outer_cap_checkpoint": "Source-qualified control flow only: TAR parsing begins after bounded gzip and outer size checks; exact outer byte count was not persisted on failure.",
+  "error_field_identity": "not retained; name/prefix/link field text() calls share this error label",
+  "interpretation": "Controller refused nonzero bytes after NUL. This is not proof that the publisher TAR is malicious or malformed; the strict parser compatibility boundary remains unresolved.",
+  "smallest_next_step": "Offline parser review and regression cases plus durable pre-parse digest/field diagnostics. No further network read or relaxed parser is selected; original one-read allowance is consumed."
+}

@@ -1,0 +1,10 @@
+import types,json,os
+from pathlib import Path
+P=Path('/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v20-2026-12-04');B=Path('/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/metadata-ingress-v20-2026-12-04');source=(B/'test-cli.py').read_text();prefix=source[:source.index('for case in [')];start=prefix.index('root=P/');end=prefix.index('results=[]');prefix=prefix[:start]+"root=P/'synthetic-cli';fixture=root/'entry/ingress.py'\n"+prefix[end:];m=types.ModuleType('caller');m.__dict__['__file__']=str(B/'test-cli.py');exec(compile(prefix,str(B/'test-cli.py'),'exec'),m.__dict__);results=[]
+for case,key,wanted,step in [('ok','configSHA256','0'*64,'C10-config-schema'),('crash','entrySHA256','0'*64,'A20-authority')]:
+ p=m.prepare(case);path=p/'execution-selection.json';before=path.read_bytes();m.save(p/'synthetic-selection-before-fault.json',json.loads(before));gate=json.loads(before);gate[key]=wanted;value=json.dumps(gate).encode();fd=os.open(path,os.O_WRONLY|os.O_TRUNC|os.O_NOFOLLOW)
+ try:os.write(fd,value);os.fsync(fd)
+ finally:os.close(fd)
+ receipt,result=m.launch(case,p);assert result['step']==step and result['state']=='unknown' and not (p/'fake-request.json').exists();results.append(dict(case=key,passed=True,step=step,code=result['error']['code']))
+p=m.prepare('escape');receipt,result=m.launch('escape',p);assert result['step']=='C10-config-schema' and result['error']['code']=='CONFIG_SCHEMA' and not (P/'metadata-actual').exists() and not (p/'fake-request.json').exists();results.append(dict(case='fixture-config-cannot-select-production',passed=True,step=result['step']))
+print(json.dumps(dict(passed=True,count=len(results),cases=results,productionEntryNeverInvoked=True,realHTTPCalls=0,scope='New unspent private synthetic cases via same original direct SDK caller; fake gate mutations are retained and occur before first test invocation, never a production gate or claim. No environment normalization or dependent transport test.')))

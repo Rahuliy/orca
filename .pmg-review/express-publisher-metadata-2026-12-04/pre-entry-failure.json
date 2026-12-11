@@ -1,0 +1,9 @@
+{
+  "state": "pre-entry reservation arithmetic failure",
+  "process_exit": 1,
+  "network_requests": 0,
+  "attempt_file_absent": true,
+  "response_file_absent": true,
+  "original_controller_sha256": "793178ad39a29764f59f7fa179b28ef49c4ba52ac0e8c4b093bc591286323e07",
+  "reason": "budget(STAGE_CAP) added the whole stage ceiling to already retained source bytes; no network statement reached"
+}

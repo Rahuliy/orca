@@ -1,0 +1,83 @@
+{
+  "argv": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/stdio-policy.sb",
+    "/usr/local/bin/node",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/stdio-observer.cjs"
+  ],
+  "bounds": {
+    "journalBytes": 32768,
+    "observationSeconds": 8,
+    "retainedCaptureBytes": 8192,
+    "streamStopBytes": 131072
+  },
+  "countingRoots": [
+    "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-2026-12-04",
+    "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-correction-2026-12-04",
+    "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v3-2026-12-04",
+    "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v4-2026-12-04",
+    "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v5-2026-12-04",
+    "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v6-2026-12-04",
+    "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v7-2026-12-04",
+    "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v8-2026-12-04",
+    "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v9-2026-12-04",
+    "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v10-2026-12-04",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review"
+  ],
+  "cwd": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action",
+  "environment": {
+    "HOME": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-home",
+    "LANG": "C",
+    "ORCA_BACKGROUND_LAUNCH": "1",
+    "PATH": "/usr/bin:/bin",
+    "TEMP": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-tmp",
+    "TMP": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-tmp",
+    "TMPDIR": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-tmp",
+    "XDG_CACHE_HOME": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-home",
+    "XDG_CONFIG_HOME": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-home",
+    "XDG_DATA_HOME": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-home"
+  },
+  "inheritedChildLimits": {
+    "RLIMIT_CORE": [
+      0,
+      0
+    ],
+    "RLIMIT_FSIZE": [
+      2097152,
+      2097152
+    ]
+  },
+  "policyMeaning": "Identical v6 restrictions, only single owned writable literal relocated. Python outer recorder is not Seatbelt-confined; child Node tree is. This is tooling preparation, no runtime PMG isolation.",
+  "selectedChildArgv": [
+    "/usr/local/bin/node",
+    "-e",
+    "setTimeout(() => process.exit(78), 1000).unref(); process.stdout.write('PMG-STDIO-OK\\n')"
+  ],
+  "status": "INACTIVE; independent review and separate execution selection required",
+  "supervisorArgv": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-I",
+    "-B",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/stdio-supervisor.py"
+  ],
+  "supervisorEnvironment": {
+    "HOME": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-home",
+    "LANG": "C",
+    "ORCA_BACKGROUND_LAUNCH": "1",
+    "PATH": "/usr/bin:/bin",
+    "TEMP": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-tmp",
+    "TMP": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-tmp",
+    "TMPDIR": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-tmp",
+    "XDG_CACHE_HOME": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-home",
+    "XDG_CONFIG_HOME": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-home",
+    "XDG_DATA_HOME": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-home"
+  },
+  "writeSet": [
+    {
+      "maxBytes": 32768,
+      "operation": "exclusive no-follow create; two fixed 16KiB slots; no other selected runtime files",
+      "path": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/state/step-journal.bin"
+    }
+  ]
+}

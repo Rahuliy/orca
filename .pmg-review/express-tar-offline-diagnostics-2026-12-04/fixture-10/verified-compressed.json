@@ -1,0 +1,9 @@
+{
+  "attempt_id": "4ef82b0c-fe4d-49c5-89f1-a04de4f502c5",
+  "compressed_cap": 32768,
+  "input_sha256": "7d67e100f70469180ddec2dba15b182c3215164d183dd5f9e1d8a86df4ff187b",
+  "measured_compressed_bytes": 256,
+  "measured_sha256": "7d67e100f70469180ddec2dba15b182c3215164d183dd5f9e1d8a86df4ff187b",
+  "measured_sri": "sha512-iNnran15miX1olIWo0ie9L/NTFYq3DbazXvSLmeE1/b8pJVbH3ZXcuJ4zhq61aaR8z4OFdDA++CoE8bdT1EjNQ==",
+  "sri_matched": true
+}

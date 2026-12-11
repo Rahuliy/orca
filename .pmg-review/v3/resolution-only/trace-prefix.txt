@@ -1,0 +1,427 @@
+======== Resolving module '../../../shared/automations/automation-definition' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/dispatch/automation-launch-runner.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/automation-definition', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/automation-definition.ts' exists - use it as a name resolution result.
+======== Module name '../../../shared/automations/automation-definition' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/automation-definition.ts'. ========
+======== Resolving module '../../../shared/automations/history/automation-run' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/dispatch/automation-launch-runner.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/history/automation-run', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/history/automation-run.ts' exists - use it as a name resolution result.
+======== Module name '../../../shared/automations/history/automation-run' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/history/automation-run.ts'. ========
+======== Resolving module '../../../shared/automations/launch/automation-precheck' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/dispatch/automation-launch-runner.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/launch/automation-precheck', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/launch/automation-precheck.ts' exists - use it as a name resolution result.
+======== Module name '../../../shared/automations/launch/automation-precheck' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/launch/automation-precheck.ts'. ========
+======== Resolving module '../launch/automation-launch' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/dispatch/automation-launch-runner.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/launch/automation-launch', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/launch/automation-launch.ts' exists - use it as a name resolution result.
+======== Module name '../launch/automation-launch' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/launch/automation-launch.ts'. ========
+======== Resolving module '../launch/automation-launch' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/dispatch/automation-launch-runner.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/launch/automation-launch', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/launch/automation-launch.ts' exists - use it as a name resolution result.
+======== Module name '../launch/automation-launch' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/launch/automation-launch.ts'. ========
+======== Resolving module '../ownership/run-target-resolution' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/dispatch/automation-launch-runner.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/ownership/run-target-resolution', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/ownership/run-target-resolution.ts' exists - use it as a name resolution result.
+======== Module name '../ownership/run-target-resolution' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/ownership/run-target-resolution.ts'. ========
+======== Resolving module '../../../shared/automations/history/automation-run-failure-copy' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/dispatch/automation-launch-runner.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/history/automation-run-failure-copy', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/history/automation-run-failure-copy.ts' exists - use it as a name resolution result.
+======== Module name '../../../shared/automations/history/automation-run-failure-copy' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/history/automation-run-failure-copy.ts'. ========
+======== Resolving module '../../../shared/remote-runtime/wsl-hosts/wsl-distro-stopped-hold' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/dispatch/automation-launch-runner.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/remote-runtime/wsl-hosts/wsl-distro-stopped-hold', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/remote-runtime/wsl-hosts/wsl-distro-stopped-hold.ts' exists - use it as a name resolution result.
+======== Module name '../../../shared/remote-runtime/wsl-hosts/wsl-distro-stopped-hold' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/remote-runtime/wsl-hosts/wsl-distro-stopped-hold.ts'. ========
+======== Resolving module '../../power/awake-deadline' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/dispatch/automation-launch-runner.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/power/awake-deadline', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/power/awake-deadline.ts' exists - use it as a name resolution result.
+======== Module name '../../power/awake-deadline' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/power/awake-deadline.ts'. ========
+======== Resolving module './automation-launch-steps' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/dispatch/automation-launch-runner.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/dispatch/automation-launch-steps', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/dispatch/automation-launch-steps.ts' exists - use it as a name resolution result.
+======== Module name './automation-launch-steps' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/dispatch/automation-launch-steps.ts'. ========
+======== Resolving module '../launch/automation-launch-gate' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/dispatch/automation-launch-runner.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/launch/automation-launch-gate', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/launch/automation-launch-gate.ts' exists - use it as a name resolution result.
+======== Module name '../launch/automation-launch-gate' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/launch/automation-launch-gate.ts'. ========
+======== Resolving module '../../../shared/automations/pmg-fixed-action' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/main/automations/dispatch/automation-launch-runner.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/pmg-fixed-action', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/pmg-fixed-action.ts' exists - use it as a name resolution result.
+======== Module name '../../../shared/automations/pmg-fixed-action' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/pmg-fixed-action.ts'. ========
+======== Resolving module '../agent-launch/catalog/tui-agent' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/automation-definition.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/catalog/tui-agent', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/catalog/tui-agent.ts' exists - use it as a name resolution result.
+======== Module name '../agent-launch/catalog/tui-agent' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/catalog/tui-agent.ts'. ========
+======== Resolving module '../worktree/create-types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/automation-definition.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/create-types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/create-types.ts' exists - use it as a name resolution result.
+======== Module name '../worktree/create-types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/create-types.ts'. ========
+======== Resolving module '../work-items/task-source-context' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/automation-definition.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/work-items/task-source-context', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/work-items/task-source-context.ts' exists - use it as a name resolution result.
+======== Module name '../work-items/task-source-context' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/work-items/task-source-context.ts'. ========
+======== Resolving module './launch/automation-launch-types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/automation-definition.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/launch/automation-launch-types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/launch/automation-launch-types.ts' exists - use it as a name resolution result.
+======== Module name './launch/automation-launch-types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/launch/automation-launch-types.ts'. ========
+======== Resolving module '../automation-event-triggers' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/automation-definition.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automation-event-triggers', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automation-event-triggers.ts' exists - use it as a name resolution result.
+======== Module name '../automation-event-triggers' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automation-event-triggers.ts'. ========
+======== Resolving module '../automation-bot-target' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/automation-definition.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automation-bot-target', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automation-bot-target.ts' exists - use it as a name resolution result.
+======== Module name '../automation-bot-target' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automation-bot-target.ts'. ========
+======== Resolving module '../automation-once' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/automation-definition.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automation-once', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automation-once.ts' exists - use it as a name resolution result.
+======== Module name '../automation-once' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automation-once.ts'. ========
+======== Resolving module './pmg-fixed-action' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/automation-definition.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/pmg-fixed-action', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/pmg-fixed-action.ts' exists - use it as a name resolution result.
+======== Module name './pmg-fixed-action' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/pmg-fixed-action.ts'. ========
+======== Resolving module '../automation-bot-target' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automations/automation-definition.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automation-bot-target', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automation-bot-target.ts' exists - use it as a name resolution result.
+======== Module name '../automation-bot-target' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/automation-bot-target.ts'. ========
+======== Resolving module './catalog/catalog-version' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/create-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/catalog/catalog-version', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/catalog/catalog-version.ts' exists - use it as a name resolution result.
+======== Module name './catalog/catalog-version' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/catalog/catalog-version.ts'. ========
+======== Resolving module '../execution-host/execution-host' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/create-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/execution-host/execution-host', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/execution-host/execution-host.ts' exists - use it as a name resolution result.
+======== Module name '../execution-host/execution-host' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/execution-host/execution-host.ts'. ========
+======== Resolving module './removal/archive-hook-removal-gate' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/create-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/removal/archive-hook-removal-gate', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/removal/archive-hook-removal-gate.ts' exists - use it as a name resolution result.
+======== Module name './removal/archive-hook-removal-gate' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/removal/archive-hook-removal-gate.ts'. ========
+======== Resolving module '../workspace/creation/workspace-source' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/create-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/workspace/creation/workspace-source', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/workspace/creation/workspace-source.ts' exists - use it as a name resolution result.
+======== Module name '../workspace/creation/workspace-source' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/workspace/creation/workspace-source.ts'. ========
+======== Resolving module '../work-items/task-source-context' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/create-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/work-items/task-source-context', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/work-items/task-source-context.ts' exists - use it as a name resolution result.
+======== Module name '../work-items/task-source-context' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/work-items/task-source-context.ts'. ========
+======== Resolving module '../workspace/identity/workspace-scope' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/create-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/workspace/identity/workspace-scope', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/workspace/identity/workspace-scope.ts' exists - use it as a name resolution result.
+======== Module name '../workspace/identity/workspace-scope' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/workspace/identity/workspace-scope.ts'. ========
+======== Resolving module '../agent-launch/catalog/tui-agent' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/create-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/catalog/tui-agent', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/catalog/tui-agent.ts' exists - use it as a name resolution result.
+======== Module name '../agent-launch/catalog/tui-agent' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/catalog/tui-agent.ts'. ========
+======== Resolving module './types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/create-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/types.ts' exists - use it as a name resolution result.
+======== Module name './types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/types.ts'. ========
+======== Resolving module './lineage-types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/create-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/lineage-types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/lineage-types.ts' exists - use it as a name resolution result.
+======== Module name './lineage-types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/lineage-types.ts'. ========
+======== Resolving module './creation/launch-types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/create-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/creation/launch-types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/creation/launch-types.ts' exists - use it as a name resolution result.
+======== Module name './creation/launch-types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/creation/launch-types.ts'. ========
+======== Resolving module './creation/create-timing-vocabulary' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/create-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/creation/create-timing-vocabulary', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/creation/create-timing-vocabulary.ts' exists - use it as a name resolution result.
+======== Module name './creation/create-timing-vocabulary' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/creation/create-timing-vocabulary.ts'. ========
+======== Resolving module './base-refs/base-ref-drift-types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/create-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/base-refs/base-ref-drift-types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/base-refs/base-ref-drift-types.ts' exists - use it as a name resolution result.
+======== Module name './base-refs/base-ref-drift-types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/base-refs/base-ref-drift-types.ts'. ========
+======== Resolving module '../settings/global-settings-types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/execution-host/execution-host.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts' exists - use it as a name resolution result.
+======== Module name '../settings/global-settings-types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+======== Resolving module '../repository/repo-types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/execution-host/execution-host.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/repository/repo-types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/repository/repo-types.ts' exists - use it as a name resolution result.
+======== Module name '../repository/repo-types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/repository/repo-types.ts'. ========
+======== Resolving module '../worktree/types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/execution-host/execution-host.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/types.ts' exists - use it as a name resolution result.
+======== Module name '../worktree/types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/types.ts'. ========
+======== Resolving module '../agent-launch/choices/agent-launch-choices' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/choices/agent-launch-choices', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/choices/agent-launch-choices.ts' exists - use it as a name resolution result.
+======== Module name '../agent-launch/choices/agent-launch-choices' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/choices/agent-launch-choices.ts'. ========
+======== Resolving module '../telemetry/telemetry-settings-types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/telemetry/telemetry-settings-types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/telemetry/telemetry-settings-types.ts' exists - use it as a name resolution result.
+======== Module name '../telemetry/telemetry-settings-types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/telemetry/telemetry-settings-types.ts'. ========
+======== Resolving module '../browser/profiles/browser-profile-scope' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/browser/profiles/browser-profile-scope', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/browser/profiles/browser-profile-scope.ts' exists - use it as a name resolution result.
+======== Module name '../browser/profiles/browser-profile-scope' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/browser/profiles/browser-profile-scope.ts'. ========
+======== Resolving module './global-settings-base' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-base', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-base.ts' exists - use it as a name resolution result.
+======== Module name './global-settings-base' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-base.ts'. ========
+======== Resolving module '../execution-host/execution-host' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/execution-host/execution-host', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/execution-host/execution-host.ts' exists - use it as a name resolution result.
+======== Module name '../execution-host/execution-host' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/execution-host/execution-host.ts'. ========
+======== Resolving module '../worktree/paths/orca-workspace-layout' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/paths/orca-workspace-layout', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/paths/orca-workspace-layout.ts' exists - use it as a name resolution result.
+======== Module name '../worktree/paths/orca-workspace-layout' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/worktree/paths/orca-workspace-layout.ts'. ========
+======== Resolving module '../github/projects/project-types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/github/projects/project-types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/github/projects/project-types.ts' exists - use it as a name resolution result.
+======== Module name '../github/projects/project-types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/github/projects/project-types.ts'. ========
+======== Resolving module '../speech/speech-types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/speech/speech-types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/speech/speech-types.ts' exists - use it as a name resolution result.
+======== Module name '../speech/speech-types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/speech/speech-types.ts'. ========
+======== Resolving module '../ai-vault/search/ai-vault-search-settings' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/ai-vault/search/ai-vault-search-settings', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/ai-vault/search/ai-vault-search-settings.ts' exists - use it as a name resolution result.
+======== Module name '../ai-vault/search/ai-vault-search-settings' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/ai-vault/search/ai-vault-search-settings.ts'. ========
+======== Resolving module '../gitlab/gitlab-types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/gitlab/gitlab-types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/gitlab/gitlab-types.ts' exists - use it as a name resolution result.
+======== Module name '../gitlab/gitlab-types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/gitlab/gitlab-types.ts'. ========
+======== Resolving module '../work-items/task-providers' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/work-items/task-providers', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/work-items/task-providers.ts' exists - use it as a name resolution result.
+======== Module name '../work-items/task-providers' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/work-items/task-providers.ts'. ========
+======== Resolving module '../app-lifecycle/identity/app-icon' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/app-lifecycle/identity/app-icon', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/app-lifecycle/identity/app-icon.ts' exists - use it as a name resolution result.
+======== Module name '../app-lifecycle/identity/app-icon' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/app-lifecycle/identity/app-icon.ts'. ========
+======== Resolving module '../source-control/ai/settings/source-control-ai-settings-types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/source-control/ai/settings/source-control-ai-settings-types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/source-control/ai/settings/source-control-ai-settings-types.ts' exists - use it as a name resolution result.
+======== Module name '../source-control/ai/settings/source-control-ai-settings-types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/source-control/ai/settings/source-control-ai-settings-types.ts'. ========
+======== Resolving module '../agent-launch/startup/claude-agent-teams-tmux-compat' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/startup/claude-agent-teams-tmux-compat', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/startup/claude-agent-teams-tmux-compat.ts' exists - use it as a name resolution result.
+======== Module name '../agent-launch/startup/claude-agent-teams-tmux-compat' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/startup/claude-agent-teams-tmux-compat.ts'. ========
+======== Resolving module '../terminal-themes/terminal-custom-themes' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/terminal-themes/terminal-custom-themes', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/terminal-themes/terminal-custom-themes.ts' exists - use it as a name resolution result.
+======== Module name '../terminal-themes/terminal-custom-themes' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/terminal-themes/terminal-custom-themes.ts'. ========
+======== Resolving module '../execution-host/project-runtime-preference' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/execution-host/project-runtime-preference', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/execution-host/project-runtime-preference.ts' exists - use it as a name resolution result.
+======== Module name '../execution-host/project-runtime-preference' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/execution-host/project-runtime-preference.ts'. ========
+======== Resolving module '../native-chat/input/native-chat-session-options' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/native-chat/input/native-chat-session-options', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/native-chat/input/native-chat-session-options.ts' exists - use it as a name resolution result.
+======== Module name '../native-chat/input/native-chat-session-options' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/native-chat/input/native-chat-session-options.ts'. ========
+======== Resolving module '../agent-launch/permissions/agent-chat-permission-mode' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/permissions/agent-chat-permission-mode', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/permissions/agent-chat-permission-mode.ts' exists - use it as a name resolution result.
+======== Module name '../agent-launch/permissions/agent-chat-permission-mode' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/permissions/agent-chat-permission-mode.ts'. ========
+======== Resolving module '../app-lifecycle/computer-awake-mode' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/app-lifecycle/computer-awake-mode', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/app-lifecycle/computer-awake-mode.ts' exists - use it as a name resolution result.
+======== Module name '../app-lifecycle/computer-awake-mode' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/app-lifecycle/computer-awake-mode.ts'. ========
+======== Resolving module '../source-control/ai/generation/commit-message-ai-types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/source-control/ai/generation/commit-message-ai-types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/source-control/ai/generation/commit-message-ai-types.ts' exists - use it as a name resolution result.
+======== Module name '../source-control/ai/generation/commit-message-ai-types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/source-control/ai/generation/commit-message-ai-types.ts'. ========
+======== Resolving module '../execution-host/host-setting-overrides' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/execution-host/host-setting-overrides', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/execution-host/host-setting-overrides.ts' exists - use it as a name resolution result.
+======== Module name '../execution-host/host-setting-overrides' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/execution-host/host-setting-overrides.ts'. ========
+======== Resolving module '../agent-accounts/managed-account-types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-accounts/managed-account-types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-accounts/managed-account-types.ts' exists - use it as a name resolution result.
+======== Module name '../agent-accounts/managed-account-types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-accounts/managed-account-types.ts'. ========
+======== Resolving module '../notifications/notification-settings-types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/notifications/notification-settings-types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/notifications/notification-settings-types.ts' exists - use it as a name resolution result.
+======== Module name '../notifications/notification-settings-types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/notifications/notification-settings-types.ts'. ========
+======== Resolving module '../workspace-layout/tab-groups/tab-types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/workspace-layout/tab-groups/tab-types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/workspace-layout/tab-groups/tab-types.ts' exists - use it as a name resolution result.
+======== Module name '../workspace-layout/tab-groups/tab-types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/workspace-layout/tab-groups/tab-types.ts'. ========
+======== Resolving module '../terminal/quick-commands/terminal-quick-command-types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/terminal/quick-commands/terminal-quick-command-types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/terminal/quick-commands/terminal-quick-command-types.ts' exists - use it as a name resolution result.
+======== Module name '../terminal/quick-commands/terminal-quick-command-types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/terminal/quick-commands/terminal-quick-command-types.ts'. ========
+======== Resolving module '../agent-launch/catalog/tui-agent' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/catalog/tui-agent', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/catalog/tui-agent.ts' exists - use it as a name resolution result.
+======== Module name '../agent-launch/catalog/tui-agent' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/catalog/tui-agent.ts'. ========
+======== Resolving module '../agent-accounts/usage-credentials/zcode-plan-sites' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-accounts/usage-credentials/zcode-plan-sites', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-accounts/usage-credentials/zcode-plan-sites.ts' exists - use it as a name resolution result.
+======== Module name '../agent-accounts/usage-credentials/zcode-plan-sites' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-accounts/usage-credentials/zcode-plan-sites.ts'. ========
+======== Resolving module '../ui-chrome/ui-chrome-types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/ui-chrome/ui-chrome-types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/ui-chrome/ui-chrome-types.ts' exists - use it as a name resolution result.
+======== Module name '../ui-chrome/ui-chrome-types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/ui-chrome/ui-chrome-types.ts'. ========
+======== Resolving module '../repository/repo-types' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/settings/global-settings-types.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/repository/repo-types', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/repository/repo-types.ts' exists - use it as a name resolution result.
+======== Module name '../repository/repo-types' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/repository/repo-types.ts'. ========
+======== Resolving module '../catalog/tui-agent-config' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/choices/agent-launch-choices.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/catalog/tui-agent-config', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/catalog/tui-agent-config.ts' exists - use it as a name resolution result.
+======== Module name '../catalog/tui-agent-config' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/catalog/tui-agent-config.ts'. ========
+======== Resolving module '../../agent-session/lifecycle/agent-session-record' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/choices/agent-launch-choices.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-session/lifecycle/agent-session-record', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-session/lifecycle/agent-session-record.ts' exists - use it as a name resolution result.
+======== Module name '../../agent-session/lifecycle/agent-session-record' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-session/lifecycle/agent-session-record.ts'. ========
+======== Resolving module '../catalog/tui-agent' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/choices/agent-launch-choices.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/catalog/tui-agent', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/catalog/tui-agent.ts' exists - use it as a name resolution result.
+======== Module name '../catalog/tui-agent' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/catalog/tui-agent.ts'. ========
+======== Resolving module '../permissions/tui-agent-permission-choice' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/choices/agent-launch-choices.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/permissions/tui-agent-permission-choice', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/permissions/tui-agent-permission-choice.ts' exists - use it as a name resolution result.
+======== Module name '../permissions/tui-agent-permission-choice' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/permissions/tui-agent-permission-choice.ts'. ========
+======== Resolving module './tui-agent' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/catalog/tui-agent-config.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/catalog/tui-agent', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/catalog/tui-agent.ts' exists - use it as a name resolution result.
+======== Module name './tui-agent' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/catalog/tui-agent.ts'. ========
+======== Resolving module '../../cli/orca-cli-command-name' from '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/agent-launch/catalog/tui-agent-config.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'orca-source'.
+Loading module as file / folder, candidate module location '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/cli/orca-cli-command-name', target file types: TypeScript, JavaScript, Declaration, JSON.
+File '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/cli/orca-cli-command-name.ts' exists - use it as a name resolution result.
+======== Module name '../../cli/orca-cli-command-name' was successfully resolved to '/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/src/shared/cli/orca-cli-command-name.ts'. ========
+======== Re

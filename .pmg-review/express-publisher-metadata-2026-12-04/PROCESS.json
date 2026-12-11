@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-I",
+    "-B",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-publisher-metadata-2026-12-04/fetch_once.py"
+  ],
+  "clear_parent_environment": true,
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8"
+  },
+  "network_child_pid": 77208,
+  "exit_code": 0,
+  "parent_timeout_seconds": 20,
+  "reaped_by_subprocess_run": true,
+  "controller_spawns_descendants": false,
+  "initial_pre_intent_process_exit": 1,
+  "initial_process_http_requests": 0,
+  "actual_http_requests": 1
+}

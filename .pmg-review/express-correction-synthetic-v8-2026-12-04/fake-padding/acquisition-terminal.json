@@ -1,0 +1,82 @@
+{
+  "attempt_id": "46c0fc44-7805-4eb6-986f-63281121c868",
+  "binding": "b767d2dbffd8ee23e1f11e16c77f5e98170457938ad9bb864d9f36a637bd64c6",
+  "ca_sha256": "9dae8d76e55cb08991f2b672d58999ea15560d910759c16b544f843bdffbb994",
+  "credentials": false,
+  "elapsed_seconds": 0.1604,
+  "final_budget": {
+    "cumulative": 35649302,
+    "free": 12543819776,
+    "own": 4343,
+    "prospective": 8192
+  },
+  "final_url": "https://registry.npmjs.org/@types/express/-/express-5.0.6.tgz",
+  "initial_budget": {
+    "cumulative": 35645925,
+    "free": 12543778816,
+    "own": 966,
+    "prospective": 8192
+  },
+  "inspection": {
+    "durable_recovery": {
+      "attempt_id": "fc7a9939-5600-439d-8298-2685691fc18a",
+      "input_sha256": "f136a958c751c899ebedad1b331ebf74f9094819e23ca1d84d36678061506810",
+      "relaunch_allowed": false,
+      "state": "recorded-hold"
+    },
+    "test_driver_observation": {
+      "artifact_identity": {
+        "bytes": 218,
+        "dev": 16777233,
+        "ino": 185620606
+      },
+      "attempt_id": "fc7a9939-5600-439d-8298-2685691fc18a",
+      "diagnostic": {
+        "acceptance_policy_changed": false,
+        "code": "strict-padding-after-nul",
+        "field_id": "tar.name",
+        "field_length": 100,
+        "field_offset": 0,
+        "format_bytes_hex": "7573746172003030",
+        "format_id": "posix-ustar",
+        "header_offset": 0,
+        "nonzero_tail_relative_offset": 22,
+        "offending_absolute_byte_offset": 22,
+        "terminator_relative_offset": 20
+      },
+      "input_sha256": "f136a958c751c899ebedad1b331ebf74f9094819e23ca1d84d36678061506810",
+      "observed_compressed_bytes": 218,
+      "outer_length_observation": {
+        "admitted": true,
+        "cap": 65536,
+        "complete": true,
+        "produced_bytes": 10240
+      },
+      "parser_started": true,
+      "phase": "legacy-parser",
+      "relaunch_allowed": false,
+      "state": "HOLD",
+      "terminal_persisted": true
+    }
+  },
+  "method": "GET",
+  "network_deadline_seconds": 15,
+  "observed_compressed_bytes": 218,
+  "parent_attempt_id": "d2e622da-e8f2-4a60-a4da-6db638d2a644",
+  "parent_deadline_seconds": 20,
+  "pid": 87679,
+  "proxy": false,
+  "redirects": false,
+  "request_count": 1,
+  "retry_allowed": false,
+  "selected_sri": "sha512-+3dteY1I1Nga1CZOyuydH57v9RJNb+/4zjZltNgH5EKWN4EWZLqKuLzHfjVDMTDvAdYd+YhRQStAmMGiJ0ZmBQ==",
+  "source_sha256": {
+    "legacy_policy.py": "acd25a8fb7f82ae6ee6c134fb14b064b1e7261dee79d50e60e0ecaf9ca113ea5",
+    "parser.py": "582e0ec13306af1d9b5911b6d60ff857c9050c5cbfd97cea2dc918a9538cf1e9",
+    "transport.py": "f6b2e028875dd79bdc99afb597638fff1718bb867925be83e192b420152d4659"
+  },
+  "state": "HOLD",
+  "status": 200,
+  "url": "https://registry.npmjs.org/@types/express/-/express-5.0.6.tgz",
+  "utc": "2026-12-04T16:17:45.591294+00:00"
+}

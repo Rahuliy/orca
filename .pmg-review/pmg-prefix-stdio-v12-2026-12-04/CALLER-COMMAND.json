@@ -1,0 +1,121 @@
+{
+  "argv": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-I",
+    "-B",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/stdio-supervisor.py"
+  ],
+  "callerArgv": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-I",
+    "-B",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/pmg-prefix-stdio-v12-2026-12-04/capture-stdio.py"
+  ],
+  "callerEnvironment": {
+    "HOME": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-home",
+    "LANG": "C",
+    "ORCA_BACKGROUND_LAUNCH": "1",
+    "PATH": "/usr/bin:/bin",
+    "TEMP": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-tmp",
+    "TMP": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-tmp",
+    "TMPDIR": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-tmp",
+    "XDG_CACHE_HOME": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-home",
+    "XDG_CONFIG_HOME": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-home",
+    "XDG_DATA_HOME": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-home"
+  },
+  "callerOutputs": {
+    "files": {
+      "intent.json": 4096,
+      "status.bin": 32768,
+      "stderr.bin": 65536,
+      "stdout.bin": 65536,
+      "terminal.json": 4096
+    },
+    "root": "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v12-2026-12-04/stdio-actual",
+    "totalMax": 172032
+  },
+  "callerReturnMaxBytes": 8192,
+  "callerSHA256": "5c63d8dc1ddaff8c322aae2444826b82ae8f3b0f5903de65cabc956c6e505434",
+  "cwd": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action",
+  "environment": {
+    "HOME": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-home",
+    "LANG": "C",
+    "ORCA_BACKGROUND_LAUNCH": "1",
+    "PATH": "/usr/bin:/bin",
+    "TEMP": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-tmp",
+    "TMP": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-tmp",
+    "TMPDIR": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-tmp",
+    "XDG_CACHE_HOME": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-home",
+    "XDG_CONFIG_HOME": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-home",
+    "XDG_DATA_HOME": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/runtime-home"
+  },
+  "inputs": {
+    "/Library/Developer/CommandLineTools/usr/bin/python3": {
+      "bytes": 102352,
+      "device": 16777233,
+      "inode": 3133182,
+      "realPath": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+      "sha256": "5c5950c62eee5fd227a67e4bdfcde81c9add59799bba0949635f3d5ba9661c26"
+    },
+    "/Users/rahuliyer/Library/pnpm/store/v11/links/@types/node/24.19.2/dd786d2cfd24961475d81ea6ee08ece82c69e3cf3076a505048bbce0d6e8e8eb/node_modules/@types/node/child_process.d.ts": {
+      "bytes": 67070,
+      "device": 16777233,
+      "inode": 154842908,
+      "realPath": "/Users/rahuliyer/Library/pnpm/store/v11/links/@types/node/24.19.2/dd786d2cfd24961475d81ea6ee08ece82c69e3cf3076a505048bbce0d6e8e8eb/node_modules/@types/node/child_process.d.ts",
+      "sha256": "45660ca397a0254c7ed61255fe8174ac0951452e4565207d41313b6fbf5b8431"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/stdio-observer.cjs": {
+      "bytes": 786,
+      "device": 16777233,
+      "inode": 185653503,
+      "realPath": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/stdio-observer.cjs",
+      "sha256": "aa3f5a0ce3edcd096fe4aec46ae7ecc077df4d3fb97b21c69e851ee1cdf52b91"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/stdio-policy.sb": {
+      "bytes": 744,
+      "device": 16777233,
+      "inode": 185654670,
+      "realPath": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/stdio-policy.sb",
+      "sha256": "d5ac97f03a0976c9e33b9c441bf49aa66f95c9a9a35cb5201b40e50c286046ea"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/stdio-step.cjs": {
+      "bytes": 3055,
+      "device": 16777233,
+      "inode": 185653502,
+      "realPath": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/stdio-step.cjs",
+      "sha256": "30f8e22d6449f8b302549d187f4c7c0b33f34dbce047e11fd4f7732604eec366"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/stdio-supervisor.py": {
+      "bytes": 14566,
+      "device": 16777233,
+      "inode": 185653962,
+      "realPath": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v10-offline-preparation-2026-12-04/stdio-supervisor.py",
+      "sha256": "5adc4812463420c03a22af68e1bd0d36414a4c054f9e1ccdcbf80d3de9c229c9"
+    },
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v6/boundary-control.sb": {
+      "bytes": 720,
+      "device": 16777233,
+      "inode": 185593735,
+      "realPath": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/v6/boundary-control.sb",
+      "sha256": "8bc611170462b19336728667afd222075b4bcf1bf825b069125f80b576263b33"
+    },
+    "/usr/bin/sandbox-exec": {
+      "bytes": 102560,
+      "device": 16777233,
+      "inode": 1152921500312524150,
+      "realPath": "/usr/bin/sandbox-exec",
+      "sha256": "97da2b6160df132c0a559e30fb5d931c65560d99e48172324531b87a5bf5b5fd"
+    },
+    "/usr/local/bin/node": {
+      "bytes": 240672256,
+      "device": 16777233,
+      "inode": 1964268,
+      "realPath": "/usr/local/bin/node",
+      "sha256": "91d3afb67a7dc211f642f2328f822505ff1c1ad381e98ffdd21b003970deeeda"
+    }
+  },
+  "observationDeadlineSeconds": 15,
+  "retainedStreamCap": 65536,
+  "signals": 0,
+  "supervisorControlsUnchanged": true
+}

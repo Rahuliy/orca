@@ -1,0 +1,8 @@
+{
+  "directory-publication.py": "bcf537430d9c258197579ea6b5de9362fc9480ea4b0073316bd2b34671636ce3",
+  "durable-recorder.py": "47c6769298ef3952f4c35f0ced3104ccc69afca35089ec6e0f1f07eae7e01ba7",
+  "metadata-core.py": "ff75c773711957220bcf015caba726f639e11bccae06e7eff161de7be522a95d",
+  "metadata-store.py": "a2d1bd75fdae7a2c3487e00d9b3a4fd4c96bbff7193e34e03ed95d73a1d3f68d",
+  "worker-caller.py": "ea1c1736db067ca01398166162b003de012d9c50d777252d068a29961071faeb",
+  "worker-controller.py": "9cdf0dda670e81911e3eeb836e0e6c7a5ab9b9d3e8045665e919ea60db835dca"
+}

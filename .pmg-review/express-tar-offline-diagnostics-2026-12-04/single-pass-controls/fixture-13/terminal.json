@@ -1,0 +1,21 @@
+{
+  "attempt_id": "7b5b9fbd-3345-4386-a167-0e04b981c167",
+  "diagnostic": {
+    "code": "checkpoint-or-boundary-hold",
+    "error": "outer decompression ceiling",
+    "error_type": "ValueError",
+    "phase": "bounded-decompression"
+  },
+  "input_sha256": "8b72e4745e296be78b2c667c026a848aa685e9be213efb856cd7d840d937c432",
+  "observed_compressed_bytes": 97,
+  "outer_length_observation": {
+    "admitted": false,
+    "cap": 65536,
+    "complete": true,
+    "produced_bytes": 65537
+  },
+  "parser_started": false,
+  "phase": "bounded-decompression",
+  "relaunch_allowed": false,
+  "state": "HOLD"
+}

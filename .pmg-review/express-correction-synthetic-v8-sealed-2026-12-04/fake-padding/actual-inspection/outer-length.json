@@ -1,0 +1,7 @@
+{
+  "attempt_id": "118cf519-fd51-47b5-a5fa-5817d3a41635",
+  "input_sha256": "f136a958c751c899ebedad1b331ebf74f9094819e23ca1d84d36678061506810",
+  "measured_outer_bytes": 10240,
+  "outer_cap": 65536,
+  "outer_sha256": "df26fb20e8aed8ee6a24bf4192ba1d27f06bffebe892ca30dcd6e6cc72335c71"
+}

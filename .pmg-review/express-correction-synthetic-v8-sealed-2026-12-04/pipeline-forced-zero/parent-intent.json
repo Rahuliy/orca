@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-I",
+    "-B",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-correction-synthetic-v8-sealed-2026-12-04/pipeline-forced-zero/bootstrap.py",
+    "transport",
+    "12c1ab17e379c00019d340393346ae2049b00db082fdc285f056368abf45fc7d"
+  ],
+  "attempt_id": "101bebfa-8f09-492f-bf55-354ecc874e59",
+  "binding": "12c1ab17e379c00019d340393346ae2049b00db082fdc285f056368abf45fc7d",
+  "budget": {
+    "cumulative": 36089656,
+    "free": 12546453504,
+    "own": 0,
+    "prospective": 8192
+  },
+  "cwd": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/express-correction-synthetic-v8-sealed-2026-12-04/pipeline-forced-zero",
+  "environment": {
+    "LANG": "C.UTF-8",
+    "PATH": "/usr/bin:/bin"
+  },
+  "independent_review_sha256": "881b9ed2656e339da11d11e844d8b354e6a8635d0c63e2a1dbc8f058abc81ad0",
+  "relaunch_allowed": false,
+  "state": "unknown until terminal"
+}

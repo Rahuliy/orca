@@ -1,0 +1,20 @@
+{
+  "bootstrap_sha256": "7cbb34a1cc94baf4f25be8a41ee28eaf87f386ad6f9bf251fcdfa002ac8dd151",
+  "decision": "approved-one-body-parser-archive-diagnostic",
+  "evidence": "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v15-2026-12-04/ROOT-PREGET-REVIEW.md",
+  "parent_sha256": "6ba0fa94bf8e0573ff6fd9a14a6e75ec4a2049953808559c61b2152fefd345b1",
+  "reviewer": "orca_session_id:777fcd7b-688f-46cc-b327-925a60251175",
+  "run_command_sha256": "c7305f21c8026c6d7dff9f59c89c1ac1a463b4c7283a1214ff5daccfda32aa26",
+  "runtime_pins_sha256": "9e2872575e079c6dab626cabfa948a365dba27a2f34aac23f73fa36aad636c19",
+  "selection_sha256": "2091039def6d164d5a107097c08586d13246dce6612e4f6b85c8c87a25258290",
+  "source_sha256": {
+    "capture.py": "2deacfa2232f4a352d4b3ece7d13c13065b328bd2a8612bd8103136c8684e889",
+    "declaration-observation.py": "2ae396a80230c56c84dec26d14ee35112ea4cf8d4a9cc3409b1e23d50042f9be",
+    "directory-publication.py": "8977135ec45b13e474ef7dbdd8c263375e0b0ae60ea092840eb535998717a52d",
+    "legacy_policy.py": "960017daff68184c84738cab31f20cfc39674f1b364c0574ad7dd3618730dac8",
+    "parser.py": "52a6547c3e86fa56628438fdce7e12715d5b2495731b1c89f9a2a56025622729",
+    "receipt-recorder.py": "0f6a7f6c78eec1ecee7708eb2c2566fd3992a776f3fd92407f6c6a093681be9f",
+    "stage-budget.py": "95aa51bfd249cf39f9b26729546b2c9b2a348532918c4a4d8156355e29cfb9eb",
+    "transport.py": "bdecd53c891d10cda94afcfb014a24de4fd1c081c080f1ff226ad5802f7ff678"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "attempt_id": "7acfbb35-0e95-4e51-a67f-245cb3e4c5bd",
+  "binding": "06e737a9bd6f063a5c5514b9d7658667551d3e4bfc676efbf03a9991961dbd73",
+  "credentials": false,
+  "initial_budget": {
+    "cumulative": 35669552,
+    "free": 12543619072,
+    "own": 982,
+    "prospective": 8192
+  },
+  "method": "GET",
+  "network_deadline_seconds": 15,
+  "parent_attempt_id": "609aa0d9-4e06-481e-bdd3-deb29ddb8820",
+  "parent_deadline_seconds": 20,
+  "pid": 87679,
+  "proxy": false,
+  "redirects": false,
+  "request_count": 1,
+  "retry_allowed": false,
+  "selected_sri": "sha512-V0fOQExXDXqpctCrz2AQpR610/zr6LqJEQXWKGxHxn1BbdoA40d2fREoJ0mnKKPIo03s8SOFlmEuoB+HfDgBLA==",
+  "source_sha256": {
+    "legacy_policy.py": "acd25a8fb7f82ae6ee6c134fb14b064b1e7261dee79d50e60e0ecaf9ca113ea5",
+    "parser.py": "582e0ec13306af1d9b5911b6d60ff857c9050c5cbfd97cea2dc918a9538cf1e9",
+    "transport.py": "f6b2e028875dd79bdc99afb597638fff1718bb867925be83e192b420152d4659"
+  },
+  "state": "unknown",
+  "url": "https://registry.npmjs.org/@types/express/-/express-5.0.6.tgz",
+  "utc": "2026-12-04T16:17:46.801454+00:00"
+}

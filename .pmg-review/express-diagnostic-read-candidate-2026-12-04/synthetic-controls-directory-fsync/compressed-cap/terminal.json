@@ -1,0 +1,15 @@
+{
+  "attempt_id": "a7c8a686-6e7c-4283-9e32-c0005d65f79f",
+  "diagnostic": {
+    "code": "checkpoint-or-boundary-hold",
+    "error": "compressed ceiling",
+    "error_type": "ValueError",
+    "phase": "compressed-verification"
+  },
+  "input_sha256": "cd72c76486c91c4032a0b357522fe03413380d37ad7d8661bd98feb5209f1bf6",
+  "observed_compressed_bytes": 32769,
+  "parser_started": false,
+  "phase": "compressed-verification",
+  "relaunch_allowed": false,
+  "state": "HOLD"
+}

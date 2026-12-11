@@ -1,0 +1,9 @@
+{
+  "free": 11791134720,
+  "cumulative": 34665306,
+  "largest": 4693350,
+  "offline_stage_reservation": 262144,
+  "current_rpc_preparation_reservation": 8388608,
+  "cap": 67108864,
+  "launch_floor": 5375135956
+}

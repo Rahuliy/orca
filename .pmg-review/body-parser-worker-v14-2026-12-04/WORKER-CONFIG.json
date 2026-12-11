@@ -1,0 +1,71 @@
+{
+  "GO": "Original durable unknown and source binding before process; W05 observation persisted and W authorization fsynced before single GO newline; unknown never permits a second GO/launch",
+  "argv": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/closed-parser-publication-v13-2026-12-04/inactive-worker-policy.sb",
+    "/usr/local/bin/node",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/body-parser-worker-v14-2026-12-04/worker-entry.cjs"
+  ],
+  "bounds": {
+    "callerAllocatedMax": 176128,
+    "childSelfExpiryMs": 1000,
+    "controllerSeconds": 8,
+    "events": 20,
+    "immutableParentClaim": 4096,
+    "lineBytes": 4096,
+    "parentEventBytes": 32768,
+    "retainedStreams": 65536,
+    "workerGuardMs": 8000,
+    "workerHandleRetireMs": 3000
+  },
+  "childPath": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/body-parser-worker-v14-2026-12-04/worker-child.cjs",
+  "cwd": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action",
+  "environment": {
+    "HOME": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/closed-parser-publication-v13-2026-12-04/future-worker-home",
+    "LANG": "C",
+    "ORCA_BACKGROUND_LAUNCH": "1",
+    "PATH": "/usr/bin:/bin",
+    "TEMP": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/closed-parser-publication-v13-2026-12-04/future-worker-tmp",
+    "TMP": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/closed-parser-publication-v13-2026-12-04/future-worker-tmp",
+    "TMPDIR": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/closed-parser-publication-v13-2026-12-04/future-worker-tmp",
+    "XDG_CACHE_HOME": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/closed-parser-publication-v13-2026-12-04/future-worker-home",
+    "XDG_CONFIG_HOME": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/closed-parser-publication-v13-2026-12-04/future-worker-home",
+    "XDG_DATA_HOME": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/closed-parser-publication-v13-2026-12-04/future-worker-home"
+  },
+  "id": "pmg-file-worker-v14",
+  "profile": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/closed-parser-publication-v13-2026-12-04/inactive-worker-policy.sb",
+  "prospectiveCallerOutput": "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v14-2026-12-04/future-worker-actual",
+  "remaining": [
+    "Independent review of these exact sources/config/pins",
+    "Separate execution selection and qualified literal CLI executor/launch binding; current actual CLIs are disabled",
+    "Fresh runtime/source/profile/capacity checks and durably published HOME/TMP before execution",
+    "No fork/IPC/SQLite/journal fixture, ledger/SAB or unattended authority qualified"
+  ],
+  "sourcePins": {
+    "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9": "5c5950c62eee5fd227a67e4bdfcde81c9add59799bba0949635f3d5ba9661c26",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/body-parser-worker-v14-2026-12-04/directory-publication.py": "bcf537430d9c258197579ea6b5de9362fc9480ea4b0073316bd2b34671636ce3",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/body-parser-worker-v14-2026-12-04/durable-recorder.py": "47c6769298ef3952f4c35f0ced3104ccc69afca35089ec6e0f1f07eae7e01ba7",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/body-parser-worker-v14-2026-12-04/worker-caller.py": "ea1c1736db067ca01398166162b003de012d9c50d777252d068a29961071faeb",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/body-parser-worker-v14-2026-12-04/worker-child.cjs": "6457df2dd99d3abc2cd3e159939c8aad68a07a0cebb1430211664641f3b9f5dc",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/body-parser-worker-v14-2026-12-04/worker-controller.py": "9cdf0dda670e81911e3eeb836e0e6c7a5ab9b9d3e8045665e919ea60db835dca",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/body-parser-worker-v14-2026-12-04/worker-core.cjs": "7ae1302503e8f6e2069cb4ecc7b638b444575acc4b923d461f50d663fb4d0447",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/body-parser-worker-v14-2026-12-04/worker-entry.cjs": "5e9f4a2940a0d7dd2d1842a114007db1c580cf2e71875159aab1c1f9e130102b",
+    "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/closed-parser-publication-v13-2026-12-04/inactive-worker-policy.sb": "953735ee6c1325d909a49e713de6a433a97bc8e0aab560e41edfc84c78f08771",
+    "/usr/local/bin/node": "91d3afb67a7dc211f642f2328f822505ff1c1ad381e98ffdd21b003970deeeda"
+  },
+  "status": "INACTIVE; actual Python and Node CLI refuse; no native executor is supplied in this stage",
+  "writes": {
+    "allocatedMax": 176128,
+    "claim": "/Users/rahuliyer/.orca/bots/gordon/reviews/pmg-native-fixed-action-v14-2026-12-04/future-worker-actual.intent.json",
+    "nodeFilesWritten": [],
+    "unchangedAllowedButUnusedLiteral": "/Users/rahuliyer/orca/workspaces/orca/pmg-native-fixed-action/.pmg-review/closed-parser-publication-v13-2026-12-04/future-thread-state/step-journal.bin",
+    "withinOutput": [
+      "intent.json",
+      "stdout.bin",
+      "stderr.bin",
+      "status.bin",
+      "terminal.json"
+    ]
+  }
+}
