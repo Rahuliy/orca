@@ -111,6 +111,8 @@ export type TabsSlice = {
       terminalRetirementHandled?: boolean
       /** Remove a duplicate view while another tab on the same host retains the conversation. */
       preserveAgentSession?: boolean
+      /** Main already proved this exact automation session stopped and hid its native tab. */
+      agentSessionRetirementHandled?: true
       /** closeFile/close-all already own content cleanup and reopen capture. */
       editorRetirementHandled?: boolean
     }

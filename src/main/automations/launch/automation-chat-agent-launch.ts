@@ -109,6 +109,13 @@ async function launchChat(
       },
       { runtime, caller: AUTOMATION_AGENT_CALLER },
       {
+        beforeFirstMessage: async (opening) => {
+          const owner = runtime.automationCloseout
+          const requested = owner?.read(run.id)
+          if (owner && requested) {
+            await owner.ownFresh(automation, requested, opening)
+          }
+        },
         onSurfacePublished: (surface) => {
           published = publishedLaunchTarget(runtime, surface)
         },

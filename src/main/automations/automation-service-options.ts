@@ -4,6 +4,7 @@ import type { PublishAutomationsChanged } from '../../shared/remote-runtime/sess
 import type * as Launch from './launch/automation-launch'
 import type { AutomationRunTerminalObserver } from './observation/run-completion-watcher'
 import type { RunTerminalRetention } from './terminal-retention/run-terminal-retention'
+import type { AutomationRun } from '../../shared/automations/history/automation-run'
 import type { AutomationService } from './automation-service'
 
 export type AutomationServiceOptions = {
@@ -22,4 +23,5 @@ export type AutomationServiceOptions = {
   isHostQuitting?: () => boolean
   onAutomationsChanged?: PublishAutomationsChanged
   runTerminalRetention?: (service: AutomationService) => RunTerminalRetention
+  onRunSettled?: (run: AutomationRun) => void
 }

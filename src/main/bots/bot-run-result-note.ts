@@ -1,3 +1,5 @@
+import { automationReturnTargetCurrent } from '../automations/closeout/automation-return-target'
+import { agentJournalItemKey } from '../../shared/agent-session/journal/agent-session-journal-item-key'
 // An automation run's result as a note in its bot's Chat: the person sees it, the bot reads it later.
 
 import type { OrcaRuntimeService } from '../runtime/orca-runtime'
@@ -68,11 +70,39 @@ export function runtimeNoteToChat(
   runtime: OrcaRuntimeService,
   chats: ReturnType<typeof runtimeBotChats>
 ): BotRunNoteDependencies['noteToChat'] {
-  return async (bot, note) =>
-    writeStructuredAgentSessionOrcaNote(
-      await requireStructuredHost(runtime),
-      await chats.ensure(bot.id),
-      automationResultNoteClientMessageId(note.runId),
-      automationResultNoteBody(note)
-    )
+  return async (bot, note) => {
+    const owner = runtime.automationCloseout
+    const run = owner?.read(note.runId)
+    const write = async () => {
+      const host = await requireStructuredHost(runtime)
+      const target = run?.closeout?.binding.destination
+      if (
+        target &&
+        (!owner ||
+          target.kind !== 'structured' ||
+          target.sessionId !== bot.chatSessionId ||
+          !automationReturnTargetCurrent(owner, target))
+      ) {
+        throw new Error('The original bot Home is unavailable.')
+      }
+      const sessionId =
+        target?.kind === 'structured' ? target.sessionId : await chats.ensure(bot.id)
+      const messageId = automationResultNoteClientMessageId(note.runId)
+      const existing = await (
+        await host.conversation(sessionId)
+      ).journal.reads.item(agentJournalItemKey({ provider: 'orca', clientMessageId: messageId }))
+      return writeStructuredAgentSessionOrcaNote(host, sessionId, messageId, {
+        ...(existing?.body.kind === 'status' && 'automationReceipt' in existing.body
+          ? {
+              automationReceipt: existing.body.automationReceipt,
+              automationReceiptSha256: existing.body.automationReceiptSha256
+            }
+          : {}),
+        ...automationResultNoteBody(note)
+      })
+    }
+    return owner && run?.closeout
+      ? owner.service.runInAutomationLane(run.automationId, write)
+      : write()
+  }
 }

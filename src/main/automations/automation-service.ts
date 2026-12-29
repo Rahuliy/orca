@@ -80,9 +80,11 @@ export class AutomationService {
   /** Desktop automation traffic holds this lease to defer queued external probes. */
   externalProbePriority: (<T>(run: () => T) => T) | null = null
   readonly wakeGate = new AutomationWakeGate()
+  private readonly closeoutEffects: Pick<AutomationServiceOptions, 'onRunSettled'>
 
   constructor(store: Store, opts: AutomationServiceOptions = {}) {
     this.store = store
+    this.closeoutEffects = opts
     this.tickMs = opts.tickMs ?? DEFAULT_TICK_MS
     this.claudeUsage = opts.claudeUsage ?? null
     this.codexUsage = opts.codexUsage ?? null
@@ -220,6 +222,7 @@ export class AutomationService {
       return run
     }
     this.completionWatcher?.forget(run.id)
+    this.closeoutEffects.onRunSettled?.(run)
     // Duplicate completion effects must not recalculate usage with a later attribution window.
     if (run.usage) {
       return run

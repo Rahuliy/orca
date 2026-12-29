@@ -77,7 +77,8 @@ async function runAgentLaunch(
       // Worktree creation keeps host-wide chat activation, so a windowless host's other clients open the new worktree on the chat.
       callerNavigationId !== null && intent.target.kind !== 'create-worktree',
       replaySafe?.terminalSpawn,
-      view
+      view,
+      context.agentLaunchPolicy?.beforeFirstMessage
     ),
     workspaces: agentLaunchWorkspaceFactory(context, intent.agent),
     // The tab is shown as it is published, not after a prompt that can take a minute to land.

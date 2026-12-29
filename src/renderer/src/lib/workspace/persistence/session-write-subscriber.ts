@@ -108,10 +108,11 @@ export function createSessionWriteSubscriber({
   persist,
   onPersistError,
   debounceMs = 150
-}: SessionWriteSubscriberDeps): () => void {
+}: SessionWriteSubscriberDeps): (() => void) & { flush(): Promise<boolean> } {
   let timer: ReturnType<typeof setTimeout> | null = null
   let disposed = false
   let writing = false
+  let inFlight: Promise<boolean> = Promise.resolve(true)
   // Every store update fires this subscriber; gate unrelated ticks before debounce/payload work (formerly 70–110ms). Durable tab projections retain identity for display-only frames but refresh on real session changes; null permits the first write.
   let prev: Record<string, unknown> | null = null
   // prev holds projected maps; retain raw identities separately for the allocation-free scan.
@@ -149,12 +150,17 @@ export function createSessionWriteSubscriber({
       return
     }
     writing = true
+    let acknowledge!: (accepted: boolean) => void
+    inFlight = new Promise<boolean>((resolve) => {
+      acknowledge = resolve
+    })
     const settle = (
       failed: boolean,
       error?: unknown,
       pendingFields: readonly SessionRelevantField[] = []
     ): void => {
       writing = false
+      acknowledge(!failed && pendingFields.length === 0)
       if (disposed) {
         return
       }
@@ -294,7 +300,7 @@ export function createSessionWriteSubscriber({
   evaluateSessionState(store.getState())
   const unsub = store.subscribe(evaluateSessionState)
 
-  return () => {
+  const dispose = () => {
     disposed = true
     unsub()
     if (timer !== null) {
@@ -302,4 +308,22 @@ export function createSessionWriteSubscriber({
     }
     pendingChangedFields.clear()
   }
+  return Object.assign(dispose, {
+    flush: async () => {
+      if (disposed || !shouldPersistWorkspaceSession(store.getState())) {
+        return false
+      }
+      evaluateSessionState(store.getState())
+      if (!(await inFlight)) {
+        return false
+      }
+      if (timer !== null) {
+        clearTimeout(timer)
+        timer = null
+      }
+      flushPendingWrite()
+      const accepted = await inFlight
+      return accepted && !disposed && deferredFields.size === 0 && pendingChangedFields.size === 0
+    }
+  })
 }

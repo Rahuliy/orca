@@ -1,3 +1,10 @@
+import type { AgentJournalThreadGoalState } from './agent-session-journal-thread-goal'
+export {
+  AGENT_JOURNAL_THREAD_GOAL_STATUSES,
+  type AgentJournalThreadGoalStatus,
+  type AgentJournalThreadGoal,
+  type AgentJournalThreadGoalState
+} from './agent-session-journal-thread-goal'
 import type { AgentJournalBotMessageFields } from './agent-journal-bot-message-fields'
 import type { AgentJournalTypedBy } from './agent-journal-typed-by'
 import type { AgentSessionForkedFromMark } from '../conversation-naming/agent-session-fork-name'
@@ -256,35 +263,13 @@ export type AgentJournalTurnLifecycle = {
 
 /** Provider thread-goal lifecycle. Open like other persisted vocabularies: a
  *  status a newer provider reports must not turn a row malformed. */
-export const AGENT_JOURNAL_THREAD_GOAL_STATUSES = [
-  'active',
-  'paused',
-  'blocked',
-  'usageLimited',
-  'budgetLimited',
-  'complete'
-] as const
-export type AgentJournalThreadGoalStatus = (typeof AGENT_JOURNAL_THREAD_GOAL_STATUSES)[number]
-
-/** The provider's goal as last journaled. Timestamps are epoch ms on the
- *  provider's clock; counters are as of `updatedAt`. */
-export type AgentJournalThreadGoal = {
-  objective: string
-  status: AgentJournalThreadGoalStatus
-  tokenBudget: number | null
-  tokensUsed: number
-  timeUsedSeconds: number
-  createdAt: number
-  updatedAt: number
-}
-
-/** A goal transition in typed form, so readers never parse a bounded frame head. */
-export type AgentJournalThreadGoalState =
-  | { state: 'set'; goal: AgentJournalThreadGoal }
-  | { state: 'cleared' }
-
 type AgentJournalStatusItemFields = {
   kind: 'status'
+  /** Host-authored automation evidence; readers verify its native binding and canonical digest. */
+  automationCloseout?: unknown
+  automationCloseoutSha256?: string
+  automationReceipt?: unknown
+  automationReceiptSha256?: string
   /** Optional display hints; unknown values retain the ordinary text fallback. */
   presentation?: string
   contextClear?: AgentSessionProviderContextBoundary

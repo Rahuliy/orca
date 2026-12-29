@@ -283,6 +283,11 @@ export abstract class OrcaRuntimeWithCloseStructuredAgentSessionTab extends Orca
     }
   }
 
+  async whenStructuredAgentSessionTabChangesSettled(): Promise<void> {
+    await this.queueChatTabChanges.settled()
+    await this.store?.flushPendingOrThrowAsync?.()
+  }
+
   // A window saves its own layout whole, chat tabs included; only a host with none saves them here.
   protected changeWindowlessChatTabs(
     worktreeId: string,

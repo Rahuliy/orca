@@ -103,21 +103,30 @@ export function observeTabGroupBodyGridSize(body: HTMLElement): () => void {
   }
 }
 
-async function runRuntimeGraphSync(): Promise<void> {
+let graphWrite: Promise<boolean> | null = null
+function runRuntimeGraphSync(): Promise<boolean> {
   if (graphState.syncInFlight) {
     graphState.syncPendingAfterFlight = true
-    return
+    return graphWrite ?? Promise.resolve(false)
   }
   graphState.syncInFlight = true
-  try {
-    await syncRuntimeGraph()
-  } finally {
+  graphWrite = syncRuntimeGraph().finally(() => {
     graphState.syncInFlight = false
     if (graphState.syncPendingAfterFlight) {
       graphState.syncPendingAfterFlight = false
       scheduleRuntimeGraphSync()
     }
+  })
+  return graphWrite
+}
+
+export async function flushRuntimeGraphSync(): Promise<boolean> {
+  if (!graphState.syncEnabled || !graphState.getStoreState) {
+    return false
   }
+  await graphWrite
+  clearScheduledRuntimeGraphSync()
+  return runRuntimeGraphSync()
 }
 
 setTrailingGraphSyncScheduler(scheduleRuntimeGraphSync)

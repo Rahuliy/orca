@@ -1,3 +1,4 @@
+import type { StructuredAgentSessionCreateOptions } from '../../../../native-chat/agent-session-wire/acquisition/structured-agent-session-create-options'
 import type { AgentLaunchResult } from '../../../../../shared/agent-launch/contracts/agent-launch-intent'
 import type { RpcContext } from '../../core'
 
@@ -6,6 +7,7 @@ import type { RpcContext } from '../../core'
 export type HostLaunchContext = RpcContext & {
   agentLaunchPolicy?: {
     onSurfacePublished?: (surface: AgentLaunchResult) => void
+    beforeFirstMessage?: StructuredAgentSessionCreateOptions['beforeFirstMessage']
     signal?: AbortSignal
   }
 }

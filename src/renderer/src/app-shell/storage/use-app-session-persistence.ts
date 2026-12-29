@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useAppStore } from '../../store/index'
 import { ORCA_LAYOUT_OWNER_IS_MAIN } from '../../../../shared/workspace-layout/layout-owner-switch'
 import { createSessionWriteSubscriber } from '../../lib/workspace/persistence/session-write-subscriber'
+import { bindWindowSessionWriteBarrier } from '../../lib/workspace/persistence/window-session-write-barrier'
 import { buildActiveViewUnloadPatch } from '../startup/active-view-persist'
 import {
   isIntentionalAppRestartInProgress,
@@ -57,7 +58,7 @@ export function useAppSessionPersistence(): void {
     windowAcknowledgedSessionEntries.forget()
     forgetAcknowledgedDesktopRelays()
     probeDesktopRelays(window.api.session)
-    return createSessionWriteSubscriber({
+    const writer = createSessionWriteSubscriber({
       store: useAppStore,
       onPersistError: (error) => console.warn('[session] Session patch failed:', error),
       persist: ({ patch }) => {
@@ -70,6 +71,11 @@ export function useAppSessionPersistence(): void {
         ).written
       }
     })
+    const unbind = bindWindowSessionWriteBarrier(writer.flush)
+    return () => {
+      unbind()
+      writer()
+    }
   }, [])
 
   // Capture renderer-owned state into one synchronous shutdown checkpoint.
